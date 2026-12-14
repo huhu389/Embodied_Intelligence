@@ -1,0 +1,1329 @@
+{
+  "source": "scripted_oracle",
+  "results": [
+    {
+      "mode": "A",
+      "corrections": 0,
+      "assisted": 9,
+      "normal": 14,
+      "edge": 0,
+      "learning": [
+        {
+          "seed": 100,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 101,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 102,
+          "success": false,
+          "limit": 12
+        },
+        {
+          "seed": 103,
+          "success": false,
+          "limit": 12
+        },
+        {
+          "seed": 104,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 105,
+          "success": false,
+          "limit": 12
+        },
+        {
+          "seed": 106,
+          "success": false,
+          "limit": 12
+        },
+        {
+          "seed": 107,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 108,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 109,
+          "success": false,
+          "limit": 12
+        },
+        {
+          "seed": 110,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 111,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 112,
+          "success": false,
+          "limit": 12
+        },
+        {
+          "seed": 113,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 114,
+          "success": false,
+          "limit": 12
+        },
+        {
+          "seed": 115,
+          "success": true,
+          "limit": 12
+        }
+      ],
+      "test": [
+        {
+          "seed": 10000,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 13.26
+        },
+        {
+          "seed": 10001,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 39.85
+        },
+        {
+          "seed": 10002,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 36.85
+        },
+        {
+          "seed": 10003,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 60.71
+        },
+        {
+          "seed": 10004,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 44.28
+        },
+        {
+          "seed": 10005,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 8.96
+        },
+        {
+          "seed": 10006,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 82.6
+        },
+        {
+          "seed": 10007,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 76.47
+        },
+        {
+          "seed": 10008,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 16.02
+        },
+        {
+          "seed": 10009,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 35.55
+        },
+        {
+          "seed": 10010,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 35.79
+        },
+        {
+          "seed": 10011,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 92.18
+        },
+        {
+          "seed": 10012,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 6.93
+        },
+        {
+          "seed": 10013,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 40.88
+        },
+        {
+          "seed": 10014,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 106.36
+        },
+        {
+          "seed": 10015,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 16.69
+        },
+        {
+          "seed": 10016,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 26.78
+        },
+        {
+          "seed": 10017,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 30.09
+        },
+        {
+          "seed": 10018,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 12.94
+        },
+        {
+          "seed": 10019,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 24.38
+        },
+        {
+          "seed": 20000,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 89.25
+        },
+        {
+          "seed": 20001,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 99.25
+        },
+        {
+          "seed": 20002,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 101.9
+        },
+        {
+          "seed": 20003,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 100.18
+        },
+        {
+          "seed": 20004,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 88.63
+        },
+        {
+          "seed": 20005,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 96.71
+        },
+        {
+          "seed": 20006,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 95.54
+        },
+        {
+          "seed": 20007,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 103.07
+        },
+        {
+          "seed": 20008,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 102.63
+        },
+        {
+          "seed": 20009,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 93.68
+        },
+        {
+          "seed": 20010,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 102.12
+        },
+        {
+          "seed": 20011,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 91.36
+        },
+        {
+          "seed": 20012,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 95.14
+        },
+        {
+          "seed": 20013,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 98.12
+        },
+        {
+          "seed": 20014,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 89.62
+        },
+        {
+          "seed": 20015,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 97.78
+        },
+        {
+          "seed": 20016,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 100.32
+        },
+        {
+          "seed": 20017,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 99.68
+        },
+        {
+          "seed": 20018,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 98.83
+        },
+        {
+          "seed": 20019,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 94.69
+        }
+      ]
+    },
+    {
+      "mode": "B",
+      "corrections": 5,
+      "assisted": 16,
+      "normal": 20,
+      "edge": 8,
+      "learning": [
+        {
+          "seed": 100,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 101,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 102,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 103,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 104,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 105,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 106,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 107,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 108,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 109,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 110,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 111,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 112,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 113,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 114,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 115,
+          "success": true,
+          "limit": 12
+        }
+      ],
+      "test": [
+        {
+          "seed": 10000,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 6.57
+        },
+        {
+          "seed": 10001,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 6.32
+        },
+        {
+          "seed": 10002,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 9.19
+        },
+        {
+          "seed": 10003,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 4.76
+        },
+        {
+          "seed": 10004,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 10.73
+        },
+        {
+          "seed": 10005,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 5.68
+        },
+        {
+          "seed": 10006,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 16.29
+        },
+        {
+          "seed": 10007,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 11.0
+        },
+        {
+          "seed": 10008,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 7.05
+        },
+        {
+          "seed": 10009,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 4.72
+        },
+        {
+          "seed": 10010,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 9.06
+        },
+        {
+          "seed": 10011,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 4.71
+        },
+        {
+          "seed": 10012,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 8.01
+        },
+        {
+          "seed": 10013,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 4.33
+        },
+        {
+          "seed": 10014,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 17.36
+        },
+        {
+          "seed": 10015,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 7.66
+        },
+        {
+          "seed": 10016,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 8.85
+        },
+        {
+          "seed": 10017,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 8.99
+        },
+        {
+          "seed": 10018,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 7.0
+        },
+        {
+          "seed": 10019,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 7.24
+        },
+        {
+          "seed": 20000,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 11.46
+        },
+        {
+          "seed": 20001,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 19.16
+        },
+        {
+          "seed": 20002,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 21.93
+        },
+        {
+          "seed": 20003,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 20.19
+        },
+        {
+          "seed": 20004,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 11.87
+        },
+        {
+          "seed": 20005,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 12.15
+        },
+        {
+          "seed": 20006,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 18.58
+        },
+        {
+          "seed": 20007,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 22.36
+        },
+        {
+          "seed": 20008,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 22.55
+        },
+        {
+          "seed": 20009,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 11.45
+        },
+        {
+          "seed": 20010,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 21.7
+        },
+        {
+          "seed": 20011,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 10.01
+        },
+        {
+          "seed": 20012,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 10.38
+        },
+        {
+          "seed": 20013,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 20.98
+        },
+        {
+          "seed": 20014,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 12.72
+        },
+        {
+          "seed": 20015,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 20.31
+        },
+        {
+          "seed": 20016,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 20.5
+        },
+        {
+          "seed": 20017,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 20.39
+        },
+        {
+          "seed": 20018,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 19.97
+        },
+        {
+          "seed": 20019,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 18.13
+        }
+      ]
+    },
+    {
+      "mode": "C",
+      "corrections": 8,
+      "assisted": 15,
+      "normal": 20,
+      "edge": 2,
+      "learning": [
+        {
+          "seed": 100,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 101,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 102,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 103,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 104,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 105,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 106,
+          "success": false,
+          "limit": 12
+        },
+        {
+          "seed": 107,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 108,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 109,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 110,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 111,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 112,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 113,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 114,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 115,
+          "success": true,
+          "limit": 12
+        }
+      ],
+      "test": [
+        {
+          "seed": 10000,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 1.7
+        },
+        {
+          "seed": 10001,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 2.5
+        },
+        {
+          "seed": 10002,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 0.5
+        },
+        {
+          "seed": 10003,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 4.63
+        },
+        {
+          "seed": 10004,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 1.27
+        },
+        {
+          "seed": 10005,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 6.84
+        },
+        {
+          "seed": 10006,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 14.01
+        },
+        {
+          "seed": 10007,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 6.96
+        },
+        {
+          "seed": 10008,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 1.1
+        },
+        {
+          "seed": 10009,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 3.22
+        },
+        {
+          "seed": 10010,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 10.22
+        },
+        {
+          "seed": 10011,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 9.19
+        },
+        {
+          "seed": 10012,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 9.56
+        },
+        {
+          "seed": 10013,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 4.57
+        },
+        {
+          "seed": 10014,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 16.83
+        },
+        {
+          "seed": 10015,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 2.3
+        },
+        {
+          "seed": 10016,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 10.0
+        },
+        {
+          "seed": 10017,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 0.78
+        },
+        {
+          "seed": 10018,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 2.89
+        },
+        {
+          "seed": 10019,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 1.33
+        },
+        {
+          "seed": 20000,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 5.62
+        },
+        {
+          "seed": 20001,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 14.57
+        },
+        {
+          "seed": 20002,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 15.37
+        },
+        {
+          "seed": 20003,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 14.85
+        },
+        {
+          "seed": 20004,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 6.02
+        },
+        {
+          "seed": 20005,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 5.96
+        },
+        {
+          "seed": 20006,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 12.94
+        },
+        {
+          "seed": 20007,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 15.9
+        },
+        {
+          "seed": 20008,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 15.63
+        },
+        {
+          "seed": 20009,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 5.49
+        },
+        {
+          "seed": 20010,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 15.53
+        },
+        {
+          "seed": 20011,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 4.49
+        },
+        {
+          "seed": 20012,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 4.78
+        },
+        {
+          "seed": 20013,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 13.65
+        },
+        {
+          "seed": 20014,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 6.73
+        },
+        {
+          "seed": 20015,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 13.63
+        },
+        {
+          "seed": 20016,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 14.86
+        },
+        {
+          "seed": 20017,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 14.56
+        },
+        {
+          "seed": 20018,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 14.23
+        },
+        {
+          "seed": 20019,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 12.63
+        }
+      ]
+    },
+    {
+      "mode": "D",
+      "corrections": 7,
+      "assisted": 15,
+      "normal": 20,
+      "edge": 2,
+      "learning": [
+        {
+          "seed": 100,
+          "success": true,
+          "limit": 12
+        },
+        {
+          "seed": 101,
+          "success": true,
+          "limit": 16.8
+        },
+        {
+          "seed": 102,
+          "success": true,
+          "limit": 16.8
+        },
+        {
+          "seed": 103,
+          "success": true,
+          "limit": 16.8
+        },
+        {
+          "seed": 104,
+          "success": true,
+          "limit": 16.8
+        },
+        {
+          "seed": 105,
+          "success": true,
+          "limit": 16.8
+        },
+        {
+          "seed": 106,
+          "success": false,
+          "limit": 16.8
+        },
+        {
+          "seed": 107,
+          "success": true,
+          "limit": 15.43
+        },
+        {
+          "seed": 108,
+          "success": true,
+          "limit": 15.6
+        },
+        {
+          "seed": 109,
+          "success": true,
+          "limit": 15.6
+        },
+        {
+          "seed": 110,
+          "success": true,
+          "limit": 15.6
+        },
+        {
+          "seed": 111,
+          "success": true,
+          "limit": 15.6
+        },
+        {
+          "seed": 112,
+          "success": true,
+          "limit": 15.6
+        },
+        {
+          "seed": 113,
+          "success": true,
+          "limit": 15.6
+        },
+        {
+          "seed": 114,
+          "success": true,
+          "limit": 15.6
+        },
+        {
+          "seed": 115,
+          "success": true,
+          "limit": 16.8
+        }
+      ],
+      "test": [
+        {
+          "seed": 10000,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 3.68
+        },
+        {
+          "seed": 10001,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 7.25
+        },
+        {
+          "seed": 10002,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 1.38
+        },
+        {
+          "seed": 10003,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 10.46
+        },
+        {
+          "seed": 10004,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 3.02
+        },
+        {
+          "seed": 10005,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 2.48
+        },
+        {
+          "seed": 10006,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 3.01
+        },
+        {
+          "seed": 10007,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 7.61
+        },
+        {
+          "seed": 10008,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 3.89
+        },
+        {
+          "seed": 10009,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 5.32
+        },
+        {
+          "seed": 10010,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 3.09
+        },
+        {
+          "seed": 10011,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 13.57
+        },
+        {
+          "seed": 10012,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 1.55
+        },
+        {
+          "seed": 10013,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 4.9
+        },
+        {
+          "seed": 10014,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 7.98
+        },
+        {
+          "seed": 10015,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 3.13
+        },
+        {
+          "seed": 10016,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 1.96
+        },
+        {
+          "seed": 10017,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 1.89
+        },
+        {
+          "seed": 10018,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 3.42
+        },
+        {
+          "seed": 10019,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 5.02
+        },
+        {
+          "seed": 20000,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 21.0
+        },
+        {
+          "seed": 20001,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 15.84
+        },
+        {
+          "seed": 20002,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 17.44
+        },
+        {
+          "seed": 20003,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 16.4
+        },
+        {
+          "seed": 20004,
+          "lift": true,
+          "success": true,
+          "pick_spread_mm": 21.02
+        },
+        {
+          "seed": 20005,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 23.17
+        },
+        {
+          "seed": 20006,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 14.6
+        },
+        {
+          "seed": 20007,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 17.91
+        },
+        {
+          "seed": 20008,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 17.87
+        },
+        {
+          "seed": 20009,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 22.11
+        },
+        {
+          "seed": 20010,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 17.42
+        },
+        {
+          "seed": 20011,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 20.98
+        },
+        {
+          "seed": 20012,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 22.11
+        },
+        {
+          "seed": 20013,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 16.13
+        },
+        {
+          "seed": 20014,
+          "lift": true,
+          "success": false,
+          "pick_spread_mm": 21.62
+        },
+        {
+          "seed": 20015,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 15.78
+        },
+        {
+          "seed": 20016,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 16.53
+        },
+        {
+          "seed": 20017,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 16.31
+        },
+        {
+          "seed": 20018,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 15.94
+        },
+        {
+          "seed": 20019,
+          "lift": false,
+          "success": false,
+          "pick_spread_mm": 14.23
+        }
+      ]
+    }
+  ]
+}

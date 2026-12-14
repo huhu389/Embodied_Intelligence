@@ -1,0 +1,11 @@
+.venv/
+.packages/
+.webdeps/
+__pycache__/
+*.pyc
+data/
+*.log
+.check/
+.mypy_cache/
+.env
+MUJOCO_LOG.TXT
