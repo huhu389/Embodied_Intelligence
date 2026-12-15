@@ -1,8 +1,19 @@
+import socket
 import unittest
 from tempfile import TemporaryDirectory
 from experiment import Experiment, validate
 from inference import Belief, Explorer
-from app import create_app
+from app import create_app, desktop_port
+
+
+class LauncherTests(unittest.TestCase):
+    def test_busy_port_is_not_reused_by_desktop_launcher(self):
+        with socket.socket() as existing:
+            existing.bind(("127.0.0.1", 0))
+            existing.listen()
+            port = existing.getsockname()[1]
+            self.assertEqual(desktop_port(port), 0)
+        self.assertEqual(desktop_port(port), port)
 
 
 class ReasoningTests(unittest.TestCase):

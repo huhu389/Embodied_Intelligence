@@ -37,12 +37,31 @@ async function post(op,extra={}){
   if(!response.ok)throw Error(json.error||'请求失败');
   return json;
 }
+// Flask can serve freshly edited JS from a Python process started before
+// movable layouts existed. Map its 27-value frame to the fixed tabletop.
+function readProbeState(raw){
+  if(!raw?.config||!Array.isArray(raw.frame)||raw.frame.length<27||
+     !Array.isArray(raw.memory)||raw.memory.length!==3||!raw.events?.length){
+    throw Error('实验状态不完整，请重新启动实验室。');
+  }
+  const legacy=!Number.isInteger(raw.config.items);
+  const items=legacy?-1:raw.config.items;
+  if(raw.frame.length!==27+7*Math.max(items,0)){
+    throw Error('桌面布局与仿真数据不匹配，请重新启动实验室。');
+  }
+  return {...raw,legacy,
+    config:{...raw.config,items,layout_seed:raw.config.layout_seed??initial.layout_seed},
+    blocked:raw.blocked??{},risks:raw.risks??[null,null,null],
+    interventions:raw.interventions??0,sim_time:raw.sim_time??raw.reading?.[0]??0,
+    prior:raw.prior??[{}, {}, {}]
+  };
+}
 async function act(op,extra={}){
   if(dragging&&op!=='drag')return;
   if(locked){if(op!=='tick')setTimeout(()=>act(op,extra),55);return}
   locked=true;clearTimeout(timer);
   try{
-    s=await post(op,extra);
+    s=readProbeState(await post(op,extra));
     if(op==='state'&&s.status==='ready'){
       for(const k of ['items','layout_seed','shape'])config[k]=s.config[k];
       setTask();
@@ -95,7 +114,7 @@ function summary(){
   txt('budget','试探 '+s.count+' / '+c.budget);
   txt('method',methods[c.strategy]);
   $('beliefs').innerHTML=s.memory.map((b,i)=>{
-    const n=b.mean,prior=s.prior[i].mean;
+    const n=b.mean,prior=s.prior[i]?.mean;
     const pos=v=>Math.min(100,v/5)+'%';
     const meta=n==null?(b.failures?'读数无效':'待测'):b.fresh?'± '+(1.96*b.sd).toFixed(1)+' g':'历史 · 待复核';
     const line=c.objective==='max'?'':'<i style="left:'+pos(c.target)+'"></i>';
@@ -113,12 +132,14 @@ function display(){
   const running=s.status==='running',finished=s.status==='finished',wait=s.status==='budget',idle=finished||s.status==='ready';
   const fixed=s.config.items<0;
   $('items').value=s.config.items;
-  $('items').disabled=$('resetLayout').disabled=!idle;
+  $('items').disabled=$('resetLayout').disabled=!idle||s.legacy;
+  $('layoutSeed').disabled=s.legacy;
   $('shuffle').disabled=!idle||fixed;
   txt('layoutInfo',(fixed?'固定工位':'布局 '+s.config.layout_seed)+'　干预 '+s.interventions+' 次');
   const blocked=s.status==='blocked';
-  $('hint').classList.toggle('warn',blocked||s.tray_busy||!!Object.keys(s.blocked).length);
+  $('hint').classList.toggle('warn',s.legacy||blocked||s.tray_busy||!!Object.keys(s.blocked).length);
   txt('dragHint',fixed?'固定工位用于复现原实验，切换随机布局可拖动。':finished?'本轮已结束 · 点击复原重新布置':blocked?'请移开障碍物，复扫后继续':s.carrying?'交付中 · 已锁定桌面':s.tray_busy?'OUT 交付区被占用，请移开物品':'拖动物体施加干扰 · 松开后自动复扫');
+  if(s.legacy)txt('dragHint','旧版服务仅支持固定工位。重新双击「启动实验室」即可打开新版，当前记录仍保留在本页。');
   txt('riskInfo',fixed?'':'碰撞风险　'+Array.from(ids,(v,i)=>v+' '+(s.risks[i]==null?'—':Math.round(s.risks[i]*100)+'%')).join('　'));
   txt('trial','RUN '+String(s.run).padStart(3,'0'));
   txt('stage',s.status==='paused'?'已暂停':s.stage);
@@ -162,7 +183,7 @@ $('items').onchange=()=>{config.items=+$('items').value;scene()};
 $('shuffle').onclick=()=>{config.layout_seed=Math.floor(Math.random()*1000000);scene()};
 $('resetLayout').onclick=scene;
 function update(){
-  if(config.shape!==s.config.shape||config.layout_seed!==s.config.layout_seed)scene();
+  if(!s.legacy&&(config.shape!==s.config.shape||config.layout_seed!==s.config.layout_seed))scene();
   else if(s.status==='ready')summary();
   toast('任务已设置 · '+$('task').value);
 }

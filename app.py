@@ -1,12 +1,15 @@
 """Local single-user lab. Use one browser tab per data directory."""
 
 import argparse
+import errno
 import json
+import socket
 import threading
 import webbrowser
 from pathlib import Path
 
 from flask import Flask, send_from_directory, request, abort, jsonify
+from werkzeug.serving import make_server
 from lab import Lab
 from sim import scene
 from assistant_lab import Assistant
@@ -118,6 +121,18 @@ def create_app(root="data"):
     return app
 
 
+def desktop_port(preferred):
+    """Keep an existing lab session intact when the desktop launcher runs again."""
+    with socket.socket() as test:
+        try:
+            test.bind(("127.0.0.1", preferred))
+        except OSError as exc:
+            if exc.errno not in (errno.EADDRINUSE, errno.EACCES):
+                raise
+            return 0  # The OS will assign an unused loopback port.
+    return preferred
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=5178)
@@ -125,12 +140,15 @@ if __name__ == "__main__":
     parser.add_argument("--open", action="store_true")
     args = parser.parse_args()
     application = create_app(args.data)
-    if args.open:
-        threading.Timer(
-            1.0, webbrowser.open, args=[f"http://127.0.0.1:{args.port}/training"]
-        ).start()
     import logging
 
     logging.getLogger("werkzeug").setLevel(logging.WARNING)
-    print(f"http://127.0.0.1:{args.port}", flush=True)
-    application.run(host="127.0.0.1", port=args.port, threaded=False)
+    port = desktop_port(args.port) if args.open else args.port
+    with make_server("127.0.0.1", port, application) as server:
+        url = f"http://127.0.0.1:{server.server_port}"
+        print(url, flush=True)
+        if args.open:
+            threading.Thread(
+                target=webbrowser.open, args=(url + "/training",), daemon=True
+            ).start()
+        server.serve_forever()
