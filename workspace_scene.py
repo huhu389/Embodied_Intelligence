@@ -7,11 +7,13 @@ from clutter import PROPS, observe, pull
 from inference import LETTERS
 from probe_world import TRAY
 from sim import OPEN, HIGH, LOW
+from push_planner import plan, center
 
 
 class WorkspaceScene:
     def inspect_table(self):
         self.depth, pts, ids = observe(self.rig)
+        self.points, self.ids = pts, ids
         self.centers = {}
         self.blocked = {}
         self.risks = [None] * 3
@@ -35,22 +37,69 @@ class WorkspaceScene:
             if self.memory[i].fresh:
                 self.memory[i].decay()
 
-    def check_access(self, action):
-        if self.c["items"] < 0:
-            return False
-        if action == "deliver" and self.tray_busy:
-            why = "交付区被占用，请移开 OUT 附近的物体。"
-        elif action == "stop" and self.blocked:
-            why = (
-                "、".join(LETTERS[i] + " " + v for i, v in self.blocked.items())
-                + "。请拖开障碍，再复扫。"
-            )
-        else:
-            return False
-        self.status = "blocked"
-        self.stage = "等待清障"
-        self.log("清障", why)
-        return True
+    def clearance_plan(self, action):
+        if self.c["items"] < 0 or not (self.blocked or self.tray_busy):
+            return None
+        targets = [-1] if self.tray_busy else []
+        if action != "deliver":
+            targets += [
+                i
+                for i in self.blocked
+                if self.risks[i] is not None and self.memory[i].failures < 2
+            ]
+        if not targets:
+            return None
+        return plan(self.points, self.ids, self.depth, targets, self.pushes)
+
+    def clear_path(self, move):
+        i, j = move["target"], move["body"]
+        source = LETTERS[j] + " 样本" if j < 3 else PROPS[j - 3][0]
+        zone = LETTERS[i] + " 夹持区" if i >= 0 else "交付区"
+        self.focus = i if i >= 0 else self.focus
+        self.clearing = True
+        move.update(time=round(self.rig.d.time, 3), risks_before=self.risks)
+        self.pushes.append(move)
+        self.log("清障", f"{zone}受阻，计划用闭合夹爪推开{source}。")
+        before = self.depth
+        start, end = move["start"], move["end"]
+        closed = 0.007
+        yield from self.motion("清障 · 定位", self.rig.travel(start), start)
+        yield from self.move("清障 · 合爪", start, HIGH, closed, 10)
+        yield from self.move("清障 · 下降", start, LOW, closed, 22)
+        yield from self.move(
+            "清障 · 推移", end, LOW, closed, max(18, round(dist(start, end) / 0.0035))
+        )
+        yield from self.move("清障 · 撤回", end, HIGH, closed, 18)
+        yield from self.move("清障 · 复扫", end, HIGH, OPEN, 10)
+        self.scan()
+        self.clearing = False
+        visible = self.points[self.ids == j, :2]
+        after = center(visible).tolist() if len(visible) else None
+        displacement = round(dist(move["before"], after) * 1000) if after else None
+        changed = self.invalidate_moved(before)
+        free = i in self.centers if i >= 0 else not self.tray_busy
+        move.update(
+            after=after,
+            displacement_mm=displacement,
+            risks_after=self.risks,
+            cleared=free,
+            invalidated=changed,
+        )
+        observed = f"位移 {displacement} mm" if after else "离开视野"
+        result = "已恢复通行" if free else "仍受阻，重新选择方向"
+        self.log("复扫", f"{source}{observed}，{zone}{result}。")
+
+    def invalidate_moved(self, before):
+        changed = []
+        for j, (old, new) in enumerate(zip(before, self.depth)):
+            if (old is None) != (new is None) or (
+                old and new and dist(old[:2], new[:2]) > 0.008
+            ):
+                self.memory[j].decay()
+                changed.append(LETTERS[j])
+                if self.policy.retry == j:
+                    self.policy.retry = None
+        return changed
 
     def recover(self):
         x, y, z, gap = self.rig.pose
@@ -77,6 +126,8 @@ class WorkspaceScene:
             or not all(type(x) in (int, float) and isfinite(x) for x in point)
         ):
             raise ValueError("请在自由布局中拖动桌面物品")
+        if self.clearing:
+            raise ValueError("正在自主清障，请等待复扫")
         if self.carrying:
             raise ValueError("交付夹持期间暂时锁定桌面，请在探索或接近阶段干预")
         if self.drag and self.drag["index"] != i:
@@ -103,15 +154,7 @@ class WorkspaceScene:
         event = self.drag
         self.drag = None
         self.scan()
-        changed = []
-        for j, (old, new) in enumerate(zip(event["before"], self.depth)):
-            if (old is None) != (new is None) or (
-                old and new and dist(old[:2], new[:2]) > 0.008
-            ):
-                self.memory[j].decay()
-                changed.append(LETTERS[j])
-                if self.policy.retry == j:
-                    self.policy.retry = None
+        changed = self.invalidate_moved(event["before"])
         mm = round(dist(coord, event["start"]) * 1000)
         event.update(
             end=coord.tolist(),
@@ -146,5 +189,3 @@ class WorkspaceScene:
             self.trace = []
             self.runner = self.recover()
             self.log("重规划", "放弃原路径，重新评估可达样本。已发起的试探计入预算。")
-        elif self.status == "blocked":
-            self.log("复扫", "清理完成后点击「复扫继续」。")

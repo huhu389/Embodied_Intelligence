@@ -94,6 +94,8 @@ class Experiment(WorkspaceScene):
         )
         self.staged = staged
         self.carrying = False
+        self.clearing = False
+        self.pushes = []
         self.drag = None
         self.interventions = []
         self.initial_pose = self.rig.d.qpos[6:].tolist()
@@ -257,9 +259,15 @@ class Experiment(WorkspaceScene):
             }
             action, i, grip, why = self.policy.decide(distances)
             self.focus = i
-            if self.check_access(action):
-                yield
+            plan = self.clearance_plan(action)
+            if plan:
+                yield from self.clear_path(plan)
                 continue
+            if (action == "deliver" and self.tray_busy) or (
+                action == "stop" and self.blocked
+            ):
+                self.end("abstain", "未找到可行的清障路径或已达到清障上限，本轮停止。")
+                return
             if action == "probe" and self.count >= self.c["budget"]:
                 self.status = "budget"
                 self.stage = "等待授权"
@@ -284,6 +292,8 @@ class Experiment(WorkspaceScene):
     def end(self, outcome, reason):
         self.log("结束", reason)
         self.status = "finished"
+        self.clearing = False
+        self.carrying = False
         self.stage = "已结束"
         self.scan()
         self.banks[self.bank] = deepcopy(self.memory)
@@ -299,6 +309,7 @@ class Experiment(WorkspaceScene):
                 weights_sha256=self.weight_id,
                 initial_pose=self.initial_pose,
                 interventions=self.interventions,
+                pushes=self.pushes,
                 result=self.result,
                 prior=self.prior,
                 posterior=self.policy.snapshot(),
@@ -346,9 +357,8 @@ class Experiment(WorkspaceScene):
             if self.blocked:
                 self.log(
                     "避让",
-                    "暂时跳过 "
-                    + "、".join(LETTERS[i] for i in self.blocked)
-                    + "，先检查可达样本。",
+                    "、".join(LETTERS[i] for i in self.blocked)
+                    + " 区域受阻，评估自主清障路径。",
                 )
             self.runner = self.routine()
             self.status = "running"
@@ -364,9 +374,6 @@ class Experiment(WorkspaceScene):
             )
         elif op == "drag":
             self.disturb(args)
-        elif op == "rescan" and self.status == "blocked":
-            self.status = "running"
-            self.tick(1)
         elif op == "tick":
             self.tick()
         elif op == "pause" and self.status in ("paused", "running"):
@@ -375,7 +382,7 @@ class Experiment(WorkspaceScene):
             self.c["budget"] += 1
             self.status = "running"
             self.log("授权", "实验员追加 1 次试探。")
-        elif op == "stop" and self.status in ("budget", "running", "paused", "blocked"):
+        elif op == "stop" and self.status in ("budget", "running", "paused"):
             self.end("stopped", "实验员终止本轮。")
         elif op == "reveal" and self.status == "finished":
             self.visible = True
@@ -402,6 +409,8 @@ class Experiment(WorkspaceScene):
             tray_busy=self.tray_busy,
             interventions=len(self.interventions),
             carrying=self.carrying,
+            clearing=self.clearing,
+            push_count=len(self.pushes),
             focus=self.focus,
             count=self.count,
             depth=self.depth,

@@ -27,6 +27,7 @@
 </div>
 <div id="hint"><span id="dragHint"></span><span id="riskInfo" style="float:right"></span></div>
 <form id="instruction"><b>任务</b><input id="task" maxlength="64" aria-label="任务指令" value="我渴了，找一杯至少有 200 克水的杯子"><button id="apply" title="解析指令并更新实验配置">应用指令 ↵</button></form>
+<div id="taskNote" hidden><span id="taskText" role="status"></span><button id="switchTask" hidden>结束本轮并切换</button></div>
 </article>
 <article class="inference">
 <div class="section"><h2>载荷估计</h2><span class="unit">净重 / g</span></div>
@@ -73,13 +74,13 @@
 <button class="accent">保存本轮设置</button>
 </form></dialog>
 <dialog id="manual"><div class="section"><h2>如何做一次盲测</h2><button data-close>关闭 ×</button></div>
-<h3>00　布置与干预</h3><p>在随机桌面中，拖动带字母的容器或旁边的物品。可在开始前、探索中、暂停或等待清障时操作。松手后自动复扫。将笔或胶带放到杯子侧面，观察碰撞风险。若机器人请求清障，请移开障碍并点击「复扫继续」。交付夹持期间锁定拖动。换一组或复原会清除当前摆位，请先导出所需记录。</p>
-<h3>01　给机器人一个目标</h3><p>输入“我渴了”“我饿了，找最重的食品盒”或“至少有 250 克水”，点应用指令。初始任务可直接开始。实验设置可指定三个隐藏载荷，也能随机产生。</p>
+<h3>00　布置与干预</h3><p>在准备或探索时拖动容器和杂物。松手后自动复扫。将胶带放到杯子侧面，观察机器人合拢夹爪、推开障碍、复扫并继续任务。清障和交付期间暂时锁定拖动。若无可行路径，机器人会停止并说明原因。换一组或复原会清除当前摆位，请先导出所需记录。</p>
+<h3>01　给机器人一个目标</h3><p>输入“我渴了”“我饿了，找最重的食品盒”或“至少有 250 克水”，直接开始或按回车应用。执行时可编辑下一轮任务，点击「结束本轮并切换」立即重开。实验设置可指定三个隐藏载荷，也能随机产生。</p>
 <h3>02　看它如何判断</h3><p>同类容器外观和空重相同，空重为 90 g。机器人先轻夹试提 22 mm，网络用 52 帧测力和深度信号判断稳定性、选择复测档位并估计净重。观测明细可查模型输出。区间由验证误差近似，低摩擦下可能失准。点击「模型训练」可以自己重训。</p>
 <h3>03　改变环境</h3><p>第一次结束后揭示真值。进入设置交换 A、C 的载荷，保留记忆并再次启动。检查机器人是否先验证上轮候选、拒绝旧估计。也可以减少试探预算，决定是否批准追加试探。</p>
 <h3>04　比较结果</h3><p>选择固定顺序或仅测力策略，勾选忽略历史，保持其余参数一致。记录本轮试探、误判和交付结果。每轮结束后揭示真值即可导出本次服务的全部记录。关闭服务前请先导出。</p>
 </dialog>
 <dialog id="log"><div class="section"><h2>本轮观测明细</h2><button data-close>关闭 ×</button></div><div id="rows"></div></dialog>
 <div id="toast" hidden role="status"></div>
-<script type="module" src="/static/probe.js?v=5.1"></script>
+<script type="module" src="/static/probe.js?v=6.0"></script>
 </html>

@@ -42,6 +42,7 @@ def trial(job):
         condition=condition,
         first=first,
         actions=e.count,
+        pushes=e.pushes,
         shift_mm=e.interventions[0]["displacement_mm"] if e.interventions else None,
         outcome=e.result["outcome"] if e.result else e.status,
         success=bool(e.runs and e.runs[-1]["evaluation"]["success"]),
@@ -61,4 +62,6 @@ if __name__ == "__main__":
             Counter(r["outcome"] for r in group),
         )
     Path("data").mkdir(exist_ok=True)
-    Path("data/clutter.json").write_text(json.dumps(results, indent=2), encoding="utf8")
+    Path("data/autonomous.json").write_text(
+        json.dumps(results, indent=2), encoding="utf8"
+    )

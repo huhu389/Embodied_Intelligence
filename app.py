@@ -3,6 +3,7 @@
 import argparse
 import errno
 import json
+import math
 import socket
 import threading
 import webbrowser
@@ -17,14 +18,32 @@ from experiment import Experiment
 from training_jobs import TrainingJob
 
 
-def create_app(root="data"):
+def create_app(root="data", layout=None):
     app = Flask(__name__)
     app.config.update(MAX_CONTENT_LENGTH=4096, TRUSTED_HOSTS=["localhost", "127.0.0.1"])
     lab = Lab(root)
     lock = threading.Lock()
     assistant = None
     experiment = Experiment()
-    experiment.prepare(dict(items=8, layout_seed=4), True)
+    if layout is None:
+        experiment.prepare(dict(items=8, layout_seed=4), True)
+    else:
+        # Replay visible object poses only. Start a fresh trial with no labels,
+        # inherited measurements or robot motion from the earlier session.
+        saved = json.loads(Path(layout).read_text(encoding="utf-8-sig"))
+        config = {k: saved["config"][k] for k in ("items", "layout_seed", "shape")}
+        poses = saved["frame"][6:]
+        if (
+            config["items"] not in (0, 4, 8)
+            or len(poses) != 7 * (3 + config["items"])
+            or not all(math.isfinite(v) and abs(v) <= 1.01 for v in poses)
+            or any(
+                abs(math.hypot(*poses[k + 3 : k + 7]) - 1) > 0.01
+                for k in range(0, len(poses), 7)
+            )
+        ):
+            raise ValueError("桌面快照中的物体姿态无效")
+        experiment.prepare(config, True, poses)
     training = TrainingJob(root)
 
     @app.get("/training")
@@ -138,8 +157,11 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=5178)
     parser.add_argument("--data", type=Path, default=Path(__file__).with_name("data"))
     parser.add_argument("--open", action="store_true")
+    parser.add_argument(
+        "--layout", type=Path, help="Start with object poses saved from /probe state"
+    )
     args = parser.parse_args()
-    application = create_app(args.data)
+    application = create_app(args.data, args.layout)
     import logging
 
     logging.getLogger("werkzeug").setLevel(logging.WARNING)

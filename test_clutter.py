@@ -47,19 +47,19 @@ class SceneTests(unittest.TestCase):
 
     def test_tape_occlusion_and_recovery(self):
         e = self.e
-        old = e.rig.frame()[34:36]
         x, y = e.depth[2][:2]
         drag(e, 4, x + 0.072, y)
         self.assertIn(2, e.blocked)
         self.assertNotIn(2, e.centers)
         e.command("start", dict(config=BASE))
         e.tick(5000)
-        self.assertEqual(e.status, "blocked")
-        self.assertNotIn(2, [r["i"] for r in e.samples])
-        drag(e, 4, *old)
-        self.assertNotIn(2, e.blocked)
-        e.command("rescan", {})
-        e.tick(5000)
+        self.assertEqual(e.status, "finished")
+        self.assertEqual(len(e.interventions), 1)
+        self.assertEqual(e.pushes[0]["body"], 4)
+        self.assertGreater(e.pushes[0]["displacement_mm"], 40)
+        self.assertTrue(e.pushes[0]["cleared"])
+        self.assertTrue(np.all(e.rig.d.xfrc_applied == 0))
+        self.assertIn(2, [r["i"] for r in e.samples])
         self.assertTrue(e.runs[-1]["evaluation"]["success"])
 
     def test_interrupt_and_replan(self):
@@ -78,6 +78,35 @@ class SceneTests(unittest.TestCase):
         e.tick(5000)
         self.assertNotEqual(e.status, "running")
         self.assertLess(len(e.samples), e.count)
+
+    def test_robot_clears_output_without_operator(self):
+        e = self.e
+        drag(e, 10, 0, -0.205)
+        self.assertTrue(e.tray_busy)
+        e.command("start", dict(config=BASE))
+        self.assertTrue(e.clearing)
+        e.command("pause", {})
+        q = e.rig.frame()
+        e.tick(40)
+        self.assertEqual(q, e.rig.frame())
+        e.command("pause", {})
+        e.tick(5000)
+        self.assertEqual(e.status, "finished")
+        self.assertTrue(e.runs[-1]["evaluation"]["success"])
+        self.assertEqual(e.pushes[0]["target"], -1)
+        self.assertTrue(e.pushes[0]["cleared"])
+
+    def test_no_path_is_terminal(self):
+        from unittest.mock import patch
+
+        e = self.e
+        drag(e, 10, 0, -0.205)
+        with patch("workspace_scene.plan", return_value=None):
+            e.command("start", dict(config=BASE))
+            e.tick(5000)
+        self.assertEqual(e.status, "finished")
+        self.assertEqual(e.result["outcome"], "abstain")
+        self.assertFalse(e.pushes)
 
     def test_invalid_input(self):
         for idx, x in [(11, 0), (-1, 0.1), (0, float("nan")), (0, 1e400)]:
@@ -100,7 +129,9 @@ class SceneTests(unittest.TestCase):
         self.assertEqual((pred & ~y).sum(), expected["false_alarm"])
 
     def test_paired_replay(self):
-        data = json.loads((Path(__file__).parent / "models/clutter.json").read_text())
+        data = json.loads(
+            (Path(__file__).parent / "models/autonomous.json").read_text()
+        )
         for i, name in enumerate(["scatter", "clutter", "drag"]):
             self.assertEqual(data[i * 40], trial((0, name)))
 

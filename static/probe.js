@@ -5,12 +5,13 @@ const ids='ABC';
 const methods={learned:'预训练网络',local:'本机最新训练',active:'规则 · 自主选点',fixed:'固定顺序 + 复测',force_only:'仅测力'};
 const initial={items:8,layout_seed:4,shape:'cup',loads:[0,140,360],friction:[1.25,1.15,1.1],target:200,objective:'threshold',strategy:'learned',errors:1,noise:.1,budget:6,seed:42};
 let config=structuredClone(initial),random=false,forget=false,s,timer,notifyTimer,locked=false;
+let dirty=false,queued=false,switching=false;
 let pending=null,pumping=false,dragging=false,ending=false;
 function schedule(){
   clearTimeout(timer);
   if(!dragging&&s?.status==='running')timer=setTimeout(()=>act('tick'),65);
 }
-enableDrag(()=>s&&s.config.items>=0&&s.status!=='finished'&&!s.carrying&&!ending,async(index,xy,release)=>{
+enableDrag(()=>s&&s.config.items>=0&&s.status!=='finished'&&!s.carrying&&!s.clearing&&!ending&&!switching,async(index,xy,release)=>{
   if(ending)return;
   dragging=true;ending=release;
   clearTimeout(timer);
@@ -58,10 +59,12 @@ function readProbeState(raw){
 }
 async function act(op,extra={}){
   if(dragging&&op!=='drag')return;
-  if(locked){if(op!=='tick')setTimeout(()=>act(op,extra),55);return}
+  if(locked&&op==='tick')return;
+  while(locked)await new Promise(resolve=>setTimeout(resolve,20));
   locked=true;clearTimeout(timer);
   try{
     s=readProbeState(await post(op,extra));
+    if(op==='start')queued=false;
     if(op==='state'&&s.status==='ready'){
       for(const k of ['items','layout_seed','shape'])config[k]=s.config[k];
       setTask();
@@ -76,7 +79,8 @@ async function act(op,extra={}){
       }
     }
     display();
-  }catch(e){toast(e.message)}
+    return true;
+  }catch(e){toast(e.message);return false}
   finally{
     locked=false;
     schedule();
@@ -110,7 +114,7 @@ function scope(el=$('trace'),values=s?.trace){
 new ResizeObserver(()=>scope()).observe($('scope'));
 function summary(){
   const c=s.status==='ready'?config:s.config;
-  txt('goal',(c.shape==='cup'?'水杯':'食品盒')+(c.objective==='max'?' · 最大净重':' · ≥ '+c.target+' g'));
+  txt('goal',taskLabel(c));
   txt('budget','试探 '+s.count+' / '+c.budget);
   txt('method',methods[c.strategy]);
   $('beliefs').innerHTML=s.memory.map((b,i)=>{
@@ -135,10 +139,10 @@ function display(){
   $('items').disabled=$('resetLayout').disabled=!idle||s.legacy;
   $('layoutSeed').disabled=s.legacy;
   $('shuffle').disabled=!idle||fixed;
-  txt('layoutInfo',(fixed?'固定工位':'布局 '+s.config.layout_seed)+'　干预 '+s.interventions+' 次');
+  txt('layoutInfo',(fixed?'固定工位':'布局 '+s.config.layout_seed)+'　干预 '+s.interventions+' 次'+(s.push_count?'　自主清障 '+s.push_count+' 次':''));
   const blocked=s.status==='blocked';
   $('hint').classList.toggle('warn',s.legacy||blocked||s.tray_busy||!!Object.keys(s.blocked).length);
-  txt('dragHint',fixed?'固定工位用于复现原实验，切换随机布局可拖动。':finished?'本轮已结束 · 点击复原重新布置':blocked?'请移开障碍物，复扫后继续':s.carrying?'交付中 · 已锁定桌面':s.tray_busy?'OUT 交付区被占用，请移开物品':'拖动物体施加干扰 · 松开后自动复扫');
+  txt('dragHint',fixed?'固定工位用于复现原实验，切换随机布局可拖动。':finished?'本轮已结束 · 点击复原重新布置':blocked?'旧版服务不支持自主清障，请打开新版实验室':s.clearing?'自主清障中 · 推移后自动复扫':s.carrying?'交付中 · 已锁定桌面':s.tray_busy?'交付区被占用 · 将自动规划清障':'拖动物体施加干扰 · 松开后自动复扫');
   if(s.legacy)txt('dragHint','旧版服务仅支持固定工位。重新双击「启动实验室」即可打开新版，当前记录仍保留在本页。');
   txt('riskInfo',fixed?'':'碰撞风险　'+Array.from(ids,(v,i)=>v+' '+(s.risks[i]==null?'—':Math.round(s.risks[i]*100)+'%')).join('　'));
   txt('trial','RUN '+String(s.run).padStart(3,'0'));
@@ -152,7 +156,8 @@ function display(){
   txt('reason',last.message);
   txt('start',blocked?'复扫继续':running?'暂停':wait?'追加一次':s.status==='paused'?'继续':finished?'下一轮盲测':'开始盲测');
   $('start').disabled=wait&&s.config.budget>=12;
-  $('settings').disabled=$('apply').disabled=$('task').disabled=!idle;
+  $('settings').disabled=!idle;
+  taskFeedback();
   $('stop').hidden=idle;
   $('review').hidden=!finished;
   $('truth').disabled=!!s.reveal;
@@ -172,7 +177,22 @@ function display(){
     log.scrollTop=0;
   }
 }
+function taskLabel(c){
+  return (c.shape==='cup'?'水杯':'食品盒')+(c.objective==='max'?' · 最大净重':' · ≥ '+c.target+' g');
+}
+function taskFeedback(){
+  if(!s)return;
+  const active=!['ready','finished'].includes(s.status);
+  txt('apply',active?'设为下轮 ↵':'应用指令 ↵');
+  $('taskNote').hidden=!active&&!dirty&&!queued;
+  $('switchTask').hidden=!active||(!queued&&!dirty);
+  $('switchTask').disabled=switching;
+  txt('taskText',dirty?(active?'可设为下轮，或结束本轮后立即切换。':'点击开始会直接采用输入的新任务。'):
+    queued?'下一轮　'+taskLabel(config):'执行中可编辑下一轮任务，本轮数据仍按原目标评估。');
+}
+$('task').oninput=()=>{dirty=true;taskFeedback()};
 function setTask(){
+  dirty=false;
   $('task').value=(config.shape==='cup'?'我渴了，':'我饿了，')+(config.objective==='max'?'找最重的样本':'找净重至少 '+config.target+' 克的样本');
 }
 function scene(){
@@ -183,13 +203,17 @@ $('items').onchange=()=>{config.items=+$('items').value;scene()};
 $('shuffle').onclick=()=>{config.layout_seed=Math.floor(Math.random()*1000000);scene()};
 $('resetLayout').onclick=scene;
 function update(){
-  if(!s.legacy&&(config.shape!==s.config.shape||config.layout_seed!==s.config.layout_seed))scene();
+  queued=s.status!=='ready';
+  if(!s.legacy&&s.status==='ready'&&(config.shape!==s.config.shape||config.layout_seed!==s.config.layout_seed))scene();
   else if(s.status==='ready')summary();
-  toast('任务已设置 · '+$('task').value);
+  taskFeedback();
+  toast((queued?'已设为下一轮 · ':'任务已设置 · ')+taskLabel(config));
 }
-$('instruction').onsubmit=e=>{
-  e.preventDefault();
-  const t=$('task').value;
+function readTask(){
+  const t=$('task').value.trim().normalize('NFKC');
+  if(/最轻|最少|不超过|至多|小于|低于|少于|最多\s*\d|最小/.test(t))return toast('当前支持最低净重或最重样本，请调整任务。');
+  if(/渴|杯|水|喝/.test(t)&&/饿|食|盒|吃/.test(t))return toast('每轮只选一种容器，请单独指定水杯或食品盒。');
+  if(/[.负-]\s*\d|\d+\s*(kg|公斤|千克)/i.test(t))return toast('请用整数克表示净重，例如 250 克。');
   const m=t.match(/(\d+)\s*(克|g|毫升|ml)/i);
   if(!m&&!/渴|饿|杯|水|吃|喝|食|盒|重|最多/.test(t))return toast('试试“我渴了”或“找最重的食品盒”');
   if(m&&(+m[1]<10||+m[1]>470))return toast('净重范围为 10–470 克');
@@ -198,13 +222,27 @@ $('instruction').onsubmit=e=>{
   else if(/饿|食|盒|吃/.test(t))config.shape='box';
   config.objective=/最重|最多/.test(t)?'max':'threshold';
   if(m)config.target=+m[1];
-  setTask();update();
+  dirty=false;
+  return true;
+}
+$('instruction').onsubmit=e=>{
+  e.preventDefault();
+  if(s&&readTask())update();
+};
+$('switchTask').onclick=async()=>{
+  if(switching||dragging||(dirty&&!readTask()))return;
+  switching=true;queued=true;taskFeedback();
+  try{
+    if(s.status!=='finished'&&!await act('stop'))return;
+    await act('start',{config,random,forget});
+  }finally{switching=false;taskFeedback()}
 };
 $('start').onclick=()=>{
-  if(!s)return;
+  if(!s||switching)return;
   if(s.status==='blocked')return act('rescan');
   if(s.status==='budget')return act('extend');
   if(['running','paused'].includes(s.status))return act('pause');
+  if(dirty&&!readTask())return;
   act('start',{config,random,forget});
 };
 $('stop').onclick=()=>act('stop');
