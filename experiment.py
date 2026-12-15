@@ -9,9 +9,12 @@ from inference import Explorer, Belief, LETTERS
 from probe_world import Rig, STATIONS, TRAY, GRIPS, LIFT
 from sim import OPEN, HIGH, LOW
 from contact_model import BUNDLED
-from learned_policy import LearnedExplorer
+from learned_policy import LearnedExplorer, force_gate
+from workspace_scene import WorkspaceScene
 
 DEFAULT = dict(
+    items=-1,
+    layout_seed=42,
     errors=0,
     loads=[0, 140, 360],
     friction=[1.25, 1.15, 1.1],
@@ -40,6 +43,10 @@ def validate(config):
         and 10 <= c["target"] <= 470
         and type(c["budget"]) is int
         and 1 <= c["budget"] <= 12
+        and type(c["items"]) is int
+        and c["items"] in (-1, 0, 4, 8)
+        and type(c["layout_seed"]) is int
+        and 0 <= c["layout_seed"] <= 2**32 - 1
         and type(c["seed"]) is int
         and 0 <= c["seed"] <= 2**32 - 1
     ):
@@ -53,14 +60,14 @@ def validate(config):
     return {k: c[k] for k in DEFAULT}
 
 
-class Experiment:
+class Experiment(WorkspaceScene):
     def __init__(self):
         self.local_weights = None
         self.banks = {}
         self.runs = []
         self.prepare(DEFAULT, False)
 
-    def prepare(self, config, forget):
+    def prepare(self, config, forget, staged=None):
         config = validate(config)
         path = BUNDLED if config["strategy"] == "learned" else self.local_weights
         if config["strategy"] in ("learned", "local") and (
@@ -70,6 +77,7 @@ class Experiment:
         self.bank = (
             config["strategy"],
             config["shape"],
+            config["items"],
             path if config["strategy"] == "local" else None,
         )
         self.c = config
@@ -80,7 +88,18 @@ class Experiment:
             config["seed"],
             config["noise"],
             config["errors"],
+            config["items"],
+            config["layout_seed"],
+            staged,
         )
+        self.staged = staged
+        self.carrying = False
+        self.drag = None
+        self.interventions = []
+        self.initial_pose = self.rig.d.qpos[6:].tolist()
+        self.blocked = {}
+        self.tray_busy = False
+        self.risks = [None] * 3
         self.memory = (
             deepcopy(self.banks[self.bank])
             if not forget and self.bank in self.banks
@@ -96,6 +115,8 @@ class Experiment:
             self.policy = LearnedExplorer(
                 self.memory, config["objective"], config["target"], path
             )
+            if config["items"] >= 0:
+                self.policy.force_limit = force_gate(path)
         else:
             self.policy = Explorer(
                 self.memory, config["objective"], config["target"], config["strategy"]
@@ -113,10 +134,13 @@ class Experiment:
         self.current = None
         self.scan()
         self.log(
-            "标定", f"深度相机发现 {len(self.centers)} 个样本。外观不能确定净载荷。"
+            "标定",
+            f"深度相机发现 {sum(p is not None for p in self.depth)} 个样本，当前可接近 {len(self.centers)} 个。",
         )
 
     def scan(self):
+        if self.c["items"] >= 0:
+            return self.inspect_table()
         self.centers = {}
         self.depth = []
         for i, station in enumerate(STATIONS):
@@ -212,6 +236,7 @@ class Experiment:
         xy = self.centers[i]
         grip = GRIPS[1]
         yield from self.motion("接近目标", self.rig.travel(xy), xy)
+        self.carrying = True
         yield from self.move("下降", xy, LOW, OPEN, 20)
         yield from self.move("夹持", xy, LOW, grip, 12)
         yield from self.move("搬运前检查", xy, HIGH, grip, 28)
@@ -232,6 +257,9 @@ class Experiment:
             }
             action, i, grip, why = self.policy.decide(distances)
             self.focus = i
+            if self.check_access(action):
+                yield
+                continue
             if action == "probe" and self.count >= self.c["budget"]:
                 self.status = "budget"
                 self.stage = "等待授权"
@@ -269,6 +297,8 @@ class Experiment:
             dict(
                 config=deepcopy(self.c),
                 weights_sha256=self.weight_id,
+                initial_pose=self.initial_pose,
+                interventions=self.interventions,
                 result=self.result,
                 prior=self.prior,
                 posterior=self.policy.snapshot(),
@@ -296,6 +326,10 @@ class Experiment:
             next(self.runner, None)
 
     def command(self, op, args):
+        if self.drag and op not in ("state", "drag"):
+            self.disturb(
+                dict(index=self.drag["index"], xy=self.drag["path"][-1], release=True)
+            )
         if op == "start" and self.status in ("ready", "finished"):
             c = validate(args.get("config", {}))
             if args.get("random"):
@@ -305,8 +339,32 @@ class Experiment:
                     friction=[round(rand.uniform(1.0, 1.45), 2) for _ in STATIONS],
                     seed=rand.randrange(2**31),
                 )
-            self.prepare(c, args.get("forget", False))
+            same = all(c[k] == self.c[k] for k in ("items", "layout_seed", "shape"))
+            edits = self.interventions if same and self.status == "ready" else []
+            self.prepare(c, args.get("forget", False), self.staged if same else None)
+            self.interventions = edits
+            if self.blocked:
+                self.log(
+                    "避让",
+                    "暂时跳过 "
+                    + "、".join(LETTERS[i] for i in self.blocked)
+                    + "，先检查可达样本。",
+                )
             self.runner = self.routine()
+            self.status = "running"
+            self.tick(1)
+        elif op == "scene" and self.status in ("ready", "finished"):
+            self.prepare(
+                dict(
+                    items=args["items"],
+                    layout_seed=args["layout_seed"],
+                    shape=args["shape"],
+                ),
+                True,
+            )
+        elif op == "drag":
+            self.disturb(args)
+        elif op == "rescan" and self.status == "blocked":
             self.status = "running"
             self.tick(1)
         elif op == "tick":
@@ -317,7 +375,7 @@ class Experiment:
             self.c["budget"] += 1
             self.status = "running"
             self.log("授权", "实验员追加 1 次试探。")
-        elif op == "stop" and self.status in ("budget", "running", "paused"):
+        elif op == "stop" and self.status in ("budget", "running", "paused", "blocked"):
             self.end("stopped", "实验员终止本轮。")
         elif op == "reveal" and self.status == "finished":
             self.visible = True
@@ -338,6 +396,12 @@ class Experiment:
             events=self.events,
             run=len(self.runs) + int(self.status != "finished"),
             frame=self.rig.frame(),
+            sim_time=round(self.rig.d.time, 3),
+            blocked=self.blocked,
+            risks=self.risks,
+            tray_busy=self.tray_busy,
+            interventions=len(self.interventions),
+            carrying=self.carrying,
             focus=self.focus,
             count=self.count,
             depth=self.depth,

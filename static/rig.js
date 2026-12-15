@@ -41,7 +41,7 @@ function label(p,text,x,y,z,w,h,fill='#dfebed'){
   return add(p,new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,transparent:true,depthWrite:false})),x,y,z);
 }
 box(root,.87,.67,.044,0x152027,0,0,-.038);
-box(root,.854,.654,.016,0x566772,0,0,-.008);
+box(root,.854,.654,.015,0x566772,0,0,-.0085);
 box(root,.85,.65,.002,0x40515c,0,0,-.001);
 for(const i of [-1,1]){
   box(root,.008,.65,.003,steel,i*.418);
@@ -53,20 +53,23 @@ for(const i of [-1,1]){
 const holes=new T.InstancedMesh(new T.CircleGeometry(.0021,12),new T.MeshBasicMaterial({color:0x2a3842}),21*15);
 root.add(holes);let h=0;
 for(let i=-10;i<=10;i++)for(let j=-7;j<=7;j++)holes.setMatrixAt(h++,new T.Matrix4().makeTranslation(.038*i,.038*j,.00025));
-const targets=[];
+const targets=[],pads=[],markers=[];
 for(let i=0;i<3;i++){
-  const x=.215*(i-1);
-  cyl(root,.071,.001,0x354853,x,.006,.0003);
-  ring(root,x,.006,.001,.071,.0011,0xa5b7bc);
+  const x=0;
+  const station=part(root,.215*(i-1),0,0);pads.push(station);
+  cyl(station,.071,.001,0x354853,x,.006,.0003);
+  ring(station,x,.006,.001,.071,.0011,0xa5b7bc);
   targets.push(ring(root,x,.006,.0012,.063,.002,amber));
-  label(root,'ABC'[i],x,-.095,.001,.123,.032);
+  const tag=document.createElement('span');
+  tag.className='senseTag';tag.textContent='ABC'[i];tag.dataset.track=i;
+  view.appendChild(tag);markers.push(tag);
   for(let j=0;j<4;j++){
-    const a=part(root,x,.006,0);a.rotation.z=j*Math.PI/2;
+    const a=part(station,x,.006,0);a.rotation.z=j*Math.PI/2;
     box(a,.012,.0016,.0006,ivory,.071,0,.001);
   }
 }
 ring(root,0,-.205,.001,.065,.002,amber);
-label(root,'OUT',0,-.206,.001,.081,.023,'#ffac77');
+label(root,'OUT',0,-.206,.002,.14,.041,'#ffac77');
 label(root,'Z / 01',-.306,.244,.001,.118,.024);
 const base=part(root,0,.4,0);
 box(base,.22,.21,.08,graphite,0,0,-.04);
@@ -119,6 +122,50 @@ const samples=[0,1,2].map(()=>{
   box(pack,.048,.054,.002,steel,0,0,.025);
   return {p,cup,pack};
 });
+// Rigid-body shapes and dimensions correspond to clutter.PROPS, in metres.
+const sand=0xe3c696, rust=0xcc6a37, blue=0x387a89, pale=0xe7dfce;
+const props=Array.from({length:8},()=>part(root));
+{
+  const [book,tape,tin,pen,pad,jar,eraser,pot]=props;
+  box(book,.122,.084,.014,pale,0,0,0);
+  for(const z of [-.0075,.0075])box(book,.123,.085,.002,blue,0,0,z);
+  box(book,.008,.085,.017,graphite,-.058,0,0);
+  box(book,.005,.085,.0013,0x203d51,.044,0,.009);
+  label(book,'FIELD',-.01,.012,.009,.064,.016);
+  for(let j=0;j<3;j++)box(book,.042,.001,.0003,pale,-.012,-.004-j*.005,.009);
+  cyl(tape,.0335,.031,sand);ring(tape,0,0,.0158,.029,.009,pale);
+  cyl(tape,.019,.001,graphite,0,0,.0156);
+  box(tin,.086,.057,.041,0x748e96,0,0,-.001);
+  box(tin,.087,.058,.008,0xb5c3c4,0,0,.018);
+  box(tin,.027,.059,.002,blue,.014,0,.022);
+  label(tin,'S-04',-.016,0,.023,.041,.012,'#162e36');
+  box(pen,.12,.018,.017,ivory,0,0,0);
+  box(pen,.035,.019,.018,rust,-.044,0,0);
+  box(pen,.009,.019,.018,graphite,.057,0,0);
+  box(pen,.042,.005,.002,steel,-.032,0,.01);
+  box(pad,.068,.068,.021,0xe2b877,0,0,0);
+  box(pad,.068,.068,.001,0xf3dd99,0,0,.0105);
+  for(let i=0;i<4;i++)box(pad,.049,.0007,.0002,0xc5aa76,0,.014-i*.009,.0112);
+  for(const [p,r,h,col] of [[jar,.0285,.081,0xad653c],[pot,.0245,.04,0x6b909e]]){
+    cyl(p,r,h-.006,col,0,0,-.003);cyl(p,r+.0004,.012,graphite,0,0,h/2-.006);
+    cyl(p,r+.0002,h*.45,pale,0,0,-.003);
+    ring(p,0,0,h/2+.0002,r*.74,.001,steel);
+  }
+  box(eraser,.048,.028,.018,pale,0,0,0);
+  box(eraser,.029,.0285,.0186,rust,.005,0,0);
+}
+const objects=[...samples.map(v=>v.p),...props];
+objects.forEach((p,i)=>p.traverse(n=>n.userData.item=i));
+const pick=new T.Raycaster();
+const cue=ring(root,0,0,.002,.045,.002,0x87e0d4);cue.visible=false;
+function drawScene(){
+  renderer.render(scene,cam);
+  for(const [i,el] of markers.entries()){
+    const v=samples[i].p.getWorldPosition(new T.Vector3()).project(cam);
+    el.style.left=(v.x+1)*50+'%';
+    el.style.top=(1-v.y)*50+'%';
+  }
+}
 let overhead=false;
 function resize(){
   const w=view.clientWidth,h=view.clientHeight;
@@ -127,10 +174,19 @@ function resize(){
   Object.assign(cam,{left:-s*w/h,right:s*w/h,top:s,bottom:-s});
   cam.position.set(overhead?0:-.45,overhead?2:1.96,overhead?.001:2);
   cam.lookAt(0,overhead?0:.16,overhead?0:-.03);cam.updateProjectionMatrix();
-  renderer.setSize(w,h,false);renderer.render(scene,cam);
+  renderer.setSize(w,h,false);drawScene();
 }
 for(const id of ['above','side'])document.getElementById(id).onclick=()=>{
   overhead=id==='above';
+  base.traverse(node=>{
+    if(!node.isMesh)return;
+    const ink=!!node.material.map;
+    node.material.transparent=overhead||ink;
+    node.material.opacity=overhead?.23:1;
+    node.material.depthWrite=!overhead&&!ink;
+    node.castShadow=!overhead&&!ink;
+    node.material.needsUpdate=true;
+  });
   for(const b of document.querySelectorAll('.switch button'))b.classList.toggle('on',b.id===id);
   resize();
 };
@@ -139,10 +195,78 @@ export function render(s){
   const q=s.frame;
   upper.rotation.z=q[0];lower.rotation.z=q[1];hand.rotation.z=q[2];hand.position.z=q[3];
   fingers[0].position.x=-q[4];fingers[1].position.x=q[5];
-  samples.forEach(({p,cup,pack},i)=>{
+  const free=s.config.items>=0;
+  objects.forEach((p,i)=>{
+    p.visible=i<3+s.config.items||i<3;
+    if(!p.visible)return;
     const j=6+7*i;p.position.set(...q.slice(j,j+3));p.quaternion.set(q[j+4],q[j+5],q[j+6],q[j+3]);
+    if(i>=3)return;
+    const {cup,pack}=samples[i];
     cup.visible=s.config.shape==='cup';pack.visible=!cup.visible;
-    targets[i].visible=s.focus===i;
+    const {x,y}=p.position;
+    pads[i].visible=!free;
+    markers[i].classList.toggle('obstacle',!!s.blocked[i]);
+    markers[i].classList.toggle('tracking',s.focus===i);
+    targets[i].position.set(free?x:.215*(i-1),free?y:.006,.0012);
+    targets[i].scale.setScalar(free?.66:1);
+    targets[i].material.color.set(s.blocked[i]?0xfa7552:amber);
+    targets[i].visible=s.focus===i||!!s.blocked[i];
   });
-  renderer.render(scene,cam);
+  drawScene();
+}
+
+// Ray cast only visible physical objects. The offset keeps the clicked point under the cursor.
+export function enableDrag(canMove,send){
+  const names=['样本 A','样本 B','样本 C','笔记本','胶带','收纳盒','记号笔','便签','密封罐','橡皮','样品罐'];
+  const surface=new T.Plane(new T.Vector3(0,1,0),0);
+  let held=null;
+  function point(e){
+    const r=view.getBoundingClientRect();
+    pick.setFromCamera(new T.Vector2(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height),cam);
+    const v=pick.ray.intersectPlane(surface,new T.Vector3());
+    return [v.x,-v.z];
+  }
+  function hit(e){
+    if(!canMove()||e.target.closest('button'))return;
+    if(e.target.dataset.track!=null)return Number(e.target.dataset.track);
+    point(e);
+    for(const obj of objects.filter(p=>p.visible))obj.updateMatrixWorld();
+    return pick.intersectObjects(objects.filter(p=>p.visible),true).find(h=>h.object.parent.visible)?.object.userData.item;
+  }
+  function update(e){
+    const p=point(e);
+    const pos=p.map((v,i)=>v-held.offset[i]);
+    if(!held.moved&&Math.hypot(pos[0]-held.start[0],pos[1]-held.start[1])<.003)return;
+    held.moved=true;
+    held.xy=pos;
+    cue.visible=true;
+    cue.position.set(...pos,.002);
+    document.getElementById('cam').textContent=names[held.index]+'　'+pos.map(v=>Math.round(v*1000)).join(', ')+' mm';
+    renderer.render(scene,cam);
+    send(held.index,pos,false);
+  }
+  view.addEventListener('pointerdown',e=>{
+    if(held||e.button!==0)return;
+    const i=hit(e);
+    if(i==null)return;
+    e.preventDefault();
+    const {x,y}=objects[i].position;
+    const [a,b]=point(e);
+    held={index:i,pointer:e.pointerId,offset:[a-x,b-y],start:[x,y]};
+    view.setPointerCapture(e.pointerId);
+    view.style.cursor='grabbing';
+  });
+  view.addEventListener('pointermove',e=>{
+    if(!held)view.style.cursor=hit(e)!=null?'grab':'';
+    else if(e.pointerId===held.pointer)update(e);
+  });
+  function end(e){
+    if(!held||e.pointerId!==held.pointer)return;
+    if(e.type==='pointerup')update(e);
+    if(held.moved)send(held.index,held.xy,true);
+    held=null;cue.visible=false;view.style.cursor='';
+    document.getElementById('cam').textContent='SCARA　/　04 AXES';
+    renderer.render(scene,cam);
+  }
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])view.addEventListener(event,end);
 }

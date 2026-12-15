@@ -5,6 +5,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 import numpy as np
 import mujoco as mj
+from clutter import insert_props, arrangement
 from sim import Arm, HIGH, OPEN, ik
 
 STATIONS = ((-0.215, 0.006), (0.0, 0.006), (0.215, 0.006))
@@ -15,7 +16,7 @@ LEVELS = (0, 2, 3, 1)  # ordered from lightest to strongest; keep legacy indices
 LIFT = 0.022
 
 
-def fixture(loads, friction, shape):
+def fixture(loads, friction, shape, items=-1):
     root = ET.fromstring(Path(__file__).with_name("arm.xml").read_text())
     world = root.find("worldbody")
     world.remove(world.find("body[@name='block']"))
@@ -35,12 +36,26 @@ def fixture(loads, friction, shape):
             condim="6",
             friction=f"{mu} .012 .003",
         )
+    if items > 0:
+        insert_props(world, items)
     return mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
 
 
 class Rig(Arm):
-    def __init__(self, loads, friction, shape, seed, noise, errors=0):
-        self.model = fixture(loads, friction, shape)
+    def __init__(
+        self,
+        loads,
+        friction,
+        shape,
+        seed,
+        noise,
+        errors=0,
+        items=-1,
+        layout_seed=42,
+        staged=None,
+    ):
+        self.model = fixture(loads, friction, shape, items)
+        self.first_body = self.model.body("sample0").id
         self.d = mj.MjData(self.model)
         self.rng = np.random.default_rng(seed)
         self.noise = noise
@@ -55,8 +70,14 @@ class Rig(Arm):
         self.gap_error = u(-0.0008, 0.0008) * errors
         self.pose = np.array([0.0, 0.147, HIGH, OPEN])
         self.d.qpos[:6] = self.d.ctrl[:] = ik(*self.pose)
-        for i, xy in enumerate(STATIONS):
-            self.d.qpos[6 + 7 * i : 13 + 7 * i] = [*xy, 0.025, 1.0, 0, 0, 0]
+        if staged is not None:
+            self.d.qpos[6:] = staged
+        elif items >= 0:
+            for i, pose in enumerate(arrangement(layout_seed, items)):
+                self.d.qpos[6 + 7 * i : 13 + 7 * i] = pose
+        else:
+            for i, xy in enumerate(STATIONS):
+                self.d.qpos[6 + 7 * i : 13 + 7 * i] = [*xy, 0.025, 1.0, 0, 0, 0]
         mj.mj_step(self.model, self.d, nstep=120)
         self.tare = 0.0
 

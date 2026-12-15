@@ -1,9 +1,31 @@
 """Learned contact policy; selection between stations is shared with Explorer."""
 
+from functools import lru_cache
+from pathlib import Path
 import numpy as np
 from contact_model import ContactNet, decide_grip
 from probe_world import LEVELS
 from inference import Explorer, LETTERS
+
+
+def mismatch(obs, grams):
+    return np.abs(obs[..., -6:, 0].mean(axis=-1) - (grams + 90) * 0.00981)
+
+
+@lru_cache(maxsize=8)
+def force_gate(weights):
+    # Same balanced reference set for every model; no test folds.
+    net = ContactNet(weights)
+    errors = []
+    for name, split in [("contact", 1), ("slippery", 5)]:
+        with np.load(Path(__file__).with_name("datasets") / (name + ".npz")) as f:
+            idx = np.flatnonzero(f["meta"][:, 0] == split)[:128]
+            trace = f["trace"][idx]
+            actual = f["actual"][idx]
+        valid = (actual[..., 0] >= 12) & (np.abs(actual[..., 1]) < 3)
+        _, _, g = net.predict(trace, np.broadcast_to(np.arange(4), valid.shape))
+        errors.extend(mismatch(trace, g)[valid])
+    return float(np.quantile(errors, 0.995))
 
 
 class LearnedExplorer(Explorer):
@@ -12,6 +34,7 @@ class LearnedExplorer(Explorer):
         self.net = ContactNet(weights)
         self.next_grip = None
         self.prediction = None
+        self.force_limit = None
 
     def decide(self, distances):
         action, i, gap, why = super().decide(distances)
@@ -44,5 +67,11 @@ class LearnedExplorer(Explorer):
         if stable < 0.5:
             b.failures = 2
             return False, "网络判定夹持不稳，放弃该工位"
+        if self.force_limit is not None:
+            diff = float(mismatch(obs, grams))
+            self.prediction.update(force_gap=diff, force_limit=self.force_limit)
+            if diff > self.force_limit:
+                b.failures = 2
+                return False, f"估重与净力偏差 {diff:.2f} N，超出校准范围，拒收"
         # Empirical validation error scale; do not derive mass from F/g.
         return self.fuse(i, level, float(grams), float(self.net.params["residual_sd"]))

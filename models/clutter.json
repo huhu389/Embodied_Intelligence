@@ -1,0 +1,3242 @@
+[
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000000,
+      "seed": 15000000,
+      "shape": "cup",
+      "loads": [
+        40,
+        360,
+        140
+      ],
+      "friction": [
+        1.1725049282850653,
+        1.0553063951420951,
+        1.013614902437766
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 0,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "abstain",
+    "success": false
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000001,
+      "seed": 15000001,
+      "shape": "box",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.0123692390046766,
+        1.334846235653352,
+        1.1939010612523824
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 2,
+    "actions": 1,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000002,
+      "seed": 15000002,
+      "shape": "cup",
+      "loads": [
+        40,
+        360,
+        140
+      ],
+      "friction": [
+        1.3421802357174124,
+        1.1445862430921154,
+        1.1026043240226313
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 0,
+    "actions": 5,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000003,
+      "seed": 15000003,
+      "shape": "box",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.117155899439242,
+        1.2622153034272177,
+        1.1507828022988056
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 1,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000004,
+      "seed": 15000004,
+      "shape": "cup",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.4176882376019515,
+        1.436348858876998,
+        0.9174318026452499
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 2,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000005,
+      "seed": 15000005,
+      "shape": "box",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.3285399014388206,
+        1.3322648564244015,
+        1.0357882615655658
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 2,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000006,
+      "seed": 15000006,
+      "shape": "cup",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.1533588138146587,
+        1.226702675877278,
+        0.9592466202788529
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 0,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "abstain",
+    "success": false
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000007,
+      "seed": 15000007,
+      "shape": "box",
+      "loads": [
+        40,
+        360,
+        140
+      ],
+      "friction": [
+        0.9431283011399519,
+        1.4541568886901821,
+        1.4711180185780783
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 1,
+    "actions": 1,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000008,
+      "seed": 15000008,
+      "shape": "cup",
+      "loads": [
+        40,
+        360,
+        140
+      ],
+      "friction": [
+        0.9457794590337781,
+        0.8965764138322532,
+        0.9228857214776662
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 2,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000009,
+      "seed": 15000009,
+      "shape": "box",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.2627711393856196,
+        1.3554136035807405,
+        0.8830257301724932
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 2,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000010,
+      "seed": 15000010,
+      "shape": "cup",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.1438797497815552,
+        1.4514903456908141,
+        0.9546532669372015
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 2,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000011,
+      "seed": 15000011,
+      "shape": "box",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.1283568930837862,
+        0.9055972416161211,
+        1.2492446323394313
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 0,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000012,
+      "seed": 15000012,
+      "shape": "cup",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.4450619674389322,
+        1.3331096690131254,
+        0.9167461274426628
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 0,
+    "actions": 3,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000013,
+      "seed": 15000013,
+      "shape": "box",
+      "loads": [
+        140,
+        360,
+        40
+      ],
+      "friction": [
+        1.322474990955254,
+        0.9791912386917839,
+        0.9719296251546236
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 1,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000014,
+      "seed": 15000014,
+      "shape": "cup",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.3971697866401933,
+        1.2169904130883806,
+        1.3268449063046877
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 0,
+    "actions": 3,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000015,
+      "seed": 15000015,
+      "shape": "box",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.3880115462259708,
+        1.4681132620829689,
+        1.467890088670817
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 0,
+    "actions": 3,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000016,
+      "seed": 15000016,
+      "shape": "cup",
+      "loads": [
+        360,
+        40,
+        140
+      ],
+      "friction": [
+        1.2418850317090966,
+        1.0638316061085387,
+        1.375674895271402
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 0,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000017,
+      "seed": 15000017,
+      "shape": "box",
+      "loads": [
+        360,
+        40,
+        140
+      ],
+      "friction": [
+        1.2437820790041265,
+        1.09764497266766,
+        1.208495380357711
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 1,
+    "actions": 3,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000018,
+      "seed": 15000018,
+      "shape": "cup",
+      "loads": [
+        360,
+        40,
+        140
+      ],
+      "friction": [
+        1.06418063273109,
+        1.3874406395371799,
+        1.2190282111200093
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 0,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000019,
+      "seed": 15000019,
+      "shape": "box",
+      "loads": [
+        360,
+        40,
+        140
+      ],
+      "friction": [
+        1.288530988248305,
+        1.3504840244311511,
+        1.024994445635629
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 0,
+    "actions": 1,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000020,
+      "seed": 15000020,
+      "shape": "cup",
+      "loads": [
+        140,
+        360,
+        40
+      ],
+      "friction": [
+        1.2972821064747695,
+        1.3624997181299738,
+        1.0459259991915615
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 0,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000021,
+      "seed": 15000021,
+      "shape": "box",
+      "loads": [
+        140,
+        360,
+        40
+      ],
+      "friction": [
+        1.3377454545100091,
+        1.3633130527225454,
+        1.2858405514971063
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 0,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000022,
+      "seed": 15000022,
+      "shape": "cup",
+      "loads": [
+        360,
+        40,
+        140
+      ],
+      "friction": [
+        0.9278482347559804,
+        1.3938033847467017,
+        1.2170562484811378
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 1,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "abstain",
+    "success": false
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000023,
+      "seed": 15000023,
+      "shape": "box",
+      "loads": [
+        360,
+        140,
+        40
+      ],
+      "friction": [
+        1.135624385257134,
+        1.4470723223356394,
+        1.056801829012308
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 0,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000024,
+      "seed": 15000024,
+      "shape": "cup",
+      "loads": [
+        360,
+        140,
+        40
+      ],
+      "friction": [
+        0.9671574993045045,
+        1.405585139419486,
+        0.8625338302294698
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 1,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "abstain",
+    "success": false
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000025,
+      "seed": 15000025,
+      "shape": "box",
+      "loads": [
+        140,
+        360,
+        40
+      ],
+      "friction": [
+        1.3647127800170007,
+        1.481294714670701,
+        1.3655477055584644
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 0,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000026,
+      "seed": 15000026,
+      "shape": "cup",
+      "loads": [
+        360,
+        40,
+        140
+      ],
+      "friction": [
+        1.1852409888639572,
+        0.9575635725818987,
+        0.928629289292345
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 0,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000027,
+      "seed": 15000027,
+      "shape": "box",
+      "loads": [
+        360,
+        40,
+        140
+      ],
+      "friction": [
+        1.4778217363317663,
+        1.4978180834843318,
+        1.3097360417701305
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 2,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000028,
+      "seed": 15000028,
+      "shape": "cup",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.0903715340337403,
+        1.4562982053003408,
+        1.0216759240255842
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 2,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000029,
+      "seed": 15000029,
+      "shape": "box",
+      "loads": [
+        360,
+        140,
+        40
+      ],
+      "friction": [
+        1.3823229353142428,
+        0.9176577676542658,
+        1.2556890860126133
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 0,
+    "actions": 1,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000030,
+      "seed": 15000030,
+      "shape": "cup",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.178225399297774,
+        1.247797423228389,
+        1.3850484979768092
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 0,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000031,
+      "seed": 15000031,
+      "shape": "box",
+      "loads": [
+        360,
+        140,
+        40
+      ],
+      "friction": [
+        1.4481768857617308,
+        1.3640330916256638,
+        0.9740805179503353
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 1,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000032,
+      "seed": 15000032,
+      "shape": "cup",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.2335599764891196,
+        1.1411081860992918,
+        1.0421005402083265
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 2,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "abstain",
+    "success": false
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000033,
+      "seed": 15000033,
+      "shape": "box",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.398229322280099,
+        1.3906914872706833,
+        0.8503648361494172
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 1,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000034,
+      "seed": 15000034,
+      "shape": "cup",
+      "loads": [
+        140,
+        360,
+        40
+      ],
+      "friction": [
+        1.1522505460741104,
+        1.1362391197714312,
+        1.319804050544807
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 1,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000035,
+      "seed": 15000035,
+      "shape": "box",
+      "loads": [
+        360,
+        140,
+        40
+      ],
+      "friction": [
+        1.161996579256758,
+        1.3319309720583505,
+        1.396702216990037
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 2,
+    "actions": 3,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000036,
+      "seed": 15000036,
+      "shape": "cup",
+      "loads": [
+        360,
+        140,
+        40
+      ],
+      "friction": [
+        1.2859921170419164,
+        1.3407801850987902,
+        1.231378337518879
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 0,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000037,
+      "seed": 15000037,
+      "shape": "box",
+      "loads": [
+        360,
+        140,
+        40
+      ],
+      "friction": [
+        0.9841559261939753,
+        0.8620922164432226,
+        1.2999712866916775
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 2,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000038,
+      "seed": 15000038,
+      "shape": "cup",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        0.8719590829616214,
+        1.132268671078763,
+        0.8653239049944692
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 2,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 0,
+      "layout_seed": 15000039,
+      "seed": 15000039,
+      "shape": "box",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.2365726767374476,
+        1.2875704194048705,
+        1.1477408716248116
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "scatter",
+    "first": 1,
+    "actions": 3,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000000,
+      "seed": 15000000,
+      "shape": "cup",
+      "loads": [
+        40,
+        360,
+        140
+      ],
+      "friction": [
+        1.1725049282850653,
+        1.0553063951420951,
+        1.013614902437766
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 0,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "abstain",
+    "success": false
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000001,
+      "seed": 15000001,
+      "shape": "box",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.0123692390046766,
+        1.334846235653352,
+        1.1939010612523824
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 2,
+    "actions": 1,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000002,
+      "seed": 15000002,
+      "shape": "cup",
+      "loads": [
+        40,
+        360,
+        140
+      ],
+      "friction": [
+        1.3421802357174124,
+        1.1445862430921154,
+        1.1026043240226313
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 0,
+    "actions": 5,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000003,
+      "seed": 15000003,
+      "shape": "box",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.117155899439242,
+        1.2622153034272177,
+        1.1507828022988056
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 1,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000004,
+      "seed": 15000004,
+      "shape": "cup",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.4176882376019515,
+        1.436348858876998,
+        0.9174318026452499
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 2,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000005,
+      "seed": 15000005,
+      "shape": "box",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.3285399014388206,
+        1.3322648564244015,
+        1.0357882615655658
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 2,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000006,
+      "seed": 15000006,
+      "shape": "cup",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.1533588138146587,
+        1.226702675877278,
+        0.9592466202788529
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 0,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "abstain",
+    "success": false
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000007,
+      "seed": 15000007,
+      "shape": "box",
+      "loads": [
+        40,
+        360,
+        140
+      ],
+      "friction": [
+        0.9431283011399519,
+        1.4541568886901821,
+        1.4711180185780783
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 1,
+    "actions": 1,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000008,
+      "seed": 15000008,
+      "shape": "cup",
+      "loads": [
+        40,
+        360,
+        140
+      ],
+      "friction": [
+        0.9457794590337781,
+        0.8965764138322532,
+        0.9228857214776662
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 2,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000009,
+      "seed": 15000009,
+      "shape": "box",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.2627711393856196,
+        1.3554136035807405,
+        0.8830257301724932
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 2,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000010,
+      "seed": 15000010,
+      "shape": "cup",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.1438797497815552,
+        1.4514903456908141,
+        0.9546532669372015
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 2,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000011,
+      "seed": 15000011,
+      "shape": "box",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.1283568930837862,
+        0.9055972416161211,
+        1.2492446323394313
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 0,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000012,
+      "seed": 15000012,
+      "shape": "cup",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.4450619674389322,
+        1.3331096690131254,
+        0.9167461274426628
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 0,
+    "actions": 3,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000013,
+      "seed": 15000013,
+      "shape": "box",
+      "loads": [
+        140,
+        360,
+        40
+      ],
+      "friction": [
+        1.322474990955254,
+        0.9791912386917839,
+        0.9719296251546236
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 1,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000014,
+      "seed": 15000014,
+      "shape": "cup",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.3971697866401933,
+        1.2169904130883806,
+        1.3268449063046877
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 0,
+    "actions": 3,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000015,
+      "seed": 15000015,
+      "shape": "box",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.3880115462259708,
+        1.4681132620829689,
+        1.467890088670817
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 0,
+    "actions": 3,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000016,
+      "seed": 15000016,
+      "shape": "cup",
+      "loads": [
+        360,
+        40,
+        140
+      ],
+      "friction": [
+        1.2418850317090966,
+        1.0638316061085387,
+        1.375674895271402
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 0,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000017,
+      "seed": 15000017,
+      "shape": "box",
+      "loads": [
+        360,
+        40,
+        140
+      ],
+      "friction": [
+        1.2437820790041265,
+        1.09764497266766,
+        1.208495380357711
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 1,
+    "actions": 3,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000018,
+      "seed": 15000018,
+      "shape": "cup",
+      "loads": [
+        360,
+        40,
+        140
+      ],
+      "friction": [
+        1.06418063273109,
+        1.3874406395371799,
+        1.2190282111200093
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 0,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000019,
+      "seed": 15000019,
+      "shape": "box",
+      "loads": [
+        360,
+        40,
+        140
+      ],
+      "friction": [
+        1.288530988248305,
+        1.3504840244311511,
+        1.024994445635629
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 0,
+    "actions": 1,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000020,
+      "seed": 15000020,
+      "shape": "cup",
+      "loads": [
+        140,
+        360,
+        40
+      ],
+      "friction": [
+        1.2972821064747695,
+        1.3624997181299738,
+        1.0459259991915615
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 0,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000021,
+      "seed": 15000021,
+      "shape": "box",
+      "loads": [
+        140,
+        360,
+        40
+      ],
+      "friction": [
+        1.3377454545100091,
+        1.3633130527225454,
+        1.2858405514971063
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 0,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000022,
+      "seed": 15000022,
+      "shape": "cup",
+      "loads": [
+        360,
+        40,
+        140
+      ],
+      "friction": [
+        0.9278482347559804,
+        1.3938033847467017,
+        1.2170562484811378
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 1,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000023,
+      "seed": 15000023,
+      "shape": "box",
+      "loads": [
+        360,
+        140,
+        40
+      ],
+      "friction": [
+        1.135624385257134,
+        1.4470723223356394,
+        1.056801829012308
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 0,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000024,
+      "seed": 15000024,
+      "shape": "cup",
+      "loads": [
+        360,
+        140,
+        40
+      ],
+      "friction": [
+        0.9671574993045045,
+        1.405585139419486,
+        0.8625338302294698
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 1,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "abstain",
+    "success": false
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000025,
+      "seed": 15000025,
+      "shape": "box",
+      "loads": [
+        140,
+        360,
+        40
+      ],
+      "friction": [
+        1.3647127800170007,
+        1.481294714670701,
+        1.3655477055584644
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 0,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000026,
+      "seed": 15000026,
+      "shape": "cup",
+      "loads": [
+        360,
+        40,
+        140
+      ],
+      "friction": [
+        1.1852409888639572,
+        0.9575635725818987,
+        0.928629289292345
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 0,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000027,
+      "seed": 15000027,
+      "shape": "box",
+      "loads": [
+        360,
+        40,
+        140
+      ],
+      "friction": [
+        1.4778217363317663,
+        1.4978180834843318,
+        1.3097360417701305
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 2,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000028,
+      "seed": 15000028,
+      "shape": "cup",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.0903715340337403,
+        1.4562982053003408,
+        1.0216759240255842
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 2,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000029,
+      "seed": 15000029,
+      "shape": "box",
+      "loads": [
+        360,
+        140,
+        40
+      ],
+      "friction": [
+        1.3823229353142428,
+        0.9176577676542658,
+        1.2556890860126133
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 0,
+    "actions": 1,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000030,
+      "seed": 15000030,
+      "shape": "cup",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.178225399297774,
+        1.247797423228389,
+        1.3850484979768092
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 0,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000031,
+      "seed": 15000031,
+      "shape": "box",
+      "loads": [
+        360,
+        140,
+        40
+      ],
+      "friction": [
+        1.4481768857617308,
+        1.3640330916256638,
+        0.9740805179503353
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 1,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000032,
+      "seed": 15000032,
+      "shape": "cup",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.2335599764891196,
+        1.1411081860992918,
+        1.0421005402083265
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 2,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "abstain",
+    "success": false
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000033,
+      "seed": 15000033,
+      "shape": "box",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.398229322280099,
+        1.3906914872706833,
+        0.8503648361494172
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 1,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000034,
+      "seed": 15000034,
+      "shape": "cup",
+      "loads": [
+        140,
+        360,
+        40
+      ],
+      "friction": [
+        1.1522505460741104,
+        1.1362391197714312,
+        1.319804050544807
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 1,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000035,
+      "seed": 15000035,
+      "shape": "box",
+      "loads": [
+        360,
+        140,
+        40
+      ],
+      "friction": [
+        1.161996579256758,
+        1.3319309720583505,
+        1.396702216990037
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 2,
+    "actions": 3,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000036,
+      "seed": 15000036,
+      "shape": "cup",
+      "loads": [
+        360,
+        140,
+        40
+      ],
+      "friction": [
+        1.2859921170419164,
+        1.3407801850987902,
+        1.231378337518879
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 0,
+    "actions": 2,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000037,
+      "seed": 15000037,
+      "shape": "box",
+      "loads": [
+        360,
+        140,
+        40
+      ],
+      "friction": [
+        0.9841559261939753,
+        0.8620922164432226,
+        1.2999712866916775
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 2,
+    "actions": 4,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000038,
+      "seed": 15000038,
+      "shape": "cup",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        0.8719590829616214,
+        1.132268671078763,
+        0.8653239049944692
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 2,
+    "actions": 5,
+    "shift_mm": null,
+    "outcome": "abstain",
+    "success": false
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000039,
+      "seed": 15000039,
+      "shape": "box",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.2365726767374476,
+        1.2875704194048705,
+        1.1477408716248116
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "clutter",
+    "first": 1,
+    "actions": 3,
+    "shift_mm": null,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000000,
+      "seed": 15000000,
+      "shape": "cup",
+      "loads": [
+        40,
+        360,
+        140
+      ],
+      "friction": [
+        1.1725049282850653,
+        1.0553063951420951,
+        1.013614902437766
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 0,
+    "actions": 3,
+    "shift_mm": 78,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000001,
+      "seed": 15000001,
+      "shape": "box",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.0123692390046766,
+        1.334846235653352,
+        1.1939010612523824
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 2,
+    "actions": 3,
+    "shift_mm": 79,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000002,
+      "seed": 15000002,
+      "shape": "cup",
+      "loads": [
+        40,
+        360,
+        140
+      ],
+      "friction": [
+        1.3421802357174124,
+        1.1445862430921154,
+        1.1026043240226313
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 0,
+    "actions": 5,
+    "shift_mm": 78,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000003,
+      "seed": 15000003,
+      "shape": "box",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.117155899439242,
+        1.2622153034272177,
+        1.1507828022988056
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 1,
+    "actions": 5,
+    "shift_mm": 81,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000004,
+      "seed": 15000004,
+      "shape": "cup",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.4176882376019515,
+        1.436348858876998,
+        0.9174318026452499
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 2,
+    "actions": 3,
+    "shift_mm": 80,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000005,
+      "seed": 15000005,
+      "shape": "box",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.3285399014388206,
+        1.3322648564244015,
+        1.0357882615655658
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 2,
+    "actions": 3,
+    "shift_mm": 78,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000006,
+      "seed": 15000006,
+      "shape": "cup",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.1533588138146587,
+        1.226702675877278,
+        0.9592466202788529
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 0,
+    "actions": 5,
+    "shift_mm": 81,
+    "outcome": "abstain",
+    "success": false
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000007,
+      "seed": 15000007,
+      "shape": "box",
+      "loads": [
+        40,
+        360,
+        140
+      ],
+      "friction": [
+        0.9431283011399519,
+        1.4541568886901821,
+        1.4711180185780783
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 1,
+    "actions": 3,
+    "shift_mm": 80,
+    "outcome": "blocked",
+    "success": false
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000008,
+      "seed": 15000008,
+      "shape": "cup",
+      "loads": [
+        40,
+        360,
+        140
+      ],
+      "friction": [
+        0.9457794590337781,
+        0.8965764138322532,
+        0.9228857214776662
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 2,
+    "actions": 5,
+    "shift_mm": 81,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000009,
+      "seed": 15000009,
+      "shape": "box",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.2627711393856196,
+        1.3554136035807405,
+        0.8830257301724932
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 2,
+    "actions": 3,
+    "shift_mm": 80,
+    "outcome": "blocked",
+    "success": false
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000010,
+      "seed": 15000010,
+      "shape": "cup",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.1438797497815552,
+        1.4514903456908141,
+        0.9546532669372015
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 2,
+    "actions": 3,
+    "shift_mm": 79,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000011,
+      "seed": 15000011,
+      "shape": "box",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.1283568930837862,
+        0.9055972416161211,
+        1.2492446323394313
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 0,
+    "actions": 4,
+    "shift_mm": 79,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000012,
+      "seed": 15000012,
+      "shape": "cup",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.4450619674389322,
+        1.3331096690131254,
+        0.9167461274426628
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 0,
+    "actions": 5,
+    "shift_mm": 82,
+    "outcome": "abstain",
+    "success": false
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000013,
+      "seed": 15000013,
+      "shape": "box",
+      "loads": [
+        140,
+        360,
+        40
+      ],
+      "friction": [
+        1.322474990955254,
+        0.9791912386917839,
+        0.9719296251546236
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 1,
+    "actions": 3,
+    "shift_mm": 77,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000014,
+      "seed": 15000014,
+      "shape": "cup",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.3971697866401933,
+        1.2169904130883806,
+        1.3268449063046877
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 0,
+    "actions": 3,
+    "shift_mm": 81,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000015,
+      "seed": 15000015,
+      "shape": "box",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.3880115462259708,
+        1.4681132620829689,
+        1.467890088670817
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 0,
+    "actions": 3,
+    "shift_mm": 81,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000016,
+      "seed": 15000016,
+      "shape": "cup",
+      "loads": [
+        360,
+        40,
+        140
+      ],
+      "friction": [
+        1.2418850317090966,
+        1.0638316061085387,
+        1.375674895271402
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 0,
+    "actions": 3,
+    "shift_mm": 80,
+    "outcome": "blocked",
+    "success": false
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000017,
+      "seed": 15000017,
+      "shape": "box",
+      "loads": [
+        360,
+        40,
+        140
+      ],
+      "friction": [
+        1.2437820790041265,
+        1.09764497266766,
+        1.208495380357711
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 1,
+    "actions": 3,
+    "shift_mm": 80,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000018,
+      "seed": 15000018,
+      "shape": "cup",
+      "loads": [
+        360,
+        40,
+        140
+      ],
+      "friction": [
+        1.06418063273109,
+        1.3874406395371799,
+        1.2190282111200093
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 0,
+    "actions": 3,
+    "shift_mm": 77,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000019,
+      "seed": 15000019,
+      "shape": "box",
+      "loads": [
+        360,
+        40,
+        140
+      ],
+      "friction": [
+        1.288530988248305,
+        1.3504840244311511,
+        1.024994445635629
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 0,
+    "actions": 2,
+    "shift_mm": 80,
+    "outcome": "blocked",
+    "success": false
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000020,
+      "seed": 15000020,
+      "shape": "cup",
+      "loads": [
+        140,
+        360,
+        40
+      ],
+      "friction": [
+        1.2972821064747695,
+        1.3624997181299738,
+        1.0459259991915615
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 0,
+    "actions": 3,
+    "shift_mm": 81,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000021,
+      "seed": 15000021,
+      "shape": "box",
+      "loads": [
+        140,
+        360,
+        40
+      ],
+      "friction": [
+        1.3377454545100091,
+        1.3633130527225454,
+        1.2858405514971063
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 0,
+    "actions": 2,
+    "shift_mm": 78,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000022,
+      "seed": 15000022,
+      "shape": "cup",
+      "loads": [
+        360,
+        40,
+        140
+      ],
+      "friction": [
+        0.9278482347559804,
+        1.3938033847467017,
+        1.2170562484811378
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 1,
+    "actions": 4,
+    "shift_mm": 81,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000023,
+      "seed": 15000023,
+      "shape": "box",
+      "loads": [
+        360,
+        140,
+        40
+      ],
+      "friction": [
+        1.135624385257134,
+        1.4470723223356394,
+        1.056801829012308
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 0,
+    "actions": 2,
+    "shift_mm": 80,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000024,
+      "seed": 15000024,
+      "shape": "cup",
+      "loads": [
+        360,
+        140,
+        40
+      ],
+      "friction": [
+        0.9671574993045045,
+        1.405585139419486,
+        0.8625338302294698
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 1,
+    "actions": 4,
+    "shift_mm": 76,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000025,
+      "seed": 15000025,
+      "shape": "box",
+      "loads": [
+        140,
+        360,
+        40
+      ],
+      "friction": [
+        1.3647127800170007,
+        1.481294714670701,
+        1.3655477055584644
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 0,
+    "actions": 3,
+    "shift_mm": 77,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000026,
+      "seed": 15000026,
+      "shape": "cup",
+      "loads": [
+        360,
+        40,
+        140
+      ],
+      "friction": [
+        1.1852409888639572,
+        0.9575635725818987,
+        0.928629289292345
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 0,
+    "actions": 4,
+    "shift_mm": 81,
+    "outcome": "blocked",
+    "success": false
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000027,
+      "seed": 15000027,
+      "shape": "box",
+      "loads": [
+        360,
+        40,
+        140
+      ],
+      "friction": [
+        1.4778217363317663,
+        1.4978180834843318,
+        1.3097360417701305
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 2,
+    "actions": 3,
+    "shift_mm": 78,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000028,
+      "seed": 15000028,
+      "shape": "cup",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.0903715340337403,
+        1.4562982053003408,
+        1.0216759240255842
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 2,
+    "actions": 5,
+    "shift_mm": 83,
+    "outcome": "abstain",
+    "success": false
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000029,
+      "seed": 15000029,
+      "shape": "box",
+      "loads": [
+        360,
+        140,
+        40
+      ],
+      "friction": [
+        1.3823229353142428,
+        0.9176577676542658,
+        1.2556890860126133
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 0,
+    "actions": 2,
+    "shift_mm": 79,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000030,
+      "seed": 15000030,
+      "shape": "cup",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.178225399297774,
+        1.247797423228389,
+        1.3850484979768092
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 0,
+    "actions": 4,
+    "shift_mm": 79,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000031,
+      "seed": 15000031,
+      "shape": "box",
+      "loads": [
+        360,
+        140,
+        40
+      ],
+      "friction": [
+        1.4481768857617308,
+        1.3640330916256638,
+        0.9740805179503353
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 1,
+    "actions": 5,
+    "shift_mm": 80,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000032,
+      "seed": 15000032,
+      "shape": "cup",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.2335599764891196,
+        1.1411081860992918,
+        1.0421005402083265
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 2,
+    "actions": 3,
+    "shift_mm": 78,
+    "outcome": "blocked",
+    "success": false
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000033,
+      "seed": 15000033,
+      "shape": "box",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        1.398229322280099,
+        1.3906914872706833,
+        0.8503648361494172
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 1,
+    "actions": 5,
+    "shift_mm": 77,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000034,
+      "seed": 15000034,
+      "shape": "cup",
+      "loads": [
+        140,
+        360,
+        40
+      ],
+      "friction": [
+        1.1522505460741104,
+        1.1362391197714312,
+        1.319804050544807
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 1,
+    "actions": 3,
+    "shift_mm": 79,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000035,
+      "seed": 15000035,
+      "shape": "box",
+      "loads": [
+        360,
+        140,
+        40
+      ],
+      "friction": [
+        1.161996579256758,
+        1.3319309720583505,
+        1.396702216990037
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 2,
+    "actions": 5,
+    "shift_mm": 79,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000036,
+      "seed": 15000036,
+      "shape": "cup",
+      "loads": [
+        360,
+        140,
+        40
+      ],
+      "friction": [
+        1.2859921170419164,
+        1.3407801850987902,
+        1.231378337518879
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 0,
+    "actions": 3,
+    "shift_mm": 79,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000037,
+      "seed": 15000037,
+      "shape": "box",
+      "loads": [
+        360,
+        140,
+        40
+      ],
+      "friction": [
+        0.9841559261939753,
+        0.8620922164432226,
+        1.2999712866916775
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 2,
+    "actions": 5,
+    "shift_mm": 80,
+    "outcome": "delivered",
+    "success": true
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000038,
+      "seed": 15000038,
+      "shape": "cup",
+      "loads": [
+        140,
+        40,
+        360
+      ],
+      "friction": [
+        0.8719590829616214,
+        1.132268671078763,
+        0.8653239049944692
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 2,
+    "actions": 6,
+    "shift_mm": 80,
+    "outcome": "abstain",
+    "success": false
+  },
+  {
+    "config": {
+      "strategy": "learned",
+      "items": 8,
+      "layout_seed": 15000039,
+      "seed": 15000039,
+      "shape": "box",
+      "loads": [
+        40,
+        140,
+        360
+      ],
+      "friction": [
+        1.2365726767374476,
+        1.2875704194048705,
+        1.1477408716248116
+      ],
+      "noise": 0.1,
+      "errors": 1
+    },
+    "condition": "drag",
+    "first": 1,
+    "actions": 4,
+    "shift_mm": 76,
+    "outcome": "delivered",
+    "success": true
+  }
+]

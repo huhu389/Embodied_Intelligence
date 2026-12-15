@@ -1,10 +1,32 @@
-import {render} from './rig.js';
+import {render,enableDrag} from './rig.js';
 const $=id=>document.getElementById(id);
 const txt=(id,v)=>$(id).textContent=v;
 const ids='ABC';
 const methods={learned:'预训练网络',local:'本机最新训练',active:'规则 · 自主选点',fixed:'固定顺序 + 复测',force_only:'仅测力'};
-const initial={shape:'cup',loads:[0,140,360],friction:[1.25,1.15,1.1],target:200,objective:'threshold',strategy:'learned',errors:1,noise:.1,budget:6,seed:42};
+const initial={items:8,layout_seed:4,shape:'cup',loads:[0,140,360],friction:[1.25,1.15,1.1],target:200,objective:'threshold',strategy:'learned',errors:1,noise:.1,budget:6,seed:42};
 let config=structuredClone(initial),random=false,forget=false,s,timer,notifyTimer,locked=false;
+let pending=null,pumping=false,dragging=false,ending=false;
+function schedule(){
+  clearTimeout(timer);
+  if(!dragging&&s?.status==='running')timer=setTimeout(()=>act('tick'),65);
+}
+enableDrag(()=>s&&s.config.items>=0&&s.status!=='finished'&&!s.carrying&&!ending,async(index,xy,release)=>{
+  if(ending)return;
+  dragging=true;ending=release;
+  clearTimeout(timer);
+  pending={index,xy,release};
+  if(pumping)return;
+  pumping=true;
+  while(pending){
+    if(locked){await new Promise(resolve=>setTimeout(resolve,12));continue}
+    const next=pending;pending=null;
+    await act('drag',next);
+  }
+  pumping=false;
+  if(ending){
+    dragging=false;ending=false;schedule();
+  }
+});
 function toast(message){
   clearTimeout(notifyTimer);$('toast').hidden=false;txt('toast',message);
   notifyTimer=setTimeout(()=>$('toast').hidden=true,3500);
@@ -16,10 +38,15 @@ async function post(op,extra={}){
   return json;
 }
 async function act(op,extra={}){
+  if(dragging&&op!=='drag')return;
   if(locked){if(op!=='tick')setTimeout(()=>act(op,extra),55);return}
   locked=true;clearTimeout(timer);
   try{
     s=await post(op,extra);
+    if(op==='state'&&s.status==='ready'){
+      for(const k of ['items','layout_seed','shape'])config[k]=s.config[k];
+      setTask();
+    }
     if(op==='state'&&s.status!=='ready'){Object.assign(config,s.config);setTask()}
     if(op==='state'&&['ready','finished'].includes(s.status)){
       const model=new URL(location.href).searchParams.get('model');
@@ -33,7 +60,7 @@ async function act(op,extra={}){
   }catch(e){toast(e.message)}
   finally{
     locked=false;
-    if(s?.status==='running')timer=setTimeout(()=>act('tick'),65);
+    schedule();
   }
 }
 function scope(el=$('trace'),values=s?.trace){
@@ -73,6 +100,7 @@ function summary(){
     const meta=n==null?(b.failures?'读数无效':'待测'):b.fresh?'± '+(1.96*b.sd).toFixed(1)+' g':'历史 · 待复核';
     const line=c.objective==='max'?'':'<i style="left:'+pos(c.target)+'"></i>';
     return '<div class="belief '+(i===s.focus?'active':'')+'"><div class="section"><div class="flex"><b>'+ids[i]+'</b><span class="meta">'+meta+'</span>'+
+      (s.blocked[i]?'<small class="obstruct">'+s.blocked[i]+'</small>':'')+
       (b.change!=null?'<small class="change">修正 '+(b.change>0?'+':'')+b.change+' g</small>':'')+
       '</div><div class="flex">'+(s.reveal?'<small>真值 '+s.reveal.loads[i]+' g</small>':'')+
       '<strong>'+(n==null?'—':n.toFixed(1))+'</strong></div></div><div class="track">'+
@@ -83,16 +111,25 @@ function summary(){
 function display(){
   render(s);summary();scope();
   const running=s.status==='running',finished=s.status==='finished',wait=s.status==='budget',idle=finished||s.status==='ready';
+  const fixed=s.config.items<0;
+  $('items').value=s.config.items;
+  $('items').disabled=$('resetLayout').disabled=!idle;
+  $('shuffle').disabled=!idle||fixed;
+  txt('layoutInfo',(fixed?'固定工位':'布局 '+s.config.layout_seed)+'　干预 '+s.interventions+' 次');
+  const blocked=s.status==='blocked';
+  $('hint').classList.toggle('warn',blocked||s.tray_busy||!!Object.keys(s.blocked).length);
+  txt('dragHint',fixed?'固定工位用于复现原实验，切换随机布局可拖动。':finished?'本轮已结束 · 点击复原重新布置':blocked?'请移开障碍物，复扫后继续':s.carrying?'交付中 · 已锁定桌面':s.tray_busy?'OUT 交付区被占用，请移开物品':'拖动物体施加干扰 · 松开后自动复扫');
+  txt('riskInfo',fixed?'':'碰撞风险　'+Array.from(ids,(v,i)=>v+' '+(s.risks[i]==null?'—':Math.round(s.risks[i]*100)+'%')).join('　'));
   txt('trial','RUN '+String(s.run).padStart(3,'0'));
   txt('stage',s.status==='paused'?'已暂停':s.stage);
   txt('conn','本地仿真已连接');
-  txt('clock',(s.reading?.[0]||0).toFixed(2)+' s');
+  txt('clock',s.sim_time.toFixed(2)+' s');
   txt('force',s.trace.length?s.trace.at(-1)[1].toFixed(2)+' N':'— N');
   txt('lift',s.trace.length?s.trace.at(-1)[2].toFixed(1)+' mm':'— mm');
   txt('decision',s.reveal?(s.reveal.success?'盲测通过':!s.reveal.has_target?'无达标样本':'未完成交付'):finished?'本轮结论':'当前判断');
   const last=s.events.at(-1);
   txt('reason',last.message);
-  txt('start',running?'暂停':wait?'追加一次':s.status==='paused'?'继续':finished?'下一轮盲测':'开始盲测');
+  txt('start',blocked?'复扫继续':running?'暂停':wait?'追加一次':s.status==='paused'?'继续':finished?'下一轮盲测':'开始盲测');
   $('start').disabled=wait&&s.config.budget>=12;
   $('settings').disabled=$('apply').disabled=$('task').disabled=!idle;
   $('stop').hidden=idle;
@@ -101,11 +138,11 @@ function display(){
   $('export').disabled=!s.reveal;
   txt('truth',s.reveal?'已揭示真值':'揭示真值');
   const log=$('events');
-  if(log.dataset.key!==s.run+'-'+s.events.length){
-    log.dataset.key=s.run+'-'+s.events.length;
+  if(log.dataset.key!==s.run+'-'+s.events.length+'-'+last.message){
+    log.dataset.key=s.run+'-'+s.events.length+'-'+last.message;
     log.replaceChildren();
     for(const e of [...s.events].reverse()){
-      const row=document.createElement('div');row.className='entry'+(['拒收','请求','修正'].includes(e.tag)?' warn':'');
+      const row=document.createElement('div');row.className='entry'+(['拒收','请求','修正','干预','清障'].includes(e.tag)?' warn':'');
       for(const [tag,value] of [['time',e.t.toFixed(2)+'s'],['b',e.tag],['span',e.message]]){
         const node=document.createElement(tag);node.textContent=value;row.append(node);
       }
@@ -117,9 +154,17 @@ function display(){
 function setTask(){
   $('task').value=(config.shape==='cup'?'我渴了，':'我饿了，')+(config.objective==='max'?'找最重的样本':'找净重至少 '+config.target+' 克的样本');
 }
+function scene(){
+  const {items,shape,layout_seed}=config;
+  return act('scene',{items,shape,layout_seed});
+}
+$('items').onchange=()=>{config.items=+$('items').value;scene()};
+$('shuffle').onclick=()=>{config.layout_seed=Math.floor(Math.random()*1000000);scene()};
+$('resetLayout').onclick=scene;
 function update(){
-  if(s.status==='ready')summary();
-  toast('下轮任务已设置 · '+$('task').value);
+  if(config.shape!==s.config.shape||config.layout_seed!==s.config.layout_seed)scene();
+  else if(s.status==='ready')summary();
+  toast('任务已设置 · '+$('task').value);
 }
 $('instruction').onsubmit=e=>{
   e.preventDefault();
@@ -136,6 +181,7 @@ $('instruction').onsubmit=e=>{
 };
 $('start').onclick=()=>{
   if(!s)return;
+  if(s.status==='blocked')return act('rescan');
   if(s.status==='budget')return act('extend');
   if(['running','paused'].includes(s.status))return act('pause');
   act('start',{config,random,forget});
@@ -149,6 +195,7 @@ $('export').onclick=async()=>{
 };
 function fill(c,rand,clear){
   for(const k of ['noise','errors','seed','shape','strategy','target','objective'])$(k).value=c[k];
+  $('layoutSeed').value=c.layout_seed;
   $('budgetBox').value=c.budget;
   $('random').checked=rand;$('forget').checked=clear;
   for(let i=0;i<3;i++){$('m'+i).value=c.loads[i];$('u'+i).value=c.friction[i]}
@@ -166,6 +213,7 @@ $('parameters').onsubmit=e=>{
   random=$('random').checked;forget=$('forget').checked;
   for(const k of ['shape','strategy','objective'])config[k]=$(k).value;
   for(const k of ['noise','errors','seed','target'])config[k]=+$(k).value;
+  config.layout_seed=+$('layoutSeed').value;
   config.budget=+$('budgetBox').value;
   if(!random)for(let i=0;i<3;i++){config.loads[i]=+$('m'+i).value;config.friction[i]=+$('u'+i).value}
   $('setup').close();setTask();update();
@@ -193,7 +241,7 @@ $('detail').onclick=()=>{
     if(r.prediction){
       const p=r.prediction;
       const actions=p.actions?'　各档得分（1–4） '+p.actions.map(v=>(v*100).toFixed(1)+'%').join(' / '):'';
-      txt('calculation','网络稳定性 '+(p.stable*100).toFixed(1)+'%　'+(r.accepted?'净重预测 '+p.mass.toFixed(1)+' g，融合后 '+r.estimate+' g':'未采纳净重')+actions);
+      txt('calculation','网络稳定性 '+(p.stable*100).toFixed(1)+'%　'+(r.accepted?'净重预测 '+p.mass.toFixed(1)+' g，融合后 '+r.estimate+' g':'未采纳净重')+actions+(p.force_gap!=null?'　测力偏差 '+p.force_gap.toFixed(2)+' N / 上限 '+p.force_limit.toFixed(2)+' N':''));
       return;
     }
     txt('calculation',r.accepted?'按净力换算的本次净重为 '+(r.force*1000/9.81-90).toFixed(1)+' g。结合先验并限制非负后为 '+r.estimate+' g。':

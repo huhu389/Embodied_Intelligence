@@ -21,6 +21,7 @@ def create_app(root="data"):
     lock = threading.Lock()
     assistant = None
     experiment = Experiment()
+    experiment.prepare(dict(items=8, layout_seed=4), True)
     training = TrainingJob(root)
 
     @app.get("/training")
