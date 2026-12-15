@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾方研究室 · 接触策略训练</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/probe.css">
+<link rel="stylesheet" href="/static/training.css">
+<header><div class="wide">
+<div class="identity"><svg viewBox="0 0 36 32"><path d="M1 25 10 7h6L7 25zm10 0L20 7h6l-9 18zm10 0L30 7h6l-9 18z"/></svg>拾方研究室</div>
+<nav><strong>模型训练</strong><a href="/">物理推理</a><a href="/assistant">桌面助手</a><a href="/learning">示范学习</a></nav>
+<div class="flex"><span class="connected" id="state">正在读取模型</span></div></div></header>
+<main class="wide">
+<section class="intro"><div><div class="eyebrow">CONTACT POLICY &nbsp; / &nbsp; EXP. 04</div>
+<h1>接触策略训练</h1></div>
+<div class="flex"><select aria-label="显示模型" id="which"><option value="published">发布模型</option><option disabled value="local">本机最新训练</option></select>
+<a class="accent" id="deploy" href="/?model=learned">用此模型盲测 ↗</a></div></section>
+<section class="board">
+<article class="curve">
+<div class="section"><h2>损失曲线</h2><div class="key"><b>训练集</b><b>验证集</b></div></div>
+<div class="numbers">
+<div>轮次<strong id="epoch">—</strong></div>
+<div>训练损失<strong id="loss">—</strong></div>
+<div>验证损失<strong id="val">—</strong></div>
+<div>最优轮次<strong id="best">—</strong></div>
+</div>
+<div id="plot"><canvas id="chart" aria-label="训练和验证总损失随轮次变化"></canvas></div>
+<div class="section meta"><span id="device">PyTorch</span><span>对数纵轴　/　训练轮次</span></div>
+</article>
+<article class="run">
+<div class="section"><h2>新训练</h2><span class="unit">MLP　34 → 96 → 64 → 6</span></div>
+<form id="train">
+<fieldset id="options">
+<label>摩擦分布<select id="domain"><option value="mixed">混合 · 常规与低摩擦各半</option><option value="normal">常规 · 仅 μ 0.85–1.50</option></select></label>
+<label>动作损失<select id="risk"><option value="8">模仿最轻稳定档 + 滑落惩罚</option><option value="0">仅模仿最轻稳定档</option></select></label>
+<div class="fields">
+<label>训练场景<select id="groups"><option>2048</option><option>1024</option><option>512</option><option>128</option></select></label>
+<label>轮次<input id="epochs" required type="number" min="2" max="300" value="100"></label>
+<label>随机种子<input id="seed" required type="number" min="0" max="99999" value="17"></label>
+</div>
+<button class="accent" id="fit">开始训练</button>
+</fieldset>
+</form>
+<p id="message" role="status">从随机权重开始训练，按验证集损失保存最佳模型。</p>
+</article>
+<article class="results">
+<div class="section"><h2>留出场景评测</h2><span class="unit">单物体试提</span></div>
+<div class="scroll"><table><thead><tr><th>接触条件</th><th>稳定试提</th><th>误接收</th><th>净重 MAE</th><th>公式 MAE</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p>每组 256 个场景。误接收为所选动作中实际不稳、却被网络接受的次数。净重误差在所有档位的稳定轨迹上计算。</p>
+</article>
+<article class="data"><div class="section"><h2>当前模型</h2><span class="unit">MuJoCo　/　25 Hz</span></div>
+<p id="protocol"></p>
+<p>每个场景采集 4 次试提，每次记录 52 帧净力与深度。摩擦系数、载荷真值和仿真器位姿不进入网络。</p>
+<p>重训需要 PyTorch。盲测时可调夹爪与传感器误差，查看逐次预测并导出记录。</p>
+</article>
+<article class="bench">
+<div class="section"><h2>完整交付对照</h2><span class="unit">发布实验　/　480 次搬运</span></div>
+<div class="scroll"><table><thead><tr><th>策略</th><th>常规 · 成功次数</th><th>平均试提</th><th>低摩擦 · 成功次数</th><th>平均试提</th></tr></thead><tbody id="archive"></tbody></table></div>
+<p>同一批新布局，三件物体中仅一件净重达到 200 g。每种条件 60 次，最多试提 6 次。此表为仓库保存的独立实验，不随本机重训更新。</p>
+</article></section>
+<footer>拾方研究室　/　监督学习 <span>仿真数据　·　按场景划分　·　独立验证集</span></footer>
+</main>
+<script type="module" src="/static/training.js"></script>
+</html>

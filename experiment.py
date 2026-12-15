@@ -1,5 +1,6 @@
 """Blind manipulation experiment. Only the experiment harness holds the answer key."""
 
+import hashlib
 import random
 from math import dist
 from statistics import mean, pstdev
@@ -7,8 +8,11 @@ from copy import deepcopy
 from inference import Explorer, Belief, LETTERS
 from probe_world import Rig, STATIONS, TRAY, GRIPS, LIFT
 from sim import OPEN, HIGH, LOW
+from contact_model import BUNDLED
+from learned_policy import LearnedExplorer
 
 DEFAULT = dict(
+    errors=0,
     loads=[0, 140, 360],
     friction=[1.25, 1.15, 1.1],
     noise=0.035,
@@ -23,7 +27,7 @@ DEFAULT = dict(
 
 def validate(config):
     c = {**DEFAULT, **config}
-    for key, lo, hi in [("loads", 0, 480), ("friction", 0.85, 1.5)]:
+    for key, lo, hi in [("loads", 0, 480), ("friction", 0.5, 1.5)]:
         if (
             not isinstance(c[key], list)
             or len(c[key]) != 3
@@ -32,6 +36,7 @@ def validate(config):
             raise ValueError("三个工位的参数超出范围")
     if not (
         0 <= c["noise"] <= 0.3
+        and 0 <= c["errors"] <= 2
         and 10 <= c["target"] <= 470
         and type(c["budget"]) is int
         and 1 <= c["budget"] <= 12
@@ -42,7 +47,7 @@ def validate(config):
     if (
         c["shape"] not in ("cup", "box")
         or c["objective"] not in ("threshold", "max")
-        or c["strategy"] not in ("active", "fixed", "force_only")
+        or c["strategy"] not in ("active", "fixed", "force_only", "learned", "local")
     ):
         raise ValueError("实验配置无效")
     return {k: c[k] for k in DEFAULT}
@@ -50,12 +55,23 @@ def validate(config):
 
 class Experiment:
     def __init__(self):
-        self.banks = {shape: [Belief() for _ in STATIONS] for shape in ("cup", "box")}
+        self.local_weights = None
+        self.banks = {}
         self.runs = []
         self.prepare(DEFAULT, False)
 
     def prepare(self, config, forget):
         config = validate(config)
+        path = BUNDLED if config["strategy"] == "learned" else self.local_weights
+        if config["strategy"] in ("learned", "local") and (
+            not path or not path.exists()
+        ):
+            raise ValueError("未找到模型权重，请先完成训练")
+        self.bank = (
+            config["strategy"],
+            config["shape"],
+            path if config["strategy"] == "local" else None,
+        )
         self.c = config
         self.rig = Rig(
             config["loads"],
@@ -63,17 +79,27 @@ class Experiment:
             config["shape"],
             config["seed"],
             config["noise"],
+            config["errors"],
         )
         self.memory = (
-            deepcopy(self.banks[config["shape"]])
-            if not forget
+            deepcopy(self.banks[self.bank])
+            if not forget and self.bank in self.banks
             else [Belief() for _ in STATIONS]
         )
         for b in self.memory:
             b.decay()
-        self.policy = Explorer(
-            self.memory, config["objective"], config["target"], config["strategy"]
+        self.learned = config["strategy"] in ("learned", "local")
+        self.weight_id = (
+            hashlib.sha256(path.read_bytes()).hexdigest() if self.learned else None
         )
+        if self.learned:
+            self.policy = LearnedExplorer(
+                self.memory, config["objective"], config["target"], path
+            )
+        else:
+            self.policy = Explorer(
+                self.memory, config["objective"], config["target"], config["strategy"]
+            )
         self.prior = self.policy.snapshot()
         self.samples = []
         self.events = []
@@ -130,7 +156,9 @@ class Experiment:
         self.trace = []
         self.log(
             "动作",
-            f"{LETTERS[i]} · " + ("增强夹持" if level else "轻夹") + "，试提 22 mm。",
+            f"{LETTERS[i]} · "
+            + ("轻夹", "增强夹持", "二档夹持", "三档夹持")[level]
+            + "，试提 22 mm。",
         )
         yield from self.motion("接近目标", self.rig.travel(xy), xy)
         yield from self.move("空载校准", xy, LOW + LIFT, OPEN, 18)
@@ -143,9 +171,12 @@ class Experiment:
         force = mean(hold[-6:]) - self.rig.tare
         lift = mean(row[2] for row in self.trace[-6:])
         scatter = pstdev(hold[-6:])
-        accepted, reason = self.policy.update(
-            i, level, force, lift, scatter, self.c["noise"]
-        )
+        if self.learned:
+            accepted, reason = self.policy.observe(i, level, self.trace)
+        else:
+            accepted, reason = self.policy.update(
+                i, level, force, lift, scatter, self.c["noise"]
+            )
         b = self.memory[i]
         msg = f"{LETTERS[i]} · {lift:.1f} mm / {force:.2f} N。{reason}".replace(
             "-0.0 mm", "0.0 mm"
@@ -163,8 +194,9 @@ class Experiment:
                 lift=lift,
                 variation=scatter,
                 accepted=accepted,
+                prediction=self.policy.prediction if self.learned else None,
                 scores=self.policy.scores.copy()
-                if self.c["strategy"] == "active"
+                if self.policy.strategy == "active"
                 else {},
                 estimate=b.mean if accepted else None,
                 reason=reason,
@@ -226,7 +258,7 @@ class Experiment:
         self.status = "finished"
         self.stage = "已结束"
         self.scan()
-        self.banks[self.c["shape"]] = deepcopy(self.memory)
+        self.banks[self.bank] = deepcopy(self.memory)
         self.result = dict(
             outcome=outcome,
             reason=reason,
@@ -236,6 +268,7 @@ class Experiment:
         self.runs.append(
             dict(
                 config=deepcopy(self.c),
+                weights_sha256=self.weight_id,
                 result=self.result,
                 prior=self.prior,
                 posterior=self.policy.snapshot(),

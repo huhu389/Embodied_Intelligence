@@ -6,10 +6,10 @@
 <link rel="stylesheet" href="/static/probe.css">
 <header><div class="wide">
 <div class="identity"><svg viewBox="0 0 36 32"><path d="M1 25 10 7h6L7 25zm10 0L20 7h6l-9 18zm10 0L30 7h6l-9 18z"/></svg>拾方研究室</div>
-<nav><strong>物理推理</strong><a href="/assistant">桌面助手</a><a href="/learning">示范学习</a></nav>
+<nav><a href="/training">模型训练</a><strong>物理推理</strong><a href="/assistant">桌面助手</a><a href="/learning">示范学习</a></nav>
 <div class="flex"><span class="connected" id="conn">连接中</span><button id="guide">实验说明</button></div></div></header>
 <main class="wide">
-<section class="intro"><div><div class="eyebrow">ACTIVE PERCEPTION &nbsp; / &nbsp; EXP. 03</div>
+<section class="intro"><div><div class="eyebrow">CONTACT POLICY &nbsp; / &nbsp; EXP. 04</div>
 <h1>未知载荷辨识</h1></div><div class="flex controls">
 <button id="settings"><svg viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 4v6m10 4v6"/></svg>实验设置</button>
 <button id="start" class="accent">开始盲测</button><button hidden id="stop">结束</button>
@@ -49,26 +49,26 @@
 <label>任务目标<select id="objective"><option value="threshold">达到最低净载荷</option><option value="max">找出最重样本</option></select></label>
 <label>最低净载荷 / g<input type="number" id="target" min="10" max="470" required></label>
 <label>试探预算 / 次<input type="number" id="budgetBox" min="1" max="12" required></label>
-<label>控制策略<select id="strategy"><option value="active">自主选点 + 复测</option><option value="fixed">固定顺序 + 复测</option><option value="force_only">固定顺序 · 仅测力</option></select></label>
+<label>控制策略<select id="strategy"><option value="learned">预训练网络</option><option value="local">本机最新训练</option><option value="active">规则 · 自主选点</option><option value="fixed">固定顺序 + 复测</option><option value="force_only">固定顺序 · 仅测力</option></select></label>
 <label>测力噪声 σ / N<input type="number" id="noise" min="0" max="0.3" step="0.005" required></label>
-</div>
+<label>传感器与夹爪误差倍率<input type="number" id="errors" min="0" max="2" step="0.05" required></label><label>仿真种子<input type="number" id="seed" min="0" max="4294967295" required></label></div>
 <label class="check"><input type="checkbox" id="forget"> 忽略历史估计，从零开始本轮</label>
 <fieldset><legend>实验员控制台</legend>
 <label class="check"><input type="checkbox" id="random"> 服务器随机设定，结束后揭示</label>
 <div id="hiddenParams">
 <div class="inputs"><b>工位</b><b>A</b><b>B</b><b>C</b>
 <label>净载荷 / g</label><input id="m0" type="number" min="0" max="480" required><input id="m1" type="number" min="0" max="480" required><input id="m2" type="number" min="0" max="480" required>
-<label>摩擦系数</label><input id="u0" type="number" min=".85" max="1.5" step=".01" required><input id="u1" type="number" min=".85" max="1.5" step=".01" required><input id="u2" type="number" min=".85" max="1.5" step=".01" required>
+<label>摩擦系数</label><input id="u0" type="number" min=".5" max="1.5" step=".01" required><input id="u1" type="number" min=".5" max="1.5" step=".01" required><input id="u2" type="number" min=".5" max="1.5" step=".01" required>
 </div>
 <div class="flex"><button id="swap" type="button">交换 A、C 载荷</button><button type="button" id="defaultCase">恢复初始参数</button></div>
 </div>
 </fieldset>
-<p>载荷和摩擦系数只用于建立物理环境和事后评分。每轮将容器放回工位，记忆按工位和容器类型保留。</p>
+<p>载荷和摩擦系数只用于建立物理环境和事后评分。每轮将容器放回工位，记忆按策略、工位和容器类型保留。误差倍率控制相机偏移、深度量化、夹爪开度误差和测力增益与漂移。</p>
 <button class="accent">保存本轮设置</button>
 </form></dialog>
 <dialog id="manual"><div class="section"><h2>如何做一次盲测</h2><button data-close>关闭 ×</button></div>
 <h3>01　给机器人一个目标</h3><p>输入“我渴了”“我饿了，找最重的食品盒”或“至少有 250 克水”，点应用指令。初始任务可直接开始。实验设置可指定三个隐藏载荷，也能随机产生。</p>
-<h3>02　看它如何判断</h3><p>同类容器外观和空重相同，空重为 90 g。机器人先轻夹试提 22 mm，根据稳态净力推断质量。物体抬升不足 10 mm 或负载异常时，默认策略拒收该读数并增强夹持复测。区间反映测力噪声模型，不能覆盖所有物理误差。</p>
+<h3>02　看它如何判断</h3><p>同类容器外观和空重相同，空重为 90 g。机器人先轻夹试提 22 mm，网络用 52 帧测力和深度信号判断稳定性、选择复测档位并估计净重。观测明细可查模型输出。区间由验证误差近似，低摩擦下可能失准。点击「模型训练」可以自己重训。</p>
 <h3>03　改变环境</h3><p>第一次结束后揭示真值。进入设置交换 A、C 的载荷，保留记忆并再次启动。检查机器人是否先验证上轮候选、拒绝旧估计。也可以减少试探预算，决定是否批准追加试探。</p>
 <h3>04　比较结果</h3><p>选择固定顺序或仅测力策略，勾选忽略历史，保持其余参数一致。记录本轮试探、误判和交付结果。每轮结束后揭示真值即可导出本次服务的全部记录。关闭服务前请先导出。</p>
 </dialog>

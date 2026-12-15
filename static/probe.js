@@ -2,8 +2,8 @@ import {render} from './rig.js';
 const $=id=>document.getElementById(id);
 const txt=(id,v)=>$(id).textContent=v;
 const ids='ABC';
-const methods={active:'自主选点 + 复测',fixed:'固定顺序 + 复测',force_only:'仅测力'};
-const initial={shape:'cup',loads:[0,140,360],friction:[1.25,1.15,1.1],target:200,objective:'threshold',strategy:'active',noise:.035,budget:6,seed:42};
+const methods={learned:'预训练网络',local:'本机最新训练',active:'规则 · 自主选点',fixed:'固定顺序 + 复测',force_only:'仅测力'};
+const initial={shape:'cup',loads:[0,140,360],friction:[1.25,1.15,1.1],target:200,objective:'threshold',strategy:'learned',errors:1,noise:.1,budget:6,seed:42};
 let config=structuredClone(initial),random=false,forget=false,s,timer,notifyTimer,locked=false;
 function toast(message){
   clearTimeout(notifyTimer);$('toast').hidden=false;txt('toast',message);
@@ -21,6 +21,14 @@ async function act(op,extra={}){
   try{
     s=await post(op,extra);
     if(op==='state'&&s.status!=='ready'){Object.assign(config,s.config);setTask()}
+    if(op==='state'&&['ready','finished'].includes(s.status)){
+      const model=new URL(location.href).searchParams.get('model');
+      if(['local','learned'].includes(model)){
+        config.strategy=model;
+        history.replaceState(null,'','/');
+        toast('下轮使用'+methods[model]);
+      }
+    }
     display();
   }catch(e){toast(e.message)}
   finally{
@@ -140,7 +148,7 @@ $('export').onclick=async()=>{
   a.download='probe-runs-'+s.run+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
 };
 function fill(c,rand,clear){
-  for(const k of ['noise','shape','strategy','target','objective'])$(k).value=c[k];
+  for(const k of ['noise','errors','seed','shape','strategy','target','objective'])$(k).value=c[k];
   $('budgetBox').value=c.budget;
   $('random').checked=rand;$('forget').checked=clear;
   for(let i=0;i<3;i++){$('m'+i).value=c.loads[i];$('u'+i).value=c.friction[i]}
@@ -157,7 +165,7 @@ $('parameters').onsubmit=e=>{
   e.preventDefault();
   random=$('random').checked;forget=$('forget').checked;
   for(const k of ['shape','strategy','objective'])config[k]=$(k).value;
-  for(const k of ['noise','target'])config[k]=+$(k).value;
+  for(const k of ['noise','errors','seed','target'])config[k]=+$(k).value;
   config.budget=+$('budgetBox').value;
   if(!random)for(let i=0;i<3;i++){config.loads[i]=+$('m'+i).value;config.friction[i]=+$('u'+i).value}
   $('setup').close();setTask();update();
@@ -166,7 +174,7 @@ $('guide').onclick=()=>$('manual').showModal();
 $('detail').onclick=()=>{
   if(!s)return;
   $('rows').innerHTML='<table><thead><tr><th>工位</th><th>夹持</th><th>净力 N</th><th>抬升 mm</th><th>净重 g</th><th>判定</th></tr></thead><tbody>'+
-    s.samples.map(r=>'<tr><td><button>'+ids[r.i]+' ↗</button></td><td>'+(r.grip?'增强':'轻夹')+'</td><td>'+r.force.toFixed(3)+'</td><td>'+r.lift.toFixed(2)+'</td><td>'+(r.estimate??'—')+'</td><td>'+r.reason+'</td></tr>').join('')+
+    s.samples.map(r=>'<tr><td><button>'+ids[r.i]+' ↗</button></td><td>'+['一档','四档','二档','三档'][r.grip]+'</td><td>'+r.force.toFixed(3)+'</td><td>'+r.lift.toFixed(2)+'</td><td>'+(r.estimate??'—')+'</td><td>'+r.reason+'</td></tr>').join('')+
     '</tbody></table>';
   const samples=s.samples;
   const extra=document.createElement('div');
@@ -181,7 +189,13 @@ $('detail').onclick=()=>{
     scope($('past'),r.trace);
     const scores=Object.entries(r.scores).map(([i,v])=>ids[i]+' '+v.toFixed(3)).join('　');
     txt('basis','第 '+(j+1)+' 次 · '+(scores?'候选收益评分　'+scores:
-      (s.config.strategy==='active'?'上次试提未通过，直接复测。':'固定顺序，不计算选点收益。')));
+      (['active','local','learned'].includes(s.config.strategy)?'上次试提未通过，直接复测。':'固定顺序，不计算选点收益。')));
+    if(r.prediction){
+      const p=r.prediction;
+      const actions=p.actions?'　各档得分（1–4） '+p.actions.map(v=>(v*100).toFixed(1)+'%').join(' / '):'';
+      txt('calculation','网络稳定性 '+(p.stable*100).toFixed(1)+'%　'+(r.accepted?'净重预测 '+p.mass.toFixed(1)+' g，融合后 '+r.estimate+' g':'未采纳净重')+actions);
+      return;
+    }
     txt('calculation',r.accepted?'按净力换算的本次净重为 '+(r.force*1000/9.81-90).toFixed(1)+' g。结合先验并限制非负后为 '+r.estimate+' g。':
       r.reason+'，此读数不参与载荷估计。');
   });

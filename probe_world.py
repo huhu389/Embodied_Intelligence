@@ -10,7 +10,8 @@ from sim import Arm, HIGH, OPEN, ik
 STATIONS = ((-0.215, 0.006), (0.0, 0.006), (0.215, 0.006))
 TRAY = (0.0, -0.205)
 TARE = 90
-GRIPS = (0.0275, 0.012)
+GRIPS = (0.0275, 0.012, 0.024, 0.019)
+LEVELS = (0, 2, 3, 1)  # ordered from lightest to strongest; keep legacy indices
 LIFT = 0.022
 
 
@@ -38,11 +39,20 @@ def fixture(loads, friction, shape):
 
 
 class Rig(Arm):
-    def __init__(self, loads, friction, shape, seed, noise):
+    def __init__(self, loads, friction, shape, seed, noise, errors=0):
         self.model = fixture(loads, friction, shape)
         self.d = mj.MjData(self.model)
         self.rng = np.random.default_rng(seed)
         self.noise = noise
+        self.errors = errors
+        self.instrument = np.random.default_rng(seed + 5000000)
+        u = self.instrument.uniform
+        self.offset = u(-0.0025, 0.0025, 2) * errors
+        self.gain = 1 + u(-0.035, 0.035) * errors
+        self.bias = u(-0.12, 0.12) * errors
+        self.drift = u(-0.012, 0.012) * errors
+        self.depth_bias = u(-0.001, 0.001) * errors
+        self.gap_error = u(-0.0008, 0.0008) * errors
         self.pose = np.array([0.0, 0.147, HIGH, OPEN])
         self.d.qpos[:6] = self.d.ctrl[:] = ik(*self.pose)
         for i, xy in enumerate(STATIONS):
@@ -76,7 +86,22 @@ class Rig(Arm):
         if len(surface) < 60:
             return None
         x, y = np.mean(surface[:, :2], axis=0)
-        return float(x), float(y), float(np.median(surface[:, 2]))
+        if self.errors:
+            x, y = (
+                np.array([x, y])
+                + self.offset
+                + self.instrument.normal(0, 0.0005 * self.errors, 2)
+            )
+        return float(x), float(y), self.depth(float(np.median(surface[:, 2])))
+
+    def depth(self, z):
+        if not self.errors:
+            return z
+        step = 0.001 * self.errors
+        return (
+            round((z + self.depth_bias + self.instrument.normal(0, step * 0.8)) / step)
+            * step
+        )
 
     def height(self, xy):
         length = mj.mj_ray(
@@ -89,7 +114,7 @@ class Rig(Arm):
             -1,
             np.empty(1, np.int32),
         )
-        return 1 - length if length > 0 else 0.0
+        return self.depth(1 - length) if length > 0 else 0.0
 
     def move(self, xy, z, gap, n):
         start = self.pose.copy()
@@ -99,9 +124,15 @@ class Rig(Arm):
             t = k / (n * 4)
             self.pose = start + delta * t * t * (3 - 2 * t)
             self.d.ctrl[:] = ik(*self.pose)
+            self.d.ctrl[4:6] += self.gap_error
             mj.mj_step(self.model, self.d, nstep=5)
             if k % 4 == 0:
-                yield float(self.d.actuator_force[3] + self.rng.normal(0, self.noise))
+                yield float(
+                    self.d.actuator_force[3] * self.gain
+                    + self.bias
+                    + self.drift * self.d.time
+                    + self.rng.normal(0, self.noise)
+                )
 
     def travel(self, xy):
         yield from self.move(

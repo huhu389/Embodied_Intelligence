@@ -108,6 +108,10 @@ class Explorer:
             return False, "离桌高度不足" if lift < 10 else "负载信号异常"
         measurement = force * 1000 / 9.81 - 90
         sd = max(3.0, error * 1000 / 9.81 * sqrt(2 / 6))
+        return self.fuse(i, grip, measurement, sd)
+
+    def fuse(self, i, grip, measurement, sd):
+        b = self.memory[i]
         prior = b.mean
         if prior is not None:
             if abs(measurement - prior) > 3 * hypot(sd, b.sd):

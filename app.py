@@ -11,6 +11,7 @@ from lab import Lab
 from sim import scene
 from assistant_lab import Assistant
 from experiment import Experiment
+from training_jobs import TrainingJob
 
 
 def create_app(root="data"):
@@ -20,6 +21,33 @@ def create_app(root="data"):
     lock = threading.Lock()
     assistant = None
     experiment = Experiment()
+    training = TrainingJob(root)
+
+    @app.get("/training")
+    def training_page():
+        return send_from_directory(app.static_folder, "training.html")
+
+    @app.post("/train")
+    def train():
+        if request.headers.get("X-Lab") != "1":
+            abort(403)
+        args = request.get_json()
+        with lock:
+            try:
+                if args["op"] == "start":
+                    training.status()
+                    training.start(
+                        args["epochs"],
+                        args["groups"],
+                        args["seed"],
+                        args["risk"],
+                        args["domain"],
+                    )
+                elif args["op"] != "state":
+                    raise ValueError("无效训练请求")
+                return training.status()
+            except (KeyError, TypeError, ValueError, OSError) as e:
+                return jsonify(error=str(e) or "无效参数"), 400
 
     @app.get("/")
     def home():
@@ -32,6 +60,10 @@ def create_app(root="data"):
         args = request.get_json()
         with lock:
             try:
+                if args["op"] == "start":
+                    training.status()
+                    if training.latest:
+                        experiment.local_weights = training.latest / "contact.npz"
                 return experiment.command(args["op"], args)
             except (KeyError, TypeError, ValueError, OverflowError) as e:
                 return jsonify(error=str(e) or "无效参数"), 400
@@ -94,7 +126,7 @@ if __name__ == "__main__":
     application = create_app(args.data)
     if args.open:
         threading.Timer(
-            1.0, webbrowser.open, args=[f"http://127.0.0.1:{args.port}"]
+            1.0, webbrowser.open, args=[f"http://127.0.0.1:{args.port}/training"]
         ).start()
     import logging
 
