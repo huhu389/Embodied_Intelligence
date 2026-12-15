@@ -11,7 +11,7 @@ import numpy as np
 from experiment import Experiment
 
 
-def trial(job):
+def trial(job, push_policy="rule"):
     k, condition = job
     seed = 15000000 + k
     rng = np.random.default_rng(seed)
@@ -27,7 +27,7 @@ def trial(job):
         errors=1,
     )
     e = Experiment()
-    e.command("start", dict(config=c, forget=True))
+    e.command("start", dict(config=dict(c, push_policy=push_policy), forget=True))
     first = e.focus
     if condition == "drag" and first is not None:
         e.tick(8)

@@ -4,6 +4,7 @@ const txt=(id,v)=>$(id).textContent=v;
 const ids='ABC';
 const methods={learned:'预训练网络',local:'本机最新训练',active:'规则 · 自主选点',fixed:'固定顺序 + 复测',force_only:'仅测力'};
 const initial={items:8,layout_seed:4,shape:'cup',loads:[0,140,360],friction:[1.25,1.15,1.1],target:200,objective:'threshold',strategy:'learned',errors:1,noise:.1,budget:6,seed:42};
+initial.push_policy='network';
 let config=structuredClone(initial),random=false,forget=false,s,timer,notifyTimer,locked=false;
 let dirty=false,queued=false,switching=false;
 let pending=null,pumping=false,dragging=false,ending=false;
@@ -72,6 +73,11 @@ async function act(op,extra={}){
     if(op==='state'&&s.status!=='ready'){Object.assign(config,s.config);setTask()}
     if(op==='state'&&['ready','finished'].includes(s.status)){
       const model=new URL(location.href).searchParams.get('model');
+      const push=new URL(location.href).searchParams.get('push');
+      if(['network','local','rule'].includes(push)){
+        config.push_policy=push;history.replaceState(null,'','/');
+        toast('下轮推障 · '+{local:'本机最新训练',network:'预训练网络',rule:'几何规则'}[push]);
+      }
       if(['local','learned'].includes(model)){
         config.strategy=model;
         history.replaceState(null,'','/');
@@ -253,7 +259,7 @@ $('export').onclick=async()=>{
   a.download='probe-runs-'+s.run+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
 };
 function fill(c,rand,clear){
-  for(const k of ['noise','errors','seed','shape','strategy','target','objective'])$(k).value=c[k];
+  for(const k of ['noise','errors','seed','shape','strategy','push_policy','target','objective'])$(k).value=c[k];
   $('layoutSeed').value=c.layout_seed;
   $('budgetBox').value=c.budget;
   $('random').checked=rand;$('forget').checked=clear;
@@ -270,7 +276,7 @@ $('swap').onclick=()=>{const a=$('m0'),c=$('m2');[a.value,c.value]=[c.value,a.va
 $('parameters').onsubmit=e=>{
   e.preventDefault();
   random=$('random').checked;forget=$('forget').checked;
-  for(const k of ['shape','strategy','objective'])config[k]=$(k).value;
+  for(const k of ['shape','strategy','push_policy','objective'])config[k]=$(k).value;
   for(const k of ['noise','errors','seed','target'])config[k]=+$(k).value;
   config.layout_seed=+$('layoutSeed').value;
   config.budget=+$('budgetBox').value;

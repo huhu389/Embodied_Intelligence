@@ -49,7 +49,9 @@ class WorkspaceScene:
             ]
         if not targets:
             return None
-        return plan(self.points, self.ids, self.depth, targets, self.pushes)
+        return plan(
+            self.points, self.ids, self.depth, targets, self.pushes, self.push_path
+        )
 
     def clear_path(self, move):
         i, j = move["target"], move["body"]
@@ -59,7 +61,14 @@ class WorkspaceScene:
         self.clearing = True
         move.update(time=round(self.rig.d.time, 3), risks_before=self.risks)
         self.pushes.append(move)
-        self.log("清障", f"{zone}受阻，计划用闭合夹爪推开{source}。")
+        decision = "几何规则"
+        if "policy" in move:
+            name = "本机" if move["policy"] == "local" else "预训练"
+            direction = ["右", "左", "上", "下"][
+                [[1, 0], [-1, 0], [0, 1], [0, -1]].index(move["direction"])
+            ]
+            decision = f"{name}网络从 {move['candidates']} 个动作中选出向{direction}推 {move['length'] * 1000:.0f} mm，预测回报 {move['score']:.2f}"
+        self.log("清障", f"{zone}受阻，推开{source}。{decision}。")
         before = self.depth
         start, end = move["start"], move["end"]
         closed = 0.007

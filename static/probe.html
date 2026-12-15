@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="/static/probe.css">
 <header><div class="wide">
 <div class="identity"><svg viewBox="0 0 36 32"><path d="M1 25 10 7h6L7 25zm10 0L20 7h6l-9 18zm10 0L30 7h6l-9 18z"/></svg>拾方研究室</div>
-<nav><a href="/training">模型训练</a><strong>物理推理</strong><a href="/assistant">桌面助手</a><a href="/learning">示范学习</a></nav>
+<nav><a href="/training">模型训练</a><a href="/push">推障训练</a><strong>物理推理</strong><a href="/assistant">桌面助手</a><a href="/learning">示范学习</a></nav>
 <div class="flex"><span class="connected" id="conn">连接中</span><button id="guide">实验说明</button></div></div></header>
 <main class="wide">
 <section class="intro"><div><div class="eyebrow">CONTACT POLICY &nbsp; / &nbsp; EXP. 04</div>
@@ -56,6 +56,7 @@
 <label>最低净载荷 / g<input type="number" id="target" min="10" max="470" required></label>
 <label>试探预算 / 次<input type="number" id="budgetBox" min="1" max="12" required></label>
 <label>控制策略<select id="strategy"><option value="learned">预训练网络</option><option value="local">本机最新训练</option><option value="active">规则 · 自主选点</option><option value="fixed">固定顺序 + 复测</option><option value="force_only">固定顺序 · 仅测力</option></select></label>
+<label>推障策略<select id="push_policy"><option value="network">预训练 · 动作价值网络</option><option value="local">本机 · 最新推障训练</option><option value="rule">对照 · 几何规则</option></select></label>
 <label>测力噪声 σ / N<input type="number" id="noise" min="0" max="0.3" step="0.005" required></label>
 <label>传感器与夹爪误差倍率<input type="number" id="errors" min="0" max="2" step="0.05" required></label><label>仿真种子<input type="number" id="seed" min="0" max="4294967295" required></label></div>
 <label>布局种子<input type="number" id="layoutSeed" min="0" max="4294967295" required></label>
@@ -82,5 +83,5 @@
 </dialog>
 <dialog id="log"><div class="section"><h2>本轮观测明细</h2><button data-close>关闭 ×</button></div><div id="rows"></div></dialog>
 <div id="toast" hidden role="status"></div>
-<script type="module" src="/static/probe.js?v=6.0"></script>
+<script type="module" src="/static/probe.js?v=7.0"></script>
 </html>

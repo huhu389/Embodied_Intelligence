@@ -5,6 +5,7 @@ import numpy as np
 
 from clearance import predict, occupancy, weights
 from probe_world import TRAY
+from push_model import PUBLISHED, score, load_model
 
 # Bounds include a margin for sensor and servo error, in metres.
 TIP = np.array([0.018, 0.027])
@@ -24,15 +25,15 @@ def sweep_clear(points, start, end, margin):
     return not np.any(np.all((points >= low) & (points <= high), axis=1))
 
 
-def plan(pts, ids, depth, targets, history):
+def candidates(pts, ids, depth, targets, history):
     """Enumerate directions, reject occupied sweeps, score predicted new masks.
     targets contains A/B/C indices or -1 for a blocked delivery area.
     """
     if len(history) >= MAX_PUSHES:
-        return None
+        return []
     w, _, _ = weights()
     clouds = {int(j): pts[ids == j, :2] for j in np.unique(ids)}
-    best = None
+    moves = []
     for i in targets:
         if i != -1 and depth[i] is None:
             continue
@@ -71,6 +72,7 @@ def plan(pts, ids, depth, targets, history):
                         start = contact - direction * 0.012 + side
                         if np.any(abs(start) > EDGE):
                             continue
+                        first = True
                         for length in (0.055, 0.085, 0.115, 0.145):
                             shift = direction * length
                             finish = contact + shift + side
@@ -124,8 +126,8 @@ def plan(pts, ids, depth, targets, history):
                             # Prefer clearing clutter over moving another sample.
                             if j < 3:
                                 score -= 6
-                            if best is None or score > best["score"]:
-                                best = dict(
+                            moves.append(
+                                dict(
                                     body=j,
                                     target=i,
                                     score=float(score),
@@ -133,6 +135,84 @@ def plan(pts, ids, depth, targets, history):
                                     start=start.tolist(),
                                     end=finish.tolist(),
                                     before=mid.tolist(),
+                                    offset=float(offset),
+                                    length=length,
+                                    risk=risk,
+                                    first=first,
                                 )
-                            break
-    return best
+                            )
+                            first = False
+    return moves
+
+
+def baseline(moves):
+    return max((m for m in moves if m["first"]), key=lambda m: m["score"], default=None)
+
+
+def features(pts, ids, depth, m):
+    """Only measurements available BEFORE the push. No body parameters."""
+    i, j = m["target"], m["body"]
+    goal = np.asarray(TRAY if i == -1 else depth[i][:2])
+    surface = pts[ids == j]
+    mid = np.asarray(m["before"])
+    d = np.asarray(m["direction"])
+    axis = int(abs(d[1]))
+    half = np.ptp(surface[:, :2], axis=0) / 2
+    height = surface[:, 2].max()
+    length, offset = m["length"], m["offset"]
+    final = mid + d * length
+    others = pts[ids != j, :2]
+    clearance = np.max(abs(others - final) - half, axis=1).min(initial=0.2)
+    rel = mid - goal
+    side = half[1 - axis]
+    return [
+        *d,
+        i == -1,
+        j < 3,
+        *mid,
+        *half,
+        height,
+        height / max(0.01, half[axis]),
+        len(surface) * 0.005**2 / max(0.0001, 4 * np.prod(half)),
+        rel @ d,
+        abs(rel[1 - axis]),
+        length,
+        offset,
+        abs(offset),
+        abs(offset) / max(0.01, side),
+        (EDGE - abs(final) - half).min(),
+        min(0.15, clearance),
+        m["risk"],
+        dist(final, goal),
+        abs(final[0] - goal[0]) - half[0],
+        abs(final[1] - goal[1]) - half[1],
+    ]
+
+
+def rank(pts, ids, depth, moves, path):
+    x = np.asarray([features(pts, ids, depth, m) for m in moves], dtype=float)
+    values = score(x, load_model(path))
+    return x, values
+
+
+def plan(pts, ids, depth, targets, history, path=PUBLISHED):
+    moves = candidates(pts, ids, depth, targets, history)
+    if not moves:
+        return None
+    if path is None:
+        chosen = baseline(moves).copy()
+    else:
+        # Do not experiment on a payload when a clutter-only action exists.
+        safe = [m for m in moves if m["body"] >= 3] or moves
+        _, values = rank(pts, ids, depth, safe, path)
+        k = int(values.argmax())
+        chosen = dict(
+            safe[k],
+            score=round(float(values[k]), 5),
+            candidates=len(safe),
+            policy="network" if path == PUBLISHED else "local",
+        )
+    for key in ("risk", "first", "offset", "length"):
+        if path is None or key in ("risk", "first"):
+            del chosen[key]
+    return chosen

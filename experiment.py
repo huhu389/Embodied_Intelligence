@@ -11,8 +11,10 @@ from sim import OPEN, HIGH, LOW
 from contact_model import BUNDLED
 from learned_policy import LearnedExplorer, force_gate
 from workspace_scene import WorkspaceScene
+from push_model import PUBLISHED
 
 DEFAULT = dict(
+    push_policy="network",
     items=-1,
     layout_seed=42,
     errors=0,
@@ -53,6 +55,7 @@ def validate(config):
         raise ValueError("检查载荷目标、噪声、随机种子和预算")
     if (
         c["shape"] not in ("cup", "box")
+        or c["push_policy"] not in ("network", "rule", "local")
         or c["objective"] not in ("threshold", "max")
         or c["strategy"] not in ("active", "fixed", "force_only", "learned", "local")
     ):
@@ -62,6 +65,7 @@ def validate(config):
 
 class Experiment(WorkspaceScene):
     def __init__(self):
+        self.local_push = None
         self.local_weights = None
         self.banks = {}
         self.runs = []
@@ -69,6 +73,14 @@ class Experiment(WorkspaceScene):
 
     def prepare(self, config, forget, staged=None):
         config = validate(config)
+        path_push = {"network": PUBLISHED, "rule": None, "local": self.local_push}[
+            config["push_policy"]
+        ]
+        if config["push_policy"] == "local" and (
+            not path_push or not path_push.exists()
+        ):
+            raise ValueError("请先在推障训练页训练本机模型")
+        self.push_path = path_push
         path = BUNDLED if config["strategy"] == "learned" else self.local_weights
         if config["strategy"] in ("learned", "local") and (
             not path or not path.exists()
@@ -307,6 +319,9 @@ class Experiment(WorkspaceScene):
             dict(
                 config=deepcopy(self.c),
                 weights_sha256=self.weight_id,
+                push_sha256=hashlib.sha256(self.push_path.read_bytes()).hexdigest()
+                if self.push_path
+                else None,
                 initial_pose=self.initial_pose,
                 interventions=self.interventions,
                 pushes=self.pushes,

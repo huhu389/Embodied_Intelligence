@@ -16,6 +16,7 @@ from sim import scene
 from assistant_lab import Assistant
 from experiment import Experiment
 from training_jobs import TrainingJob
+from push_lab import PushLab
 
 
 def create_app(root="data", layout=None):
@@ -45,6 +46,22 @@ def create_app(root="data", layout=None):
             raise ValueError("桌面快照中的物体姿态无效")
         experiment.prepare(config, True, poses)
     training = TrainingJob(root)
+    pushes = PushLab(root)
+
+    @app.get("/push")
+    def push_page():
+        return send_from_directory(app.static_folder, "push.html")
+
+    @app.post("/push")
+    def push_command():
+        if request.headers.get("X-Lab") != "1":
+            abort(403)
+        args = request.get_json()
+        with lock:
+            try:
+                return pushes.command(args)
+            except (KeyError, TypeError, ValueError, OverflowError, OSError) as e:
+                return jsonify(error=str(e) or "请检查输入"), 400
 
     @app.get("/training")
     def training_page():
@@ -85,6 +102,7 @@ def create_app(root="data", layout=None):
             try:
                 if args["op"] == "start":
                     training.status()
+                    experiment.local_push = pushes.latest
                     if training.latest:
                         experiment.local_weights = training.latest / "contact.npz"
                 return experiment.command(args["op"], args)

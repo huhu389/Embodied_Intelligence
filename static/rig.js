@@ -158,6 +158,17 @@ const objects=[...samples.map(v=>v.p),...props];
 objects.forEach((p,i)=>p.traverse(n=>n.userData.item=i));
 const pick=new T.Raycaster();
 const cue=ring(root,0,0,.002,.045,.002,0x87e0d4);cue.visible=false;
+const arrow=new T.ArrowHelper(new T.Vector3(1,0,0),new T.Vector3(),.1,0xffac57,.017,.015);
+root.add(arrow);arrow.visible=false;
+export function preview(move){
+  arrow.visible=!!move;
+  if(move){
+    arrow.position.set(...move.start,.105);
+    arrow.setDirection(new T.Vector3(...move.direction,0));
+    arrow.setLength(move.length+.012,.021,.019);
+  }
+  drawScene();
+}
 function drawScene(){
   renderer.render(scene,cam);
   for(const [i,el] of markers.entries()){

@@ -1,0 +1,26 @@
+nav{gap:22px}
+input{padding:8px 10px;border:1px solid #cad1d4;border-radius:5px;width:100%}
+input:focus,select:focus{outline:2px solid #19728066}
+#counts,#members,#epochs,.section span{color:var(--blue);font-size:13px}
+#members{overflow-wrap:anywhere}
+.sceneTools input{width:82px;display:inline;padding:6px;margin:0}
+.sceneTools label{display:flex;gap:10px;align-items:center}
+.sceneTools #load{margin-left:auto}
+.grid{grid-template-columns:minmax(0,1.55fr) minmax(408px,1fr)}
+.grid p,#runs{color:var(--muted);font-size:13px;line-height:1.7;margin:12px 0}
+.action{display:flex;gap:10px;align-items:center;font-size:13px;margin:12px 0}
+.action b{width:60px;flex-shrink:0}.action button{margin-left:auto}
+.action select,.flex input,.flex select{margin:0;min-width:0;flex:1}
+.teach h2:not(:first-child){margin:18px 0 12px;border-top:1px solid var(--edge);padding-top:16px}
+.teach button,table button{padding:7px 12px}
+#reason{margin:10px 0}#save,#compare{width:100%}
+#ledger{margin-top:16px}
+#view{min-height:420px}
+.grid article:not(.teach) .flex{margin:15px 0;flex-wrap:wrap}
+#chart{width:100%;display:block;margin-top:10px}
+table{margin-top:10px}td,th{font-size:13px;padding:6px 3px}
+.orange{color:var(--hot)!important}
+#deploy{color:var(--blue);font-weight:600}
+#runs{max-height:145px;overflow:auto;white-space:pre-line}
+@media(max-width:970px){.grid{grid-template-columns:1fr}#view{min-height:max(310px,65vw)}}
+@media(max-width:650px){nav{gap:12px;font-size:12px}.intro .flex{margin-top:8px}#counts{font-size:12px}.sceneTools input{width:64px}.sceneTools #load{margin:0}footer span{display:none}}
