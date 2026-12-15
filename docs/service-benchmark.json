@@ -1,0 +1,303 @@
+{
+  "source": "scripted",
+  "sort_length_counts": {
+    "0": 1,
+    "3": 15,
+    "4": 40,
+    "6": 189,
+    "5": 90,
+    "7": 240,
+    "9": 15,
+    "8": 130
+  },
+  "paired_trials": [
+    {
+      "seed": 0,
+      "name": "水杯",
+      "disturbed": false,
+      "open_loop": true,
+      "feedback": true,
+      "replans": 0
+    },
+    {
+      "seed": 0,
+      "name": "水杯",
+      "disturbed": true,
+      "open_loop": false,
+      "feedback": true,
+      "replans": 1
+    },
+    {
+      "seed": 0,
+      "name": "牛奶",
+      "disturbed": false,
+      "open_loop": true,
+      "feedback": true,
+      "replans": 0
+    },
+    {
+      "seed": 0,
+      "name": "牛奶",
+      "disturbed": true,
+      "open_loop": false,
+      "feedback": true,
+      "replans": 1
+    },
+    {
+      "seed": 0,
+      "name": "面包",
+      "disturbed": false,
+      "open_loop": true,
+      "feedback": true,
+      "replans": 0
+    },
+    {
+      "seed": 0,
+      "name": "面包",
+      "disturbed": true,
+      "open_loop": false,
+      "feedback": true,
+      "replans": 1
+    },
+    {
+      "seed": 0,
+      "name": "饼干",
+      "disturbed": false,
+      "open_loop": true,
+      "feedback": true,
+      "replans": 0
+    },
+    {
+      "seed": 0,
+      "name": "饼干",
+      "disturbed": true,
+      "open_loop": false,
+      "feedback": true,
+      "replans": 1
+    },
+    {
+      "seed": 0,
+      "name": "纸巾",
+      "disturbed": false,
+      "open_loop": true,
+      "feedback": true,
+      "replans": 0
+    },
+    {
+      "seed": 0,
+      "name": "纸巾",
+      "disturbed": true,
+      "open_loop": false,
+      "feedback": true,
+      "replans": 1
+    },
+    {
+      "seed": 0,
+      "name": "书本",
+      "disturbed": false,
+      "open_loop": true,
+      "feedback": true,
+      "replans": 0
+    },
+    {
+      "seed": 0,
+      "name": "书本",
+      "disturbed": true,
+      "open_loop": false,
+      "feedback": true,
+      "replans": 1
+    },
+    {
+      "seed": 7,
+      "name": "水杯",
+      "disturbed": false,
+      "open_loop": true,
+      "feedback": true,
+      "replans": 0
+    },
+    {
+      "seed": 7,
+      "name": "水杯",
+      "disturbed": true,
+      "open_loop": false,
+      "feedback": true,
+      "replans": 1
+    },
+    {
+      "seed": 7,
+      "name": "牛奶",
+      "disturbed": false,
+      "open_loop": true,
+      "feedback": true,
+      "replans": 0
+    },
+    {
+      "seed": 7,
+      "name": "牛奶",
+      "disturbed": true,
+      "open_loop": false,
+      "feedback": true,
+      "replans": 1
+    },
+    {
+      "seed": 7,
+      "name": "面包",
+      "disturbed": false,
+      "open_loop": true,
+      "feedback": true,
+      "replans": 0
+    },
+    {
+      "seed": 7,
+      "name": "面包",
+      "disturbed": true,
+      "open_loop": false,
+      "feedback": true,
+      "replans": 1
+    },
+    {
+      "seed": 7,
+      "name": "饼干",
+      "disturbed": false,
+      "open_loop": true,
+      "feedback": true,
+      "replans": 0
+    },
+    {
+      "seed": 7,
+      "name": "饼干",
+      "disturbed": true,
+      "open_loop": false,
+      "feedback": true,
+      "replans": 1
+    },
+    {
+      "seed": 7,
+      "name": "纸巾",
+      "disturbed": false,
+      "open_loop": true,
+      "feedback": true,
+      "replans": 0
+    },
+    {
+      "seed": 7,
+      "name": "纸巾",
+      "disturbed": true,
+      "open_loop": false,
+      "feedback": true,
+      "replans": 1
+    },
+    {
+      "seed": 7,
+      "name": "书本",
+      "disturbed": false,
+      "open_loop": true,
+      "feedback": true,
+      "replans": 0
+    },
+    {
+      "seed": 7,
+      "name": "书本",
+      "disturbed": true,
+      "open_loop": false,
+      "feedback": true,
+      "replans": 1
+    },
+    {
+      "seed": 19,
+      "name": "水杯",
+      "disturbed": false,
+      "open_loop": true,
+      "feedback": true,
+      "replans": 0
+    },
+    {
+      "seed": 19,
+      "name": "水杯",
+      "disturbed": true,
+      "open_loop": false,
+      "feedback": true,
+      "replans": 1
+    },
+    {
+      "seed": 19,
+      "name": "牛奶",
+      "disturbed": false,
+      "open_loop": true,
+      "feedback": true,
+      "replans": 0
+    },
+    {
+      "seed": 19,
+      "name": "牛奶",
+      "disturbed": true,
+      "open_loop": false,
+      "feedback": true,
+      "replans": 1
+    },
+    {
+      "seed": 19,
+      "name": "面包",
+      "disturbed": false,
+      "open_loop": true,
+      "feedback": true,
+      "replans": 0
+    },
+    {
+      "seed": 19,
+      "name": "面包",
+      "disturbed": true,
+      "open_loop": false,
+      "feedback": true,
+      "replans": 1
+    },
+    {
+      "seed": 19,
+      "name": "饼干",
+      "disturbed": false,
+      "open_loop": true,
+      "feedback": true,
+      "replans": 0
+    },
+    {
+      "seed": 19,
+      "name": "饼干",
+      "disturbed": true,
+      "open_loop": false,
+      "feedback": true,
+      "replans": 1
+    },
+    {
+      "seed": 19,
+      "name": "纸巾",
+      "disturbed": false,
+      "open_loop": true,
+      "feedback": true,
+      "replans": 0
+    },
+    {
+      "seed": 19,
+      "name": "纸巾",
+      "disturbed": true,
+      "open_loop": false,
+      "feedback": true,
+      "replans": 1
+    },
+    {
+      "seed": 19,
+      "name": "书本",
+      "disturbed": false,
+      "open_loop": true,
+      "feedback": true,
+      "replans": 0
+    },
+    {
+      "seed": 19,
+      "name": "书本",
+      "disturbed": true,
+      "open_loop": false,
+      "feedback": true,
+      "replans": 1
+    }
+  ]
+}

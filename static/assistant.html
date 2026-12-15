@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾方 · 桌面助手</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/service.css">
+<header><div class="shell nav">
+<div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#105b50"/><path d="m20 7 12 7-12 7-12-7z" fill="#caff92"/><path d="M8 18v8l10 6v-8zm24 0v8l-10 6v-8z" fill="white"/></svg>拾方<span>人机协作实验室</span></div>
+<nav><button class="selected">桌面助手</button><a href="/learning">示范学习 ↗</a></nav>
+<div class="right"><button id="guide">指令指南</button><button id="logOpen">任务记录</button></div>
+</div></header>
+<main class="shell">
+<div class="heading"><div><small>02 &nbsp; / &nbsp; TABLETOP ASSISTANT</small><h1>今天需要我帮什么忙？</h1></div>
+<div class="row"><button id="reset">↻　复位</button><button id="shuffle">⤨　打乱桌面</button></div></div>
+<div class="columns">
+<article class="stage">
+<div id="viewport" data-scene="service">
+<div class="overlay top"><b id="badge">●　启动相机中</b><span id="view"><button class="active" id="perspective">斜视</button><button id="top">俯视</button></span></div>
+<div class="overlay bottom"><span id="seed"></span><code id="scans">RGB-D</code></div>
+</div>
+<div class="activity"><div><small>执行计划</small><h2 id="phase">等待指令</h2></div>
+<div class="row"><button id="disturb" title="在靠近阶段把目标移到其他空位">挪走目标</button><button id="pause">暂停</button><button id="cancel">取消</button></div></div>
+<div id="path"></div>
+</article>
+<aside class="panel">
+<div class="row between"><h2>与拾方对话</h2><span class="tag">本地中文指令</span></div>
+<div id="chat" aria-live="polite"></div>
+<div class="quick">
+<button>我渴了</button><button>我饿了</button><button>想吃点东西</button>
+<button>我想看书</button><button>帮我拿纸巾</button><button>整理桌面</button>
+</div>
+<form id="say"><input id="prompt" placeholder="试试“我饿了，不要面包”" maxlength="100" autocomplete="off" aria-label="输入需求"><button class="primary" id="send" aria-label="发送">↑</button></form>
+<small id="pref"></small>
+</aside></div>
+<article class="items"><div class="row between"><h2>桌面物品</h2><small>点选物品即可递送 · 再点已送达的物品可归位</small></div>
+<div id="items"></div></article>
+<footer><span>拾方　/　机器人交互实验</span><span>MuJoCo　·　RGB-D　·　A* 规划</span></footer>
+</main>
+<dialog id="help"><form method="dialog"><button style="float:right">关闭 ×</button></form>
+<small>INSTRUCTIONS</small><h1>试试这些说法</h1>
+<p><b>说出需求</b><br>我渴了　/　我饿了　/　我想擦手　/　我想看书</p>
+<p><b>澄清与偏好</b><br>拿点吃的 → 第二个　/　我饿了，不要面包<br>以后饿了就拿饼干　/　重置偏好</p>
+<p><b>指定任务</b><br>把牛奶放到右手边　/　拿水杯和面包　/　把它放回去　/　整理桌面</p>
+<p><b>测试意外情况</b><br>靠近时点「挪走目标」让机器人重新观察。随时输入新要求或说“取消”。夹取开始后，会先完成当前物品的放置。</p>
+<p>仅支持上面这些类型的本地规则。点击「打乱桌面」后试试整理。任务记录和偏好保留到本次服务关闭。</p>
+</dialog>
+<dialog id="logbook"><form method="dialog"><button style="float:right">关闭 ×</button></form>
+<small>SESSION LOG</small><h1>任务记录</h1><p id="metrics"></p>
+<div class="scroll"><table><thead><tr><th>布局</th><th>指令</th><th>搬运</th><th>干扰</th><th>重规划</th><th>结果</th></tr></thead><tbody id="rows"></tbody></table></div>
+<button id="export">导出本次记录 JSON</button>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="/static/service.js"></script>
+</html>

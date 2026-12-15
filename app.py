@@ -9,6 +9,7 @@ from pathlib import Path
 from flask import Flask, send_from_directory, request, abort, jsonify
 from lab import Lab
 from sim import scene
+from assistant_lab import Assistant
 
 
 def create_app(root="data"):
@@ -16,10 +17,29 @@ def create_app(root="data"):
     app.config.update(MAX_CONTENT_LENGTH=4096, TRUSTED_HOSTS=["localhost", "127.0.0.1"])
     lab = Lab(root)
     lock = threading.Lock()
+    assistant = None
 
     @app.get("/")
     def home():
+        return send_from_directory(app.static_folder, "assistant.html")
+
+    @app.get("/learning")
+    def learning():
         return send_from_directory(app.static_folder, "index.html")
+
+    @app.post("/service")
+    def service():
+        nonlocal assistant
+        if request.headers.get("X-Lab") != "1":
+            abort(403)
+        args = request.get_json()
+        with lock:
+            try:
+                if assistant is None:
+                    assistant = Assistant()
+                return assistant.command(args["op"], args)
+            except (KeyError, ValueError, TypeError, OverflowError) as e:
+                return jsonify(error=str(e) or "无效参数"), 400
 
     @app.post("/api")
     def command():

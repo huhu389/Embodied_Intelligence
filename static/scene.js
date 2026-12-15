@@ -1,6 +1,7 @@
 import * as T from './vendor/three.js';
 
 const pane=document.querySelector('#viewport');
+const service=pane.dataset.scene==='service';
 const scene=new T.Scene(), camera=new T.OrthographicCamera(-1,1,1,-1,.01,8);
 const renderer=new T.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(2,devicePixelRatio));
@@ -40,8 +41,10 @@ scene.add(light,new T.HemisphereLight(0xffffff,0xc1d3d1,1.95));
 box(world,9,9,.03,0xd6e3df,0,0,-.092);
 box(world,.85,.65,.04,ink,0,0,-.056);
 box(world,.85,.65,.036,0xeef4f2,0,0,-.018);
-for(let i=-7;i<=7;i++)line(world,[[i*.05,-.25,.0001],[i*.05,.25,.0001]],0xd3e0dc);
-for(let i=-5;i<=5;i++)line(world,[[-.35,i*.05,.0001],[.35,i*.05,.0001]],0xd3e0dc);
+if(!service){
+  for(let i=-7;i<=7;i++)line(world,[[i*.05,-.25,.0001],[i*.05,.25,.0001]],0xd3e0dc);
+  for(let i=-5;i<=5;i++)line(world,[[-.35,i*.05,.0001],[.35,i*.05,.0001]],0xd3e0dc);
+}
 for(const s of [-1,1])for(const t of [-1,1]){
   cyl(world,.007,.002,gray,.396*s,.296*t,.001);
   line(world,[[.31*s,.26*t,.001],[.36*s,.26*t,.001],[.36*s,.21*t,.001]],gray);
@@ -94,10 +97,10 @@ let top=false, last;
 function resize(){
   const w=pane.clientWidth,h=pane.clientHeight;
   if(!w||!h)return;
-  const s=Math.max(top ? .41 : .53,(top ? .5 : .62)*h/w);
+  const s=Math.max(top ? .41 : service ? .528 : .53,(top ? .5 : .62)*h/w);
   Object.assign(camera,{left:-s*w/h,right:s*w/h,top:s,bottom:-s});
-  camera.position.set(top ? 0 : -.68,top ? 2 : 1.76,top ? .0001 : 1.85);
-  camera.lookAt(0,top ? 0 : .145,top ? 0 : -.025);
+  camera.position.set(top ? 0 : service ? -.43 : -.68,top ? 2 : service ? 2.35 : 1.76,top ? .0001 : 1.85);
+  camera.lookAt(0,top ? 0 : service ? .18 : .145,top ? 0 : -.025);
   camera.updateProjectionMatrix();renderer.setSize(w,h,false);
   renderer.render(scene,camera);
 }
@@ -137,3 +140,4 @@ export function pick(fn){
   renderer.domElement.onpointermove=e=>{if(e.buttons===1)choose(e)};
 }
 resize();
+export {T,world,pane,renderer,camera,box,cyl,group,ring,solid,cube,goal};

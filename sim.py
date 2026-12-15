@@ -33,14 +33,16 @@ def ik(x, y, z, grip):
 
 
 class Arm:
+    model = MODEL
+
     def __init__(self, block, goal):
         self.goal = goal
-        self.d = mj.MjData(MODEL)
+        self.d = mj.MjData(self.model)
         self.pose = np.array([*HOME, HIGH, OPEN])
         self.d.qpos[:6] = self.d.ctrl[:] = ik(*self.pose)
         self.d.qpos[6:8] = block
-        mj.mj_forward(MODEL, self.d)
-        mj.mj_step(MODEL, self.d, nstep=100)
+        mj.mj_forward(self.model, self.d)
+        mj.mj_step(self.model, self.d, nstep=100)
 
     def frame(self):
         return self.d.qpos.round(6).tolist()
@@ -65,7 +67,7 @@ class Arm:
             t = i / frames
             self.pose = start + delta * t * t * (3 - 2 * t)
             self.d.ctrl[:] = ik(*self.pose)
-            mj.mj_step(MODEL, self.d, nstep=20)
+            mj.mj_step(self.model, self.d, nstep=20)
             yield self.frame()
 
     def approach(self, xy):
