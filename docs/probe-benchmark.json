@@ -1,0 +1,3595 @@
+[
+  {
+    "case": "cold",
+    "permutation": 0,
+    "config": {
+      "loads": [
+        0,
+        140,
+        360
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "active",
+      "seed": 317
+    },
+    "probes": 4,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "C 已进入交付区。",
+      "selected": 2
+    },
+    "delivered": 2,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.259870563402244,
+        "lift": 20.671666666666667,
+        "variation": 0.04753513230899253,
+        "accepted": true,
+        "scores": {
+          "0": 0.49319,
+          "1": 0.54338,
+          "2": 0.49319
+        },
+        "estimate": 140.4,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 0.897909562776134,
+        "lift": 21.365000000000002,
+        "variation": 0.0645873702555523,
+        "accepted": true,
+        "scores": {
+          "0": 0.51029,
+          "2": 0.51029
+        },
+        "estimate": 1.5,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 2.5592770135044347,
+        "lift": -0.011666666666666667,
+        "variation": 0.1670607940442456,
+        "accepted": false,
+        "scores": {
+          "2": 0.43357
+        },
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 2,
+        "grip": 1,
+        "force": 4.397490450713067,
+        "lift": 19.633333333333333,
+        "variation": 0.044798083715755076,
+        "accepted": true,
+        "scores": {},
+        "estimate": 358.3,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "repeat",
+    "permutation": 0,
+    "config": {
+      "loads": [
+        0,
+        140,
+        360
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "active",
+      "seed": 318
+    },
+    "probes": 1,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "C 已进入交付区。",
+      "selected": 2
+    },
+    "delivered": 2,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 2,
+        "grip": 1,
+        "force": 4.427083287676936,
+        "lift": 19.643333333333334,
+        "variation": 0.022470200928862837,
+        "accepted": true,
+        "scores": {
+          "0": 0.0,
+          "1": 0.12165,
+          "2": 0.60466
+        },
+        "estimate": 361.3,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "changed",
+    "permutation": 0,
+    "config": {
+      "loads": [
+        140,
+        360,
+        0
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "active",
+      "seed": 319
+    },
+    "probes": 3,
+    "revisions": 2,
+    "result": {
+      "outcome": "delivered",
+      "reason": "B 已进入交付区。",
+      "selected": 1
+    },
+    "delivered": 1,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 2,
+        "grip": 1,
+        "force": 0.8897166317030186,
+        "lift": 21.384999999999998,
+        "variation": 0.04401175826920312,
+        "accepted": true,
+        "scores": {
+          "0": 0.00073,
+          "1": 0.22385,
+          "2": 0.60463
+        },
+        "estimate": 0.7,
+        "reason": "新观测与记忆冲突，已重置估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.5020880550967335,
+        "lift": -0.01,
+        "variation": 0.12791347791496033,
+        "accepted": false,
+        "scores": {
+          "0": 0.00064,
+          "1": 0.21021
+        },
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 1,
+        "grip": 1,
+        "force": 4.425293057201934,
+        "lift": 19.64666666666667,
+        "variation": 0.029356444678758902,
+        "accepted": true,
+        "scores": {},
+        "estimate": 361.1,
+        "reason": "新观测与记忆冲突，已重置估计"
+      }
+    ]
+  },
+  {
+    "case": "cold",
+    "permutation": 0,
+    "config": {
+      "loads": [
+        0,
+        140,
+        360
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "fixed",
+      "seed": 317
+    },
+    "probes": 4,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "C 已进入交付区。",
+      "selected": 2
+    },
+    "delivered": 2,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 0.889637741115893,
+        "lift": 21.365000000000002,
+        "variation": 0.059178885936355695,
+        "accepted": true,
+        "scores": {},
+        "estimate": 0.7,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.283936379295578,
+        "lift": 20.671666666666667,
+        "variation": 0.04846425186942304,
+        "accepted": true,
+        "scores": {},
+        "estimate": 142.8,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 2.419014319312428,
+        "lift": -0.013333333333333334,
+        "variation": 0.19963210635508538,
+        "accepted": false,
+        "scores": {},
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 2,
+        "grip": 1,
+        "force": 4.44936584791502,
+        "lift": 19.566666666666666,
+        "variation": 0.04127728050547209,
+        "accepted": true,
+        "scores": {},
+        "estimate": 363.6,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "repeat",
+    "permutation": 0,
+    "config": {
+      "loads": [
+        0,
+        140,
+        360
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "fixed",
+      "seed": 318
+    },
+    "probes": 3,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "C 已进入交付区。",
+      "selected": 2
+    },
+    "delivered": 2,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 0.8954901515155874,
+        "lift": 21.365000000000002,
+        "variation": 0.022469448400292077,
+        "accepted": true,
+        "scores": {},
+        "estimate": 1.3,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.212337924963731,
+        "lift": 20.671666666666667,
+        "variation": 0.0349012076842579,
+        "accepted": true,
+        "scores": {},
+        "estimate": 135.6,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 1,
+        "force": 4.4235320772669455,
+        "lift": 19.65,
+        "variation": 0.037975426033965774,
+        "accepted": true,
+        "scores": {},
+        "estimate": 360.9,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "changed",
+    "permutation": 0,
+    "config": {
+      "loads": [
+        140,
+        360,
+        0
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "fixed",
+      "seed": 319
+    },
+    "probes": 3,
+    "revisions": 2,
+    "result": {
+      "outcome": "delivered",
+      "reason": "B 已进入交付区。",
+      "selected": 1
+    },
+    "delivered": 1,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.263109904504252,
+        "lift": 44.30833333333333,
+        "variation": 0.04401163231754256,
+        "accepted": true,
+        "scores": {},
+        "estimate": 140.7,
+        "reason": "新观测与记忆冲突，已重置估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.5020880460921675,
+        "lift": -0.01,
+        "variation": 0.12791347901717678,
+        "accepted": false,
+        "scores": {},
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 1,
+        "grip": 1,
+        "force": 4.425293057201687,
+        "lift": 19.64666666666667,
+        "variation": 0.029356444678822893,
+        "accepted": true,
+        "scores": {},
+        "estimate": 361.1,
+        "reason": "新观测与记忆冲突，已重置估计"
+      }
+    ]
+  },
+  {
+    "case": "cold",
+    "permutation": 0,
+    "config": {
+      "loads": [
+        0,
+        140,
+        360
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "force_only",
+      "seed": 317
+    },
+    "probes": 3,
+    "revisions": 0,
+    "result": {
+      "outcome": "abstain",
+      "reason": "三个样本均未确认达到目标。",
+      "selected": null
+    },
+    "delivered": null,
+    "success": false,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 0.889637741115893,
+        "lift": 21.365000000000002,
+        "variation": 0.059178885936355695,
+        "accepted": true,
+        "scores": {},
+        "estimate": 0.7,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.283936379295578,
+        "lift": 20.671666666666667,
+        "variation": 0.04846425186942304,
+        "accepted": true,
+        "scores": {},
+        "estimate": 142.8,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 2.419014319312428,
+        "lift": -0.013333333333333334,
+        "variation": 0.19963210635508538,
+        "accepted": true,
+        "scores": {},
+        "estimate": 156.6,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "repeat",
+    "permutation": 0,
+    "config": {
+      "loads": [
+        0,
+        140,
+        360
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "force_only",
+      "seed": 318
+    },
+    "probes": 3,
+    "revisions": 0,
+    "result": {
+      "outcome": "abstain",
+      "reason": "三个样本均未确认达到目标。",
+      "selected": null
+    },
+    "delivered": null,
+    "success": false,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 0.8954901515155874,
+        "lift": 21.365000000000002,
+        "variation": 0.022469448400292077,
+        "accepted": true,
+        "scores": {},
+        "estimate": 1.3,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.212337924963731,
+        "lift": 20.671666666666667,
+        "variation": 0.0349012076842579,
+        "accepted": true,
+        "scores": {},
+        "estimate": 135.6,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 2.4154420179689136,
+        "lift": -0.013333333333333334,
+        "variation": 0.16968396374641748,
+        "accepted": true,
+        "scores": {},
+        "estimate": 156.2,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "changed",
+    "permutation": 0,
+    "config": {
+      "loads": [
+        140,
+        360,
+        0
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "force_only",
+      "seed": 319
+    },
+    "probes": 3,
+    "revisions": 2,
+    "result": {
+      "outcome": "abstain",
+      "reason": "三个样本均未确认达到目标。",
+      "selected": null
+    },
+    "delivered": null,
+    "success": false,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.263109904504252,
+        "lift": 44.30833333333333,
+        "variation": 0.04401163231754256,
+        "accepted": true,
+        "scores": {},
+        "estimate": 140.7,
+        "reason": "新观测与记忆冲突，已重置估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.5020880460921675,
+        "lift": -0.01,
+        "variation": 0.12791347901717678,
+        "accepted": true,
+        "scores": {},
+        "estimate": 164.9,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 0.8990358475637785,
+        "lift": 21.39,
+        "variation": 0.0364312728159845,
+        "accepted": true,
+        "scores": {},
+        "estimate": 1.6,
+        "reason": "新观测与记忆冲突，已重置估计"
+      }
+    ]
+  },
+  {
+    "case": "cold",
+    "permutation": 1,
+    "config": {
+      "loads": [
+        0,
+        360,
+        140
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "active",
+      "seed": 320
+    },
+    "probes": 2,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "B 已进入交付区。",
+      "selected": 1
+    },
+    "delivered": 1,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.371569451488349,
+        "lift": -0.01,
+        "variation": 0.13586425443560843,
+        "accepted": false,
+        "scores": {
+          "0": 0.49319,
+          "1": 0.54338,
+          "2": 0.49319
+        },
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 1,
+        "grip": 1,
+        "force": 4.392575878463184,
+        "lift": 19.656666666666666,
+        "variation": 0.048016508896327775,
+        "accepted": true,
+        "scores": {},
+        "estimate": 357.8,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "repeat",
+    "permutation": 1,
+    "config": {
+      "loads": [
+        0,
+        360,
+        140
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "active",
+      "seed": 321
+    },
+    "probes": 1,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "B 已进入交付区。",
+      "selected": 1
+    },
+    "delivered": 1,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 1,
+        "grip": 1,
+        "force": 4.379845289506946,
+        "lift": 19.583333333333332,
+        "variation": 0.038036902396247976,
+        "accepted": true,
+        "scores": {
+          "0": 0.49319,
+          "1": 0.6662,
+          "2": 0.49319
+        },
+        "estimate": 356.5,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "changed",
+    "permutation": 1,
+    "config": {
+      "loads": [
+        360,
+        140,
+        0
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "active",
+      "seed": 322
+    },
+    "probes": 3,
+    "revisions": 1,
+    "result": {
+      "outcome": "delivered",
+      "reason": "A 已进入交付区。",
+      "selected": 0
+    },
+    "delivered": 0,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 1,
+        "grip": 1,
+        "force": 2.2684168754859737,
+        "lift": 20.676666666666666,
+        "variation": 0.04621665257941477,
+        "accepted": true,
+        "scores": {
+          "0": 0.49319,
+          "1": 0.66621,
+          "2": 0.49319
+        },
+        "estimate": 141.2,
+        "reason": "新观测与记忆冲突，已重置估计"
+      },
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 1.8217529215364865,
+        "lift": -0.01,
+        "variation": 0.08995614162193777,
+        "accepted": false,
+        "scores": {
+          "0": 0.51029,
+          "2": 0.51029
+        },
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 0,
+        "grip": 1,
+        "force": 4.349623477495889,
+        "lift": 19.63,
+        "variation": 0.056648059810695754,
+        "accepted": true,
+        "scores": {},
+        "estimate": 353.4,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "cold",
+    "permutation": 1,
+    "config": {
+      "loads": [
+        0,
+        360,
+        140
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "fixed",
+      "seed": 320
+    },
+    "probes": 3,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "B 已进入交付区。",
+      "selected": 1
+    },
+    "delivered": 1,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 0.9077419907120499,
+        "lift": 21.365000000000002,
+        "variation": 0.06117788455507148,
+        "accepted": true,
+        "scores": {},
+        "estimate": 2.5,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.5004410964102624,
+        "lift": -0.01,
+        "variation": 0.12812867993435464,
+        "accepted": false,
+        "scores": {},
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 1,
+        "grip": 1,
+        "force": 4.407365138599509,
+        "lift": 19.64666666666667,
+        "variation": 0.029407184921132996,
+        "accepted": true,
+        "scores": {},
+        "estimate": 359.3,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "repeat",
+    "permutation": 1,
+    "config": {
+      "loads": [
+        0,
+        360,
+        140
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "fixed",
+      "seed": 321
+    },
+    "probes": 2,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "B 已进入交付区。",
+      "selected": 1
+    },
+    "delivered": 1,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 0.8707268162811953,
+        "lift": 21.365000000000002,
+        "variation": 0.03634829988254584,
+        "accepted": true,
+        "scores": {},
+        "estimate": 0.0,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 1,
+        "force": 4.465319261265362,
+        "lift": 19.583333333333332,
+        "variation": 0.02458247517421474,
+        "accepted": true,
+        "scores": {},
+        "estimate": 365.1,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "changed",
+    "permutation": 1,
+    "config": {
+      "loads": [
+        360,
+        140,
+        0
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "fixed",
+      "seed": 322
+    },
+    "probes": 2,
+    "revisions": 1,
+    "result": {
+      "outcome": "delivered",
+      "reason": "A 已进入交付区。",
+      "selected": 0
+    },
+    "delivered": 0,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.4853556334486084,
+        "lift": -0.011666666666666667,
+        "variation": 0.08644336216620227,
+        "accepted": false,
+        "scores": {},
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 0,
+        "grip": 1,
+        "force": 4.420806221660209,
+        "lift": 19.635,
+        "variation": 0.048721886491708236,
+        "accepted": true,
+        "scores": {},
+        "estimate": 360.6,
+        "reason": "新观测与记忆冲突，已重置估计"
+      }
+    ]
+  },
+  {
+    "case": "cold",
+    "permutation": 1,
+    "config": {
+      "loads": [
+        0,
+        360,
+        140
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "force_only",
+      "seed": 320
+    },
+    "probes": 3,
+    "revisions": 0,
+    "result": {
+      "outcome": "abstain",
+      "reason": "三个样本均未确认达到目标。",
+      "selected": null
+    },
+    "delivered": null,
+    "success": false,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 0.9077419907120499,
+        "lift": 21.365000000000002,
+        "variation": 0.06117788455507148,
+        "accepted": true,
+        "scores": {},
+        "estimate": 2.5,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.5004410964102624,
+        "lift": -0.01,
+        "variation": 0.12812867993435464,
+        "accepted": true,
+        "scores": {},
+        "estimate": 164.9,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 2.261402428775951,
+        "lift": 20.015,
+        "variation": 0.03941864138003148,
+        "accepted": true,
+        "scores": {},
+        "estimate": 140.5,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "repeat",
+    "permutation": 1,
+    "config": {
+      "loads": [
+        0,
+        360,
+        140
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "force_only",
+      "seed": 321
+    },
+    "probes": 3,
+    "revisions": 0,
+    "result": {
+      "outcome": "abstain",
+      "reason": "三个样本均未确认达到目标。",
+      "selected": null
+    },
+    "delivered": null,
+    "success": false,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 0.8707268162811953,
+        "lift": 21.365000000000002,
+        "variation": 0.03634829988254584,
+        "accepted": true,
+        "scores": {},
+        "estimate": 0.0,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.563450037714961,
+        "lift": -0.01,
+        "variation": 0.10937191936669795,
+        "accepted": true,
+        "scores": {},
+        "estimate": 171.3,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 2.26374696188206,
+        "lift": 20.015,
+        "variation": 0.02974620740775853,
+        "accepted": true,
+        "scores": {},
+        "estimate": 140.8,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "changed",
+    "permutation": 1,
+    "config": {
+      "loads": [
+        360,
+        140,
+        0
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "force_only",
+      "seed": 322
+    },
+    "probes": 3,
+    "revisions": 2,
+    "result": {
+      "outcome": "abstain",
+      "reason": "三个样本均未确认达到目标。",
+      "selected": null
+    },
+    "delivered": null,
+    "success": false,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.4853556334486084,
+        "lift": -0.011666666666666667,
+        "variation": 0.08644336216620227,
+        "accepted": true,
+        "scores": {},
+        "estimate": 163.3,
+        "reason": "新观测与记忆冲突，已重置估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.2356696407797947,
+        "lift": 20.671666666666667,
+        "variation": 0.04671644757564331,
+        "accepted": true,
+        "scores": {},
+        "estimate": 138.1,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 0.8694072804100619,
+        "lift": 21.39,
+        "variation": 0.055010389377868785,
+        "accepted": true,
+        "scores": {},
+        "estimate": 0.0,
+        "reason": "新观测与记忆冲突，已重置估计"
+      }
+    ]
+  },
+  {
+    "case": "cold",
+    "permutation": 2,
+    "config": {
+      "loads": [
+        140,
+        0,
+        360
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "active",
+      "seed": 323
+    },
+    "probes": 4,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "C 已进入交付区。",
+      "selected": 2
+    },
+    "delivered": 2,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 0.8913541870548263,
+        "lift": 21.384999999999998,
+        "variation": 0.03700049946809301,
+        "accepted": true,
+        "scores": {
+          "0": 0.49319,
+          "1": 0.54338,
+          "2": 0.49319
+        },
+        "estimate": 0.9,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.329498705444229,
+        "lift": 20.656666666666666,
+        "variation": 0.03876028526260533,
+        "accepted": true,
+        "scores": {
+          "0": 0.51029,
+          "2": 0.51029
+        },
+        "estimate": 147.5,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 2.5278919893536016,
+        "lift": -0.011666666666666667,
+        "variation": 0.16088257613496984,
+        "accepted": false,
+        "scores": {
+          "2": 0.43357
+        },
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 2,
+        "grip": 1,
+        "force": 4.39782696987914,
+        "lift": 19.666666666666668,
+        "variation": 0.029799915052538848,
+        "accepted": true,
+        "scores": {},
+        "estimate": 358.3,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "repeat",
+    "permutation": 2,
+    "config": {
+      "loads": [
+        140,
+        0,
+        360
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "active",
+      "seed": 324
+    },
+    "probes": 1,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "C 已进入交付区。",
+      "selected": 2
+    },
+    "delivered": 2,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 2,
+        "grip": 1,
+        "force": 4.403148401030517,
+        "lift": 19.643333333333334,
+        "variation": 0.025641509949822606,
+        "accepted": true,
+        "scores": {
+          "0": 0.14427,
+          "1": 0.0,
+          "2": 0.60466
+        },
+        "estimate": 358.8,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "changed",
+    "permutation": 2,
+    "config": {
+      "loads": [
+        0,
+        360,
+        140
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "active",
+      "seed": 325
+    },
+    "probes": 4,
+    "revisions": 2,
+    "result": {
+      "outcome": "delivered",
+      "reason": "B 已进入交付区。",
+      "selected": 1
+    },
+    "delivered": 1,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 2,
+        "grip": 1,
+        "force": 2.2232863891807075,
+        "lift": 20.691666666666666,
+        "variation": 0.046418596180938236,
+        "accepted": true,
+        "scores": {
+          "0": 0.2356,
+          "1": 0.00078,
+          "2": 0.60465
+        },
+        "estimate": 136.6,
+        "reason": "新观测与记忆冲突，已重置估计"
+      },
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 0.8980718550462339,
+        "lift": 21.365000000000002,
+        "variation": 0.02297805650905656,
+        "accepted": true,
+        "scores": {
+          "0": 0.20712,
+          "1": 0.00073
+        },
+        "estimate": 2.0,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.59906827851818,
+        "lift": -0.01,
+        "variation": 0.13081266862139718,
+        "accepted": false,
+        "scores": {
+          "1": 0.00073
+        },
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 1,
+        "grip": 1,
+        "force": 4.417527127012715,
+        "lift": 19.578333333333333,
+        "variation": 0.043006337470208794,
+        "accepted": true,
+        "scores": {},
+        "estimate": 360.3,
+        "reason": "新观测与记忆冲突，已重置估计"
+      }
+    ]
+  },
+  {
+    "case": "cold",
+    "permutation": 2,
+    "config": {
+      "loads": [
+        140,
+        0,
+        360
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "fixed",
+      "seed": 323
+    },
+    "probes": 4,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "C 已进入交付区。",
+      "selected": 2
+    },
+    "delivered": 2,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.232018750359032,
+        "lift": 44.30833333333333,
+        "variation": 0.04494824453219668,
+        "accepted": true,
+        "scores": {},
+        "estimate": 137.5,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 0.8678026118709287,
+        "lift": 21.384999999999998,
+        "variation": 0.028928408876676116,
+        "accepted": true,
+        "scores": {},
+        "estimate": 0.0,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 2.343020083655628,
+        "lift": -0.015,
+        "variation": 0.15993590647303532,
+        "accepted": false,
+        "scores": {},
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 2,
+        "grip": 1,
+        "force": 4.438124428142512,
+        "lift": 19.565,
+        "variation": 0.05000880387324813,
+        "accepted": true,
+        "scores": {},
+        "estimate": 362.4,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "repeat",
+    "permutation": 2,
+    "config": {
+      "loads": [
+        140,
+        0,
+        360
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "fixed",
+      "seed": 324
+    },
+    "probes": 3,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "C 已进入交付区。",
+      "selected": 2
+    },
+    "delivered": 2,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.244953869087929,
+        "lift": 44.30833333333333,
+        "variation": 0.025637887623475377,
+        "accepted": true,
+        "scores": {},
+        "estimate": 138.8,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 0.8782175548285415,
+        "lift": 21.384999999999998,
+        "variation": 0.022911167845443683,
+        "accepted": true,
+        "scores": {},
+        "estimate": 0.0,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 1,
+        "force": 4.413806383238801,
+        "lift": 19.65,
+        "variation": 0.03598649531002075,
+        "accepted": true,
+        "scores": {},
+        "estimate": 359.9,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "changed",
+    "permutation": 2,
+    "config": {
+      "loads": [
+        0,
+        360,
+        140
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "fixed",
+      "seed": 325
+    },
+    "probes": 3,
+    "revisions": 2,
+    "result": {
+      "outcome": "delivered",
+      "reason": "B 已进入交付区。",
+      "selected": 1
+    },
+    "delivered": 1,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 0.8498864339800064,
+        "lift": 21.365000000000002,
+        "variation": 0.04641854236502221,
+        "accepted": true,
+        "scores": {},
+        "estimate": 0.0,
+        "reason": "新观测与记忆冲突，已重置估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.4778656394204837,
+        "lift": -0.01,
+        "variation": 0.11803165997313642,
+        "accepted": false,
+        "scores": {},
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 1,
+        "grip": 1,
+        "force": 4.375326526654358,
+        "lift": 19.64666666666667,
+        "variation": 0.03483275968697399,
+        "accepted": true,
+        "scores": {},
+        "estimate": 356.0,
+        "reason": "新观测与记忆冲突，已重置估计"
+      }
+    ]
+  },
+  {
+    "case": "cold",
+    "permutation": 2,
+    "config": {
+      "loads": [
+        140,
+        0,
+        360
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "force_only",
+      "seed": 323
+    },
+    "probes": 3,
+    "revisions": 0,
+    "result": {
+      "outcome": "abstain",
+      "reason": "三个样本均未确认达到目标。",
+      "selected": null
+    },
+    "delivered": null,
+    "success": false,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.232018750359032,
+        "lift": 44.30833333333333,
+        "variation": 0.04494824453219668,
+        "accepted": true,
+        "scores": {},
+        "estimate": 137.5,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 0.8678026118709287,
+        "lift": 21.384999999999998,
+        "variation": 0.028928408876676116,
+        "accepted": true,
+        "scores": {},
+        "estimate": 0.0,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 2.343020083655628,
+        "lift": -0.015,
+        "variation": 0.15993590647303532,
+        "accepted": true,
+        "scores": {},
+        "estimate": 148.8,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "repeat",
+    "permutation": 2,
+    "config": {
+      "loads": [
+        140,
+        0,
+        360
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "force_only",
+      "seed": 324
+    },
+    "probes": 3,
+    "revisions": 0,
+    "result": {
+      "outcome": "abstain",
+      "reason": "三个样本均未确认达到目标。",
+      "selected": null
+    },
+    "delivered": null,
+    "success": false,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.244953869087929,
+        "lift": 44.30833333333333,
+        "variation": 0.025637887623475377,
+        "accepted": true,
+        "scores": {},
+        "estimate": 138.8,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 0.8782175548285415,
+        "lift": 21.384999999999998,
+        "variation": 0.022911167845443683,
+        "accepted": true,
+        "scores": {},
+        "estimate": 0.0,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 2.37716396237802,
+        "lift": -0.015,
+        "variation": 0.15996489716678322,
+        "accepted": true,
+        "scores": {},
+        "estimate": 152.3,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "changed",
+    "permutation": 2,
+    "config": {
+      "loads": [
+        0,
+        360,
+        140
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "force_only",
+      "seed": 325
+    },
+    "probes": 3,
+    "revisions": 2,
+    "result": {
+      "outcome": "abstain",
+      "reason": "三个样本均未确认达到目标。",
+      "selected": null
+    },
+    "delivered": null,
+    "success": false,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 0.8498864339800064,
+        "lift": 21.365000000000002,
+        "variation": 0.04641854236502221,
+        "accepted": true,
+        "scores": {},
+        "estimate": 0.0,
+        "reason": "新观测与记忆冲突，已重置估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.4778656394204837,
+        "lift": -0.01,
+        "variation": 0.11803165997313642,
+        "accepted": true,
+        "scores": {},
+        "estimate": 162.6,
+        "reason": "新观测与记忆冲突，已重置估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 2.240661452132571,
+        "lift": 20.015,
+        "variation": 0.04434811139006036,
+        "accepted": true,
+        "scores": {},
+        "estimate": 138.5,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "cold",
+    "permutation": 3,
+    "config": {
+      "loads": [
+        140,
+        360,
+        0
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "active",
+      "seed": 326
+    },
+    "probes": 2,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "B 已进入交付区。",
+      "selected": 1
+    },
+    "delivered": 1,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.4473999397984136,
+        "lift": -0.01,
+        "variation": 0.13006152953965272,
+        "accepted": false,
+        "scores": {
+          "0": 0.49319,
+          "1": 0.54338,
+          "2": 0.49319
+        },
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 1,
+        "grip": 1,
+        "force": 4.419944891272476,
+        "lift": 19.656666666666666,
+        "variation": 0.02997405677260662,
+        "accepted": true,
+        "scores": {},
+        "estimate": 360.6,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "repeat",
+    "permutation": 3,
+    "config": {
+      "loads": [
+        140,
+        360,
+        0
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "active",
+      "seed": 327
+    },
+    "probes": 1,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "B 已进入交付区。",
+      "selected": 1
+    },
+    "delivered": 1,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 1,
+        "grip": 1,
+        "force": 4.459857390444814,
+        "lift": 19.583333333333332,
+        "variation": 0.026921824277018943,
+        "accepted": true,
+        "scores": {
+          "0": 0.49319,
+          "1": 0.66617,
+          "2": 0.49319
+        },
+        "estimate": 364.6,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "changed",
+    "permutation": 3,
+    "config": {
+      "loads": [
+        360,
+        0,
+        140
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "active",
+      "seed": 328
+    },
+    "probes": 3,
+    "revisions": 1,
+    "result": {
+      "outcome": "delivered",
+      "reason": "A 已进入交付区。",
+      "selected": 0
+    },
+    "delivered": 0,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 1,
+        "grip": 1,
+        "force": 0.8508151137817618,
+        "lift": 21.175,
+        "variation": 0.03691680649444297,
+        "accepted": true,
+        "scores": {
+          "0": 0.49319,
+          "1": 0.66614,
+          "2": 0.49319
+        },
+        "estimate": 0.0,
+        "reason": "新观测与记忆冲突，已重置估计"
+      },
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 1.863185207095458,
+        "lift": -0.01,
+        "variation": 0.07956794984929592,
+        "accepted": false,
+        "scores": {
+          "0": 0.51029,
+          "2": 0.51029
+        },
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 0,
+        "grip": 1,
+        "force": 4.436255894316342,
+        "lift": 19.63,
+        "variation": 0.031049587818020842,
+        "accepted": true,
+        "scores": {},
+        "estimate": 362.2,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "cold",
+    "permutation": 3,
+    "config": {
+      "loads": [
+        140,
+        360,
+        0
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "fixed",
+      "seed": 326
+    },
+    "probes": 3,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "B 已进入交付区。",
+      "selected": 1
+    },
+    "delivered": 1,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.2365360411263278,
+        "lift": 44.30833333333333,
+        "variation": 0.0484770519259268,
+        "accepted": true,
+        "scores": {},
+        "estimate": 138.0,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.5695351595430163,
+        "lift": -0.01,
+        "variation": 0.12287346852648161,
+        "accepted": false,
+        "scores": {},
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 1,
+        "grip": 1,
+        "force": 4.4094912911995445,
+        "lift": 19.64666666666667,
+        "variation": 0.04021538210231111,
+        "accepted": true,
+        "scores": {},
+        "estimate": 359.5,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "repeat",
+    "permutation": 3,
+    "config": {
+      "loads": [
+        140,
+        360,
+        0
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "fixed",
+      "seed": 327
+    },
+    "probes": 2,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "B 已进入交付区。",
+      "selected": 1
+    },
+    "delivered": 1,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.218221152447793,
+        "lift": 44.30833333333333,
+        "variation": 0.05418445599842213,
+        "accepted": true,
+        "scores": {},
+        "estimate": 136.1,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 1,
+        "force": 4.403806859664701,
+        "lift": 19.583333333333332,
+        "variation": 0.03373816596175583,
+        "accepted": true,
+        "scores": {},
+        "estimate": 358.9,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "changed",
+    "permutation": 3,
+    "config": {
+      "loads": [
+        360,
+        0,
+        140
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "fixed",
+      "seed": 328
+    },
+    "probes": 2,
+    "revisions": 1,
+    "result": {
+      "outcome": "delivered",
+      "reason": "A 已进入交付区。",
+      "selected": 0
+    },
+    "delivered": 0,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.460045186992062,
+        "lift": -0.011666666666666667,
+        "variation": 0.13670453832970303,
+        "accepted": false,
+        "scores": {},
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 0,
+        "grip": 1,
+        "force": 4.399032415129774,
+        "lift": 19.635,
+        "variation": 0.04159155097095241,
+        "accepted": true,
+        "scores": {},
+        "estimate": 358.4,
+        "reason": "新观测与记忆冲突，已重置估计"
+      }
+    ]
+  },
+  {
+    "case": "cold",
+    "permutation": 3,
+    "config": {
+      "loads": [
+        140,
+        360,
+        0
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "force_only",
+      "seed": 326
+    },
+    "probes": 3,
+    "revisions": 0,
+    "result": {
+      "outcome": "abstain",
+      "reason": "三个样本均未确认达到目标。",
+      "selected": null
+    },
+    "delivered": null,
+    "success": false,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.2365360411263278,
+        "lift": 44.30833333333333,
+        "variation": 0.0484770519259268,
+        "accepted": true,
+        "scores": {},
+        "estimate": 138.0,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.5695351595430163,
+        "lift": -0.01,
+        "variation": 0.12287346852648161,
+        "accepted": true,
+        "scores": {},
+        "estimate": 171.9,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 0.8651082831182191,
+        "lift": 21.39,
+        "variation": 0.040724810475131504,
+        "accepted": true,
+        "scores": {},
+        "estimate": 0.0,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "repeat",
+    "permutation": 3,
+    "config": {
+      "loads": [
+        140,
+        360,
+        0
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "force_only",
+      "seed": 327
+    },
+    "probes": 3,
+    "revisions": 0,
+    "result": {
+      "outcome": "abstain",
+      "reason": "三个样本均未确认达到目标。",
+      "selected": null
+    },
+    "delivered": null,
+    "success": false,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.218221152447793,
+        "lift": 44.30833333333333,
+        "variation": 0.05418445599842213,
+        "accepted": true,
+        "scores": {},
+        "estimate": 136.1,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.5019377488904673,
+        "lift": -0.01,
+        "variation": 0.13580908504012532,
+        "accepted": true,
+        "scores": {},
+        "estimate": 165.1,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 0.8771899407347384,
+        "lift": 21.39,
+        "variation": 0.0486493451783989,
+        "accepted": true,
+        "scores": {},
+        "estimate": 0.0,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "changed",
+    "permutation": 3,
+    "config": {
+      "loads": [
+        360,
+        0,
+        140
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "force_only",
+      "seed": 328
+    },
+    "probes": 3,
+    "revisions": 2,
+    "result": {
+      "outcome": "abstain",
+      "reason": "三个样本均未确认达到目标。",
+      "selected": null
+    },
+    "delivered": null,
+    "success": false,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.460045186992062,
+        "lift": -0.011666666666666667,
+        "variation": 0.13670453832970303,
+        "accepted": true,
+        "scores": {},
+        "estimate": 160.6,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 0.8608453575546103,
+        "lift": 21.384999999999998,
+        "variation": 0.03983019917091587,
+        "accepted": true,
+        "scores": {},
+        "estimate": 0.0,
+        "reason": "新观测与记忆冲突，已重置估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 2.2560992995322855,
+        "lift": 20.015,
+        "variation": 0.053014908957373826,
+        "accepted": true,
+        "scores": {},
+        "estimate": 140.0,
+        "reason": "新观测与记忆冲突，已重置估计"
+      }
+    ]
+  },
+  {
+    "case": "cold",
+    "permutation": 4,
+    "config": {
+      "loads": [
+        360,
+        0,
+        140
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "active",
+      "seed": 329
+    },
+    "probes": 3,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "A 已进入交付区。",
+      "selected": 0
+    },
+    "delivered": 0,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 0.8650423510935353,
+        "lift": 21.384999999999998,
+        "variation": 0.0580804274782882,
+        "accepted": true,
+        "scores": {
+          "0": 0.49319,
+          "1": 0.54338,
+          "2": 0.49319
+        },
+        "estimate": 0.0,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 1.8333381582561161,
+        "lift": -0.01,
+        "variation": 0.04754773396878387,
+        "accepted": false,
+        "scores": {
+          "0": 0.51029,
+          "2": 0.51029
+        },
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 0,
+        "grip": 1,
+        "force": 4.486437219319607,
+        "lift": 19.63,
+        "variation": 0.04254975207771592,
+        "accepted": true,
+        "scores": {},
+        "estimate": 367.3,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "repeat",
+    "permutation": 4,
+    "config": {
+      "loads": [
+        360,
+        0,
+        140
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "active",
+      "seed": 330
+    },
+    "probes": 1,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "A 已进入交付区。",
+      "selected": 0
+    },
+    "delivered": 0,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 1,
+        "force": 4.383586257041813,
+        "lift": 19.558333333333334,
+        "variation": 0.038335249778175325,
+        "accepted": true,
+        "scores": {
+          "0": 0.6046,
+          "1": 0.0,
+          "2": 0.49319
+        },
+        "estimate": 356.9,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "changed",
+    "permutation": 4,
+    "config": {
+      "loads": [
+        0,
+        140,
+        360
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "active",
+      "seed": 331
+    },
+    "probes": 3,
+    "revisions": 1,
+    "result": {
+      "outcome": "delivered",
+      "reason": "C 已进入交付区。",
+      "selected": 2
+    },
+    "delivered": 2,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 1,
+        "force": 0.849351149483288,
+        "lift": 21.38,
+        "variation": 0.010412726579201668,
+        "accepted": true,
+        "scores": {
+          "0": 0.60467,
+          "1": 0.00073,
+          "2": 0.49319
+        },
+        "estimate": 0.0,
+        "reason": "新观测与记忆冲突，已重置估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 2.4422719953398238,
+        "lift": -0.013333333333333334,
+        "variation": 0.1742474317131654,
+        "accepted": false,
+        "scores": {
+          "1": 0.00069,
+          "2": 0.43357
+        },
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 2,
+        "grip": 1,
+        "force": 4.397268146438915,
+        "lift": 19.606666666666666,
+        "variation": 0.030749974911586046,
+        "accepted": true,
+        "scores": {},
+        "estimate": 358.2,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "cold",
+    "permutation": 4,
+    "config": {
+      "loads": [
+        360,
+        0,
+        140
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "fixed",
+      "seed": 329
+    },
+    "probes": 2,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "A 已进入交付区。",
+      "selected": 0
+    },
+    "delivered": 0,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.5027785307611534,
+        "lift": -0.011666666666666667,
+        "variation": 0.08247857972653912,
+        "accepted": false,
+        "scores": {},
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 0,
+        "grip": 1,
+        "force": 4.419554984138085,
+        "lift": 19.635,
+        "variation": 0.05053160015877609,
+        "accepted": true,
+        "scores": {},
+        "estimate": 360.5,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "repeat",
+    "permutation": 4,
+    "config": {
+      "loads": [
+        360,
+        0,
+        140
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "fixed",
+      "seed": 330
+    },
+    "probes": 1,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "A 已进入交付区。",
+      "selected": 0
+    },
+    "delivered": 0,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 1,
+        "force": 4.383586257041813,
+        "lift": 19.558333333333334,
+        "variation": 0.038335249778175325,
+        "accepted": true,
+        "scores": {},
+        "estimate": 356.9,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "changed",
+    "permutation": 4,
+    "config": {
+      "loads": [
+        0,
+        140,
+        360
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "fixed",
+      "seed": 331
+    },
+    "probes": 4,
+    "revisions": 1,
+    "result": {
+      "outcome": "delivered",
+      "reason": "C 已进入交付区。",
+      "selected": 2
+    },
+    "delivered": 2,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 1,
+        "force": 0.849351149483288,
+        "lift": 21.38,
+        "variation": 0.010412726579201668,
+        "accepted": true,
+        "scores": {},
+        "estimate": 0.0,
+        "reason": "新观测与记忆冲突，已重置估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.2569685705478704,
+        "lift": 20.671666666666667,
+        "variation": 0.02284367609934368,
+        "accepted": true,
+        "scores": {},
+        "estimate": 140.1,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 2.432549129988189,
+        "lift": -0.013333333333333334,
+        "variation": 0.15391861386761127,
+        "accepted": false,
+        "scores": {},
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 2,
+        "grip": 1,
+        "force": 4.407816499596739,
+        "lift": 19.566666666666666,
+        "variation": 0.025804543978592415,
+        "accepted": true,
+        "scores": {},
+        "estimate": 359.3,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "cold",
+    "permutation": 4,
+    "config": {
+      "loads": [
+        360,
+        0,
+        140
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "force_only",
+      "seed": 329
+    },
+    "probes": 3,
+    "revisions": 0,
+    "result": {
+      "outcome": "abstain",
+      "reason": "三个样本均未确认达到目标。",
+      "selected": null
+    },
+    "delivered": null,
+    "success": false,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.5027785307611534,
+        "lift": -0.011666666666666667,
+        "variation": 0.08247857972653912,
+        "accepted": true,
+        "scores": {},
+        "estimate": 165.1,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 0.8757495492145457,
+        "lift": 21.384999999999998,
+        "variation": 0.04090233079578234,
+        "accepted": true,
+        "scores": {},
+        "estimate": 0.0,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 2.276367061011545,
+        "lift": 20.015,
+        "variation": 0.015031645838378033,
+        "accepted": true,
+        "scores": {},
+        "estimate": 142.0,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "repeat",
+    "permutation": 4,
+    "config": {
+      "loads": [
+        360,
+        0,
+        140
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "force_only",
+      "seed": 330
+    },
+    "probes": 3,
+    "revisions": 0,
+    "result": {
+      "outcome": "abstain",
+      "reason": "三个样本均未确认达到目标。",
+      "selected": null
+    },
+    "delivered": null,
+    "success": false,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.428565370783251,
+        "lift": -0.011666666666666667,
+        "variation": 0.08862052084498502,
+        "accepted": true,
+        "scores": {},
+        "estimate": 157.6,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 0.8582627963405354,
+        "lift": 21.384999999999998,
+        "variation": 0.03236500226788473,
+        "accepted": true,
+        "scores": {},
+        "estimate": 0.0,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 2.224927286796931,
+        "lift": 20.015,
+        "variation": 0.04410699530485988,
+        "accepted": true,
+        "scores": {},
+        "estimate": 136.8,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "changed",
+    "permutation": 4,
+    "config": {
+      "loads": [
+        0,
+        140,
+        360
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "force_only",
+      "seed": 331
+    },
+    "probes": 3,
+    "revisions": 2,
+    "result": {
+      "outcome": "abstain",
+      "reason": "三个样本均未确认达到目标。",
+      "selected": null
+    },
+    "delivered": null,
+    "success": false,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 0.8493459280747356,
+        "lift": 21.365000000000002,
+        "variation": 0.01041272684632866,
+        "accepted": true,
+        "scores": {},
+        "estimate": 0.0,
+        "reason": "新观测与记忆冲突，已重置估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.2569685705478326,
+        "lift": 20.671666666666667,
+        "variation": 0.02284367609929244,
+        "accepted": true,
+        "scores": {},
+        "estimate": 140.1,
+        "reason": "新观测与记忆冲突，已重置估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 2.432549106165169,
+        "lift": -0.013333333333333334,
+        "variation": 0.15391858836228364,
+        "accepted": true,
+        "scores": {},
+        "estimate": 157.8,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "cold",
+    "permutation": 5,
+    "config": {
+      "loads": [
+        360,
+        140,
+        0
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "active",
+      "seed": 332
+    },
+    "probes": 3,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "A 已进入交付区。",
+      "selected": 0
+    },
+    "delivered": 0,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.2148160893946547,
+        "lift": 20.671666666666667,
+        "variation": 0.021538861937338817,
+        "accepted": true,
+        "scores": {
+          "0": 0.49319,
+          "1": 0.54338,
+          "2": 0.49319
+        },
+        "estimate": 135.8,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 1.8258282599316071,
+        "lift": -0.01,
+        "variation": 0.07755994599005415,
+        "accepted": false,
+        "scores": {
+          "0": 0.51029,
+          "2": 0.51029
+        },
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 0,
+        "grip": 1,
+        "force": 4.397290390947211,
+        "lift": 19.63,
+        "variation": 0.04473663265900771,
+        "accepted": true,
+        "scores": {},
+        "estimate": 358.2,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "repeat",
+    "permutation": 5,
+    "config": {
+      "loads": [
+        360,
+        140,
+        0
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "active",
+      "seed": 333
+    },
+    "probes": 1,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "A 已进入交付区。",
+      "selected": 0
+    },
+    "delivered": 0,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 1,
+        "force": 4.397692402911245,
+        "lift": 19.558333333333334,
+        "variation": 0.04014594661109015,
+        "accepted": true,
+        "scores": {
+          "0": 0.60466,
+          "1": 0.10087,
+          "2": 0.49319
+        },
+        "estimate": 358.3,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "changed",
+    "permutation": 5,
+    "config": {
+      "loads": [
+        140,
+        0,
+        360
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "active",
+      "seed": 334
+    },
+    "probes": 3,
+    "revisions": 1,
+    "result": {
+      "outcome": "delivered",
+      "reason": "C 已进入交付区。",
+      "selected": 2
+    },
+    "delivered": 2,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 1,
+        "force": 2.278570147594912,
+        "lift": 20.666666666666668,
+        "variation": 0.020611907952491633,
+        "accepted": true,
+        "scores": {
+          "0": 0.60466,
+          "1": 0.20203,
+          "2": 0.49319
+        },
+        "estimate": 142.3,
+        "reason": "新观测与记忆冲突，已重置估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 2.4015557836804273,
+        "lift": -0.013333333333333334,
+        "variation": 0.18013002604735834,
+        "accepted": false,
+        "scores": {
+          "1": 0.18972,
+          "2": 0.43357
+        },
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 2,
+        "grip": 1,
+        "force": 4.456408045267235,
+        "lift": 19.606666666666666,
+        "variation": 0.036153181574440835,
+        "accepted": true,
+        "scores": {},
+        "estimate": 364.3,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "cold",
+    "permutation": 5,
+    "config": {
+      "loads": [
+        360,
+        140,
+        0
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "fixed",
+      "seed": 332
+    },
+    "probes": 2,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "A 已进入交付区。",
+      "selected": 0
+    },
+    "delivered": 0,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.4321079944692507,
+        "lift": -0.011666666666666667,
+        "variation": 0.11044079997022778,
+        "accepted": false,
+        "scores": {},
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 0,
+        "grip": 1,
+        "force": 4.395649883795963,
+        "lift": 19.635,
+        "variation": 0.04329340951908927,
+        "accepted": true,
+        "scores": {},
+        "estimate": 358.1,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "repeat",
+    "permutation": 5,
+    "config": {
+      "loads": [
+        360,
+        140,
+        0
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "fixed",
+      "seed": 333
+    },
+    "probes": 1,
+    "revisions": 0,
+    "result": {
+      "outcome": "delivered",
+      "reason": "A 已进入交付区。",
+      "selected": 0
+    },
+    "delivered": 0,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 1,
+        "force": 4.397692402911245,
+        "lift": 19.558333333333334,
+        "variation": 0.04014594661109015,
+        "accepted": true,
+        "scores": {},
+        "estimate": 358.3,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "changed",
+    "permutation": 5,
+    "config": {
+      "loads": [
+        140,
+        0,
+        360
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "fixed",
+      "seed": 334
+    },
+    "probes": 4,
+    "revisions": 1,
+    "result": {
+      "outcome": "delivered",
+      "reason": "C 已进入交付区。",
+      "selected": 2
+    },
+    "delivered": 2,
+    "success": true,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 1,
+        "force": 2.278570147594912,
+        "lift": 20.666666666666668,
+        "variation": 0.020611907952491633,
+        "accepted": true,
+        "scores": {},
+        "estimate": 142.3,
+        "reason": "新观测与记忆冲突，已重置估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 0.8795569353190829,
+        "lift": 21.384999999999998,
+        "variation": 0.044246774128830935,
+        "accepted": true,
+        "scores": {},
+        "estimate": 0.0,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 2.4316682093694992,
+        "lift": -0.013333333333333334,
+        "variation": 0.17181863281942525,
+        "accepted": false,
+        "scores": {},
+        "estimate": null,
+        "reason": "离桌高度不足"
+      },
+      {
+        "i": 2,
+        "grip": 1,
+        "force": 4.4316348363300415,
+        "lift": 19.566666666666666,
+        "variation": 0.05905914748088835,
+        "accepted": true,
+        "scores": {},
+        "estimate": 361.7,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "cold",
+    "permutation": 5,
+    "config": {
+      "loads": [
+        360,
+        140,
+        0
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "force_only",
+      "seed": 332
+    },
+    "probes": 3,
+    "revisions": 0,
+    "result": {
+      "outcome": "abstain",
+      "reason": "三个样本均未确认达到目标。",
+      "selected": null
+    },
+    "delivered": null,
+    "success": false,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.4321079944692507,
+        "lift": -0.011666666666666667,
+        "variation": 0.11044079997022778,
+        "accepted": true,
+        "scores": {},
+        "estimate": 157.9,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.2386900604827686,
+        "lift": 20.671666666666667,
+        "variation": 0.030939717459260427,
+        "accepted": true,
+        "scores": {},
+        "estimate": 138.2,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 0.8999761892550309,
+        "lift": 21.39,
+        "variation": 0.020783885910160695,
+        "accepted": true,
+        "scores": {},
+        "estimate": 1.7,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "repeat",
+    "permutation": 5,
+    "config": {
+      "loads": [
+        360,
+        140,
+        0
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "force_only",
+      "seed": 333
+    },
+    "probes": 3,
+    "revisions": 0,
+    "result": {
+      "outcome": "abstain",
+      "reason": "三个样本均未确认达到目标。",
+      "selected": null
+    },
+    "delivered": null,
+    "success": false,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.442671516652683,
+        "lift": -0.011666666666666667,
+        "variation": 0.10778369462778706,
+        "accepted": true,
+        "scores": {},
+        "estimate": 159.0,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 2.295385653116386,
+        "lift": 20.671666666666667,
+        "variation": 0.030580897544479135,
+        "accepted": true,
+        "scores": {},
+        "estimate": 144.0,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 0.8496962288100992,
+        "lift": 21.39,
+        "variation": 0.0330089986217427,
+        "accepted": true,
+        "scores": {},
+        "estimate": 0.0,
+        "reason": "完成质量估计"
+      }
+    ]
+  },
+  {
+    "case": "changed",
+    "permutation": 5,
+    "config": {
+      "loads": [
+        140,
+        0,
+        360
+      ],
+      "friction": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "noise": 0.05,
+      "budget": 6,
+      "shape": "cup",
+      "target": 200,
+      "objective": "threshold",
+      "strategy": "force_only",
+      "seed": 334
+    },
+    "probes": 3,
+    "revisions": 2,
+    "result": {
+      "outcome": "abstain",
+      "reason": "三个样本均未确认达到目标。",
+      "selected": null
+    },
+    "delivered": null,
+    "success": false,
+    "has_target": true,
+    "evidence": [
+      {
+        "i": 0,
+        "grip": 0,
+        "force": 2.2785659033946475,
+        "lift": 44.30833333333333,
+        "variation": 0.020611907801773487,
+        "accepted": true,
+        "scores": {},
+        "estimate": 142.4,
+        "reason": "完成质量估计"
+      },
+      {
+        "i": 1,
+        "grip": 0,
+        "force": 0.8795569353191018,
+        "lift": 21.384999999999998,
+        "variation": 0.044246774128830935,
+        "accepted": true,
+        "scores": {},
+        "estimate": 0.0,
+        "reason": "新观测与记忆冲突，已重置估计"
+      },
+      {
+        "i": 2,
+        "grip": 0,
+        "force": 2.4031150971190307,
+        "lift": -0.015,
+        "variation": 0.16551400597791185,
+        "accepted": true,
+        "scores": {},
+        "estimate": 155.0,
+        "reason": "新观测与记忆冲突，已重置估计"
+      }
+    ]
+  }
+]

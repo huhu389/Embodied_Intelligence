@@ -1,0 +1,323 @@
+"""Blind manipulation experiment. Only the experiment harness holds the answer key."""
+
+import random
+from math import dist
+from statistics import mean, pstdev
+from copy import deepcopy
+from inference import Explorer, Belief, LETTERS
+from probe_world import Rig, STATIONS, TRAY, GRIPS, LIFT
+from sim import OPEN, HIGH, LOW
+
+DEFAULT = dict(
+    loads=[0, 140, 360],
+    friction=[1.25, 1.15, 1.1],
+    noise=0.035,
+    budget=6,
+    shape="cup",
+    target=200,
+    objective="threshold",
+    strategy="active",
+    seed=42,
+)
+
+
+def validate(config):
+    c = {**DEFAULT, **config}
+    for key, lo, hi in [("loads", 0, 480), ("friction", 0.85, 1.5)]:
+        if (
+            not isinstance(c[key], list)
+            or len(c[key]) != 3
+            or not all(lo <= x <= hi for x in c[key])
+        ):
+            raise ValueError("三个工位的参数超出范围")
+    if not (
+        0 <= c["noise"] <= 0.3
+        and 10 <= c["target"] <= 470
+        and type(c["budget"]) is int
+        and 1 <= c["budget"] <= 12
+        and type(c["seed"]) is int
+        and 0 <= c["seed"] <= 2**32 - 1
+    ):
+        raise ValueError("检查载荷目标、噪声、随机种子和预算")
+    if (
+        c["shape"] not in ("cup", "box")
+        or c["objective"] not in ("threshold", "max")
+        or c["strategy"] not in ("active", "fixed", "force_only")
+    ):
+        raise ValueError("实验配置无效")
+    return {k: c[k] for k in DEFAULT}
+
+
+class Experiment:
+    def __init__(self):
+        self.banks = {shape: [Belief() for _ in STATIONS] for shape in ("cup", "box")}
+        self.runs = []
+        self.prepare(DEFAULT, False)
+
+    def prepare(self, config, forget):
+        config = validate(config)
+        self.c = config
+        self.rig = Rig(
+            config["loads"],
+            config["friction"],
+            config["shape"],
+            config["seed"],
+            config["noise"],
+        )
+        self.memory = (
+            deepcopy(self.banks[config["shape"]])
+            if not forget
+            else [Belief() for _ in STATIONS]
+        )
+        for b in self.memory:
+            b.decay()
+        self.policy = Explorer(
+            self.memory, config["objective"], config["target"], config["strategy"]
+        )
+        self.prior = self.policy.snapshot()
+        self.samples = []
+        self.events = []
+        self.trace = []
+        self.count = 0
+        self.stage = "待机"
+        self.focus = None
+        self.result = None
+        self.status = "ready"
+        self.visible = False
+        self.current = None
+        self.scan()
+        self.log(
+            "标定", f"深度相机发现 {len(self.centers)} 个样本。外观不能确定净载荷。"
+        )
+
+    def scan(self):
+        self.centers = {}
+        self.depth = []
+        for i, station in enumerate(STATIONS):
+            p = self.rig.scan(station)
+            self.depth.append(p)
+            if p is not None and abs(p[2] - 0.05) < 0.009:
+                self.centers[i] = p[:2]
+
+    def log(self, tag, message):
+        self.events.append(dict(t=round(self.rig.d.time, 2), tag=tag, message=message))
+
+    def motion(self, stage, sequence, xy, record=False):
+        self.stage = stage
+        values = []
+        for force in sequence:
+            values.append(force)
+            lift = (self.rig.height(xy) - 0.05) * 1000
+            self.current = [
+                round(self.rig.d.time, 3),
+                round(force - self.rig.tare, 4),
+                round(lift, 2),
+            ]
+            if record:
+                self.trace.append(self.current)
+            yield
+        return values
+
+    def move(self, stage, xy, z, grip, n, record=False):
+        return (
+            yield from self.motion(stage, self.rig.move(xy, z, grip, n), xy, record)
+        )
+
+    def probe(self, i, level):
+        xy = self.centers[i]
+        grip = GRIPS[level]
+        self.count += 1
+        self.trace = []
+        self.log(
+            "动作",
+            f"{LETTERS[i]} · " + ("增强夹持" if level else "轻夹") + "，试提 22 mm。",
+        )
+        yield from self.motion("接近目标", self.rig.travel(xy), xy)
+        yield from self.move("空载校准", xy, LOW + LIFT, OPEN, 18)
+        zero = yield from self.move("空载校准", xy, LOW + LIFT, OPEN, 10)
+        self.rig.tare = mean(zero[-6:])
+        yield from self.move("下降", xy, LOW, OPEN, 10, True)
+        yield from self.move("夹持", xy, LOW, grip, 12, True)
+        yield from self.move("试提", xy, LOW + LIFT, grip, 18, True)
+        hold = yield from self.move("稳态测量", xy, LOW + LIFT, grip, 12, True)
+        force = mean(hold[-6:]) - self.rig.tare
+        lift = mean(row[2] for row in self.trace[-6:])
+        scatter = pstdev(hold[-6:])
+        accepted, reason = self.policy.update(
+            i, level, force, lift, scatter, self.c["noise"]
+        )
+        b = self.memory[i]
+        msg = f"{LETTERS[i]} · {lift:.1f} mm / {force:.2f} N。{reason}".replace(
+            "-0.0 mm", "0.0 mm"
+        )
+        if accepted:
+            msg += f"，净载荷 {b.mean:.1f} g。"
+        self.log(
+            "修正" if b.change is not None else "更新" if accepted else "拒收", msg
+        )
+        self.samples.append(
+            dict(
+                i=i,
+                grip=level,
+                force=force,
+                lift=lift,
+                variation=scatter,
+                accepted=accepted,
+                scores=self.policy.scores.copy()
+                if self.c["strategy"] == "active"
+                else {},
+                estimate=b.mean if accepted else None,
+                reason=reason,
+                trace=self.trace,
+                beliefs=self.policy.snapshot(),
+            )
+        )
+        yield from self.move("放回", xy, LOW, grip, 16)
+        yield from self.move("松开", xy, LOW, OPEN, 10)
+        yield from self.move("撤回", xy, HIGH, OPEN, 18)
+
+    def deliver(self, i):
+        xy = self.centers[i]
+        grip = GRIPS[1]
+        yield from self.motion("接近目标", self.rig.travel(xy), xy)
+        yield from self.move("下降", xy, LOW, OPEN, 20)
+        yield from self.move("夹持", xy, LOW, grip, 12)
+        yield from self.move("搬运前检查", xy, HIGH, grip, 28)
+        if self.rig.height(xy) < 0.12:
+            yield from self.move("松开", xy, HIGH, OPEN, 8)
+            return False
+        yield from self.motion("转移至交付区", self.rig.travel(TRAY), TRAY)
+        yield from self.move("放置", TRAY, 0.035, grip, 26)
+        yield from self.move("释放", TRAY, 0.035, OPEN, 12)
+        yield from self.move("撤回", TRAY, HIGH, OPEN, 20)
+        return self.rig.verify_delivery()
+
+    def routine(self):
+        while True:
+            self.scan()
+            distances = {
+                i: dist(self.rig.pose[:2], xy) for i, xy in self.centers.items()
+            }
+            action, i, grip, why = self.policy.decide(distances)
+            self.focus = i
+            if action == "probe" and self.count >= self.c["budget"]:
+                self.status = "budget"
+                self.stage = "等待授权"
+                self.log("请求", "预算已用完。可以追加一次试探，或结束本轮。")
+                yield
+                continue
+            self.log("决策", why)
+            if action == "stop":
+                self.end("abstain", why)
+                return
+            if action == "deliver":
+                ok = yield from self.deliver(i)
+                self.end(
+                    "delivered" if ok else "failed",
+                    f"{LETTERS[i]} 已进入交付区。"
+                    if ok
+                    else "交付区未检测到直立样本。",
+                )
+                return
+            yield from self.probe(i, grip)
+
+    def end(self, outcome, reason):
+        self.log("结束", reason)
+        self.status = "finished"
+        self.stage = "已结束"
+        self.scan()
+        self.banks[self.c["shape"]] = deepcopy(self.memory)
+        self.result = dict(
+            outcome=outcome,
+            reason=reason,
+            selected=self.focus if outcome in ("delivered", "failed") else None,
+        )
+        # Keep hidden evaluation fields out of the controller and unrevealed HTTP responses.
+        self.runs.append(
+            dict(
+                config=deepcopy(self.c),
+                result=self.result,
+                prior=self.prior,
+                posterior=self.policy.snapshot(),
+                events=self.events,
+                samples=self.samples,
+                evaluation=self.evaluate(),
+            )
+        )
+
+    def evaluate(self):
+        idx = self.rig.delivered_id()
+        loads = self.c["loads"]
+        needed = max(loads) if self.c["objective"] == "max" else self.c["target"]
+        success = (
+            self.result["outcome"] == "delivered"
+            and idx is not None
+            and loads[idx] >= needed
+        )
+        return dict(delivered=idx, success=success, has_target=max(loads) >= needed)
+
+    def tick(self, n=4):
+        for _ in range(n):
+            if self.status != "running":
+                break
+            next(self.runner, None)
+
+    def command(self, op, args):
+        if op == "start" and self.status in ("ready", "finished"):
+            c = validate(args.get("config", {}))
+            if args.get("random"):
+                rand = random.SystemRandom()
+                c.update(
+                    loads=rand.sample([0, 80, 160, 240, 320, 400, 480], 3),
+                    friction=[round(rand.uniform(1.0, 1.45), 2) for _ in STATIONS],
+                    seed=rand.randrange(2**31),
+                )
+            self.prepare(c, args.get("forget", False))
+            self.runner = self.routine()
+            self.status = "running"
+            self.tick(1)
+        elif op == "tick":
+            self.tick()
+        elif op == "pause" and self.status in ("paused", "running"):
+            self.status = "paused" if self.status == "running" else "running"
+        elif op == "extend" and self.status == "budget" and self.c["budget"] < 12:
+            self.c["budget"] += 1
+            self.status = "running"
+            self.log("授权", "实验员追加 1 次试探。")
+        elif op == "stop" and self.status in ("budget", "running", "paused"):
+            self.end("stopped", "实验员终止本轮。")
+        elif op == "reveal" and self.status == "finished":
+            self.visible = True
+        elif op == "export" and self.status == "finished" and self.visible:
+            return dict(version=1, runs=self.runs)
+        elif op != "state":
+            raise ValueError("当前状态不支持该操作")
+        return self.state()
+
+    def state(self):
+        public = {
+            k: v for k, v in self.c.items() if k not in ("loads", "friction", "seed")
+        }
+        return dict(
+            config=public,
+            status=self.status,
+            stage=self.stage,
+            events=self.events,
+            run=len(self.runs) + int(self.status != "finished"),
+            frame=self.rig.frame(),
+            focus=self.focus,
+            count=self.count,
+            depth=self.depth,
+            reading=self.current,
+            memory=self.policy.snapshot(),
+            prior=self.prior,
+            result=self.result,
+            trace=self.trace,
+            samples=[
+                {k: v for k, v in s.items() if k != "beliefs"} for s in self.samples
+            ],
+            reveal=self.runs[-1]["evaluation"]
+            | {"loads": self.c["loads"], "friction": self.c["friction"]}
+            if self.visible
+            else None,
+        )

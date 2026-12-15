@@ -1,0 +1,191 @@
+import {render} from './rig.js';
+const $=id=>document.getElementById(id);
+const txt=(id,v)=>$(id).textContent=v;
+const ids='ABC';
+const methods={active:'自主选点 + 复测',fixed:'固定顺序 + 复测',force_only:'仅测力'};
+const initial={shape:'cup',loads:[0,140,360],friction:[1.25,1.15,1.1],target:200,objective:'threshold',strategy:'active',noise:.035,budget:6,seed:42};
+let config=structuredClone(initial),random=false,forget=false,s,timer,notifyTimer,locked=false;
+function toast(message){
+  clearTimeout(notifyTimer);$('toast').hidden=false;txt('toast',message);
+  notifyTimer=setTimeout(()=>$('toast').hidden=true,3500);
+}
+async function post(op,extra={}){
+  const response=await fetch('/probe',{method:'POST',headers:{'Content-Type':'application/json','X-Lab':'1'},body:JSON.stringify({op,...extra})});
+  const json=await response.json();
+  if(!response.ok)throw Error(json.error||'请求失败');
+  return json;
+}
+async function act(op,extra={}){
+  if(locked){if(op!=='tick')setTimeout(()=>act(op,extra),55);return}
+  locked=true;clearTimeout(timer);
+  try{
+    s=await post(op,extra);
+    if(op==='state'&&s.status!=='ready'){Object.assign(config,s.config);setTask()}
+    display();
+  }catch(e){toast(e.message)}
+  finally{
+    locked=false;
+    if(s?.status==='running')timer=setTimeout(()=>act('tick'),65);
+  }
+}
+function scope(el=$('trace'),values=s?.trace){
+  const w=el.clientWidth,h=el.clientHeight;
+  if(!w||!s)return;
+  const ctx=el.getContext('2d'),d=devicePixelRatio;
+  el.width=w*d;el.height=h*d;ctx.scale(d,d);
+  const x=i=>28+(w-58)*i/51,y=v=>h-18-(h-29)*(v+1)/8;
+  ctx.font='11px Consolas,monospace';ctx.fillStyle='#687981';
+  ctx.textBaseline='middle';
+  for(let v=0;v<=6;v+=2){
+    ctx.strokeStyle='#dfe6e9';ctx.beginPath();ctx.moveTo(28,y(v));ctx.lineTo(w-30,y(v));ctx.stroke();
+    ctx.fillText(v,5,y(v));ctx.fillText(v*4,w-23,y(v));
+  }
+  for(let i=0;i<=50;i+=10){
+    ctx.fillText((i*.04).toFixed(1)+'s',x(i)-12,h-6);
+    ctx.fillRect(x(i),y(0),.7,4);
+  }
+  if(!values?.length){
+    ctx.textAlign='center';ctx.fillText('等待首个试提周期',w/2,y(3));return;
+  }
+  ctx.fillStyle='#14737910';ctx.fillRect(x(46),5,x(51)-x(46),h-24);
+  for(const [j,color,scale] of [[2,'#187687',4],[1,'#c64c1a',1]]){
+    ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=1.85;
+    values.forEach((row,i)=>ctx.lineTo(x(i),y(row[j]/scale)));ctx.stroke();
+  }
+}
+new ResizeObserver(()=>scope()).observe($('scope'));
+function summary(){
+  const c=s.status==='ready'?config:s.config;
+  txt('goal',(c.shape==='cup'?'水杯':'食品盒')+(c.objective==='max'?' · 最大净重':' · ≥ '+c.target+' g'));
+  txt('budget','试探 '+s.count+' / '+c.budget);
+  txt('method',methods[c.strategy]);
+  $('beliefs').innerHTML=s.memory.map((b,i)=>{
+    const n=b.mean,prior=s.prior[i].mean;
+    const pos=v=>Math.min(100,v/5)+'%';
+    const meta=n==null?(b.failures?'读数无效':'待测'):b.fresh?'± '+(1.96*b.sd).toFixed(1)+' g':'历史 · 待复核';
+    const line=c.objective==='max'?'':'<i style="left:'+pos(c.target)+'"></i>';
+    return '<div class="belief '+(i===s.focus?'active':'')+'"><div class="section"><div class="flex"><b>'+ids[i]+'</b><span class="meta">'+meta+'</span>'+
+      (b.change!=null?'<small class="change">修正 '+(b.change>0?'+':'')+b.change+' g</small>':'')+
+      '</div><div class="flex">'+(s.reveal?'<small>真值 '+s.reveal.loads[i]+' g</small>':'')+
+      '<strong>'+(n==null?'—':n.toFixed(1))+'</strong></div></div><div class="track">'+
+      (n!=null?'<span class="'+(b.fresh?'now':'')+'" style="width:'+pos(n)+'"></span>':'')+
+      (prior!=null?'<em title="上轮 '+prior+' g" style="left:'+pos(prior)+'"></em>':'')+line+'</div></div>';
+  }).join('');
+}
+function display(){
+  render(s);summary();scope();
+  const running=s.status==='running',finished=s.status==='finished',wait=s.status==='budget',idle=finished||s.status==='ready';
+  txt('trial','RUN '+String(s.run).padStart(3,'0'));
+  txt('stage',s.status==='paused'?'已暂停':s.stage);
+  txt('conn','本地仿真已连接');
+  txt('clock',(s.reading?.[0]||0).toFixed(2)+' s');
+  txt('force',s.trace.length?s.trace.at(-1)[1].toFixed(2)+' N':'— N');
+  txt('lift',s.trace.length?s.trace.at(-1)[2].toFixed(1)+' mm':'— mm');
+  txt('decision',s.reveal?(s.reveal.success?'盲测通过':!s.reveal.has_target?'无达标样本':'未完成交付'):finished?'本轮结论':'当前判断');
+  const last=s.events.at(-1);
+  txt('reason',last.message);
+  txt('start',running?'暂停':wait?'追加一次':s.status==='paused'?'继续':finished?'下一轮盲测':'开始盲测');
+  $('start').disabled=wait&&s.config.budget>=12;
+  $('settings').disabled=$('apply').disabled=$('task').disabled=!idle;
+  $('stop').hidden=idle;
+  $('review').hidden=!finished;
+  $('truth').disabled=!!s.reveal;
+  $('export').disabled=!s.reveal;
+  txt('truth',s.reveal?'已揭示真值':'揭示真值');
+  const log=$('events');
+  if(log.dataset.key!==s.run+'-'+s.events.length){
+    log.dataset.key=s.run+'-'+s.events.length;
+    log.replaceChildren();
+    for(const e of [...s.events].reverse()){
+      const row=document.createElement('div');row.className='entry'+(['拒收','请求','修正'].includes(e.tag)?' warn':'');
+      for(const [tag,value] of [['time',e.t.toFixed(2)+'s'],['b',e.tag],['span',e.message]]){
+        const node=document.createElement(tag);node.textContent=value;row.append(node);
+      }
+      log.append(row);
+    }
+    log.scrollTop=0;
+  }
+}
+function setTask(){
+  $('task').value=(config.shape==='cup'?'我渴了，':'我饿了，')+(config.objective==='max'?'找最重的样本':'找净重至少 '+config.target+' 克的样本');
+}
+function update(){
+  if(s.status==='ready')summary();
+  toast('下轮任务已设置 · '+$('task').value);
+}
+$('instruction').onsubmit=e=>{
+  e.preventDefault();
+  const t=$('task').value;
+  const m=t.match(/(\d+)\s*(克|g|毫升|ml)/i);
+  if(!m&&!/渴|饿|杯|水|吃|喝|食|盒|重|最多/.test(t))return toast('试试“我渴了”或“找最重的食品盒”');
+  if(m&&(+m[1]<10||+m[1]>470))return toast('净重范围为 10–470 克');
+  if(/不渴|不饿|不要|不想|取消/.test(t))return toast('未更改任务。请直接描述要找的样本和重量。');
+  if(/渴|杯|水|喝/.test(t))config.shape='cup';
+  else if(/饿|食|盒|吃/.test(t))config.shape='box';
+  config.objective=/最重|最多/.test(t)?'max':'threshold';
+  if(m)config.target=+m[1];
+  setTask();update();
+};
+$('start').onclick=()=>{
+  if(!s)return;
+  if(s.status==='budget')return act('extend');
+  if(['running','paused'].includes(s.status))return act('pause');
+  act('start',{config,random,forget});
+};
+$('stop').onclick=()=>act('stop');
+$('truth').onclick=()=>act('reveal');
+$('export').onclick=async()=>{
+  const obj=await post('export'),a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));
+  a.download='probe-runs-'+s.run+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
+};
+function fill(c,rand,clear){
+  for(const k of ['noise','shape','strategy','target','objective'])$(k).value=c[k];
+  $('budgetBox').value=c.budget;
+  $('random').checked=rand;$('forget').checked=clear;
+  for(let i=0;i<3;i++){$('m'+i).value=c.loads[i];$('u'+i).value=c.friction[i]}
+  $('random').onchange();
+}
+$('random').onchange=()=>{
+  $('hiddenParams').hidden=$('random').checked;
+  for(const field of document.querySelectorAll('#hiddenParams input'))field.disabled=$('random').checked;
+};
+$('settings').onclick=()=>{fill(config,random,forget);$('setup').showModal()};
+$('defaultCase').onclick=()=>fill(initial,false,false);
+$('swap').onclick=()=>{const a=$('m0'),c=$('m2');[a.value,c.value]=[c.value,a.value]};
+$('parameters').onsubmit=e=>{
+  e.preventDefault();
+  random=$('random').checked;forget=$('forget').checked;
+  for(const k of ['shape','strategy','objective'])config[k]=$(k).value;
+  for(const k of ['noise','target'])config[k]=+$(k).value;
+  config.budget=+$('budgetBox').value;
+  if(!random)for(let i=0;i<3;i++){config.loads[i]=+$('m'+i).value;config.friction[i]=+$('u'+i).value}
+  $('setup').close();setTask();update();
+};
+$('guide').onclick=()=>$('manual').showModal();
+$('detail').onclick=()=>{
+  if(!s)return;
+  $('rows').innerHTML='<table><thead><tr><th>工位</th><th>夹持</th><th>净力 N</th><th>抬升 mm</th><th>净重 g</th><th>判定</th></tr></thead><tbody>'+
+    s.samples.map(r=>'<tr><td><button>'+ids[r.i]+' ↗</button></td><td>'+(r.grip?'增强':'轻夹')+'</td><td>'+r.force.toFixed(3)+'</td><td>'+r.lift.toFixed(2)+'</td><td>'+(r.estimate??'—')+'</td><td>'+r.reason+'</td></tr>').join('')+
+    '</tbody></table>';
+  const samples=s.samples;
+  const extra=document.createElement('div');
+  extra.innerHTML=samples.length?'<p>选择上表中的工位，复查试提信号。橙色为净力（N），青色为离桌高度（mm）。</p><div style="position:relative;height:170px;margin-top:10px"><canvas id="past"></canvas></div><p id="basis"></p><p id="calculation"></p>':'<p>还没有完成一次试提。此处显示打开时的观测快照。</p>';
+  $('rows').after(extra);
+  $('log').onclose=()=>extra.remove();
+  $('log').showModal();
+  const buttons=$('rows').querySelectorAll('button');
+  buttons.forEach((button,j)=>button.onclick=()=>{
+    const r=samples[j];
+    buttons.forEach((b,k)=>b.classList.toggle('accent',k===j));
+    scope($('past'),r.trace);
+    const scores=Object.entries(r.scores).map(([i,v])=>ids[i]+' '+v.toFixed(3)).join('　');
+    txt('basis','第 '+(j+1)+' 次 · '+(scores?'候选收益评分　'+scores:
+      (s.config.strategy==='active'?'上次试提未通过，直接复测。':'固定顺序，不计算选点收益。')));
+    txt('calculation',r.accepted?'按净力换算的本次净重为 '+(r.force*1000/9.81-90).toFixed(1)+' g。结合先验并限制非负后为 '+r.estimate+' g。':
+      r.reason+'，此读数不参与载荷估计。');
+  });
+  if(buttons.length)buttons[buttons.length-1].click();
+};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+act('state');

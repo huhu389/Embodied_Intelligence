@@ -10,6 +10,7 @@ from flask import Flask, send_from_directory, request, abort, jsonify
 from lab import Lab
 from sim import scene
 from assistant_lab import Assistant
+from experiment import Experiment
 
 
 def create_app(root="data"):
@@ -18,9 +19,25 @@ def create_app(root="data"):
     lab = Lab(root)
     lock = threading.Lock()
     assistant = None
+    experiment = Experiment()
 
     @app.get("/")
     def home():
+        return send_from_directory(app.static_folder, "probe.html")
+
+    @app.post("/probe")
+    def probe():
+        if request.headers.get("X-Lab") != "1":
+            abort(403)
+        args = request.get_json()
+        with lock:
+            try:
+                return experiment.command(args["op"], args)
+            except (KeyError, TypeError, ValueError, OverflowError) as e:
+                return jsonify(error=str(e) or "无效参数"), 400
+
+    @app.get("/assistant")
+    def tabletop_assistant():
         return send_from_directory(app.static_folder, "assistant.html")
 
     @app.get("/learning")
