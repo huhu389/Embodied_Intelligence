@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾方研究室 · 双臂轨迹示范</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/probe.css"><link rel="stylesheet" href="/static/dual.css">
+<header><div class="wide"><div class="identity"><svg viewBox="0 0 36 32"><path d="M1 25 10 7h6L7 25zm10 0L20 7h6l-9 18z"/></svg>拾方研究室</div>
+<nav><strong>双臂示范</strong><a href="/push">推障偏好</a><a href="/training">载荷训练</a><a href="/">单臂盲测</a></nav>
+<div class="flex"><span class="connected" id="connection">连接仿真</span><button id="help">操作说明</button></div></div></header>
+<main class="wide">
+<div class="intro"><div><div class="eyebrow">BIMANUAL IMITATION　/　EXP. 06</div><h1>双臂轨迹示范</h1></div>
+<div class="flex tools"><label>布局 <input id="seed" type="number" min="0" max="999999" value="0"></label>
+<label>障碍摩擦 <input id="mu" type="number" min=".35" max="1.5" step=".05" value="0.8"></label>
+<button id="reset">载入 / 复位</button><button id="next">换一组</button></div></div>
+<div class="grid">
+<article class="figure">
+<div class="sceneTools"><b>清空 A、B 两个区域</b><span id="mission"></span></div>
+<div id="view" tabindex="0" aria-label="双臂工作台，左键平移，右键升降">
+<div class="overlay"><span id="trial"></span><span class="sep"></span><span id="stage">正在连接</span>
+<div class="switch"><button id="side">斜视</button><button id="above" class="on">俯视</button></div></div>
+<div class="caption"><span id="cam">双臂　/　XYZ + 夹爪</span><span id="clock"></span></div></div>
+<div id="hint" role="status">左键按住拖动 XY　·　滚轮或右键上下拖动 Z　·　空格切换夹爪</div>
+</article>
+<article class="control">
+<div class="section"><h2>末端控制</h2><span class="unit">坐标 / mm</span></div>
+<div class="modes"><button data-arm="0" id="left">左臂 L</button><button data-arm="1" id="right">右臂 R</button><button id="link" aria-pressed="true">镜像联动</button></div>
+<div class="readings"><b>实测</b><b>X</b><b>Y</b><b>Z</b><b>接触</b>
+<strong>左臂</strong><span id="lx"></span><span id="ly"></span><span id="lz"></span><span id="lc"></span>
+<strong>右臂</strong><span id="rx"></span><span id="ry"></span><span id="rz"></span><span id="rc"></span></div>
+<div class="section"><label for="z">Z 轴高度</label><output id="height"></output></div>
+<input type="range" id="z" min="26" max="180" step="1" value="140">
+<div class="flex shortcuts"><button id="down">降至 28 mm</button><button id="up">升至 140 mm</button><button id="grip">张开夹爪</button></div>
+<div class="section"><label for="gap">夹爪内距</label><output id="width"></output></div>
+<input type="range" id="gap" min="2" max="94" value="2" step="2">
+<div class="save"><div class="section"><h2>示范采集</h2><span class="unit" id="samples">0 帧</span></div>
+<p id="guide">首次操控自动录制。将胶带与小罐移出圆圈，避免碰动杯子和其他杂物。</p>
+<div class="flex"><input id="member" placeholder="成员代号" maxlength="24" aria-label="成员代号"><button class="accent" id="save">保存示范</button></div>
+</div></article>
+<article class="learning"><div class="section"><h2>轨迹模仿学习</h2><span class="unit" id="version"></span></div>
+<p id="training"></p>
+<div class="flex"><button class="accent" id="train">训练双臂模型</button><button id="run">自主清障</button><button id="evaluate">6 组迁移对照</button><button id="cancel" hidden>结束回放</button></div>
+<div id="report" hidden></div>
+<p id="outcome">训练后可更换布局和摩擦系数，观察模型在新场景中的表现。</p></article>
+<article class="archive"><div class="section"><h2>示范档案</h2><button id="export">导出记录 ↗</button></div><div id="records"></div></article>
+</div>
+<footer>MuJoCo · 500 Hz　/　控制采样 25 Hz<span>两套 SCARA　·　同步轨迹　·　物理接触</span></footer>
+</main>
+<dialog id="manual"><div class="section"><h2>如何教双臂清障</h2><button id="close">关闭</button></div>
+<p>布局 0 适合第一次操作。橙色是左臂，蓝色是右臂。两只手起始处于高位，夹爪合拢。点击「降至 28 mm」，等实测 Z 到位，再从左侧夹爪按住鼠标左键向外慢拖，把胶带推到圆圈外。镜像联动会让另一只手同时推开小罐。松手后等待物体稳定，升回高位，保存示范。</p>
+<p>取消镜像联动即可分别控制两只手。点击左臂或右臂选择操控端。左键以桌面投影定位，右键向上拖升高，向下拖降低。滚轮和滑块可精调 Z。切到斜视可看末端高度。轨迹线记录夹爪实际位置。</p>
+<p>两件障碍的中心都要离 A、B 原位至少 128 mm，放稳后再保存。其余物体位移超过 12 mm、倾倒或越界算失败。失败示范保留供复盘。训练只使用成功示范，建议同一批采用相近的左右臂动作顺序。</p>
+<p>点「训练双臂模型」，再点「换一组」和「自主清障」。自主运行会从场景初态启动，重新进行物理仿真。导出记录含两臂指令、实际位置、接触、全部关节和物体状态。手动复位会丢弃未保存的示范。</p></dialog>
+<div id="toast" hidden role="alert"></div>
+<script type="module" src="/static/dual.js"></script></html>

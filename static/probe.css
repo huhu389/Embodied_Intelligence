@@ -13,6 +13,7 @@ nav strong,nav a{display:grid;align-items:center;height:100%;border-bottom:3px s
 nav strong{border-color:#ff804b}
 nav a{color:#b7c0c5;text-decoration:none}
 nav a:hover{color:white}
+@media(max-width:1100px){header .wide{gap:2%}nav{gap:14px;white-space:nowrap;overflow-x:auto}nav>*{flex:none}}
 button,input,select{font:inherit;color:inherit}
 button{background:white;border:1px solid #cad1d4;cursor:pointer;font-weight:550;border-radius:5px;padding:9px 17px}
 button:hover{background:#edf1f3}

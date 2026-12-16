@@ -68,8 +68,8 @@ for(let i=0;i<3;i++){
     box(a,.012,.0016,.0006,ivory,.071,0,.001);
   }
 }
-ring(root,0,-.205,.001,.065,.002,amber);
-label(root,'OUT',0,-.206,.002,.14,.041,'#ffac77');
+const outputRing=ring(root,0,-.205,.001,.065,.002,amber);
+const outputText=label(root,'OUT',0,-.206,.002,.14,.041,'#ffac77');
 label(root,'Z / 01',-.306,.244,.001,.118,.024);
 const base=part(root,0,.4,0);
 box(base,.22,.21,.08,graphite,0,0,-.04);
@@ -177,23 +177,23 @@ function drawScene(){
     el.style.top=(1-v.y)*50+'%';
   }
 }
-let overhead=false;
+let overhead=false,twin=null;
 function resize(){
   const w=view.clientWidth,h=view.clientHeight;
   if(!w||!h)return;
-  const s=Math.max(overhead?.407:.503,(overhead?.5:.59)*h/w);
+  const s=twin?Math.max(overhead?.381:.50,(overhead?.55:.72)*h/w):Math.max(overhead?.407:.503,(overhead?.5:.59)*h/w);
   Object.assign(cam,{left:-s*w/h,right:s*w/h,top:s,bottom:-s});
-  cam.position.set(overhead?0:-.45,overhead?2:1.96,overhead?.001:2);
+  cam.position.set(overhead||twin?0:-.45,overhead?2:1.96,overhead?.001:2);
   cam.lookAt(0,overhead?0:.16,overhead?0:-.03);cam.updateProjectionMatrix();
   renderer.setSize(w,h,false);drawScene();
 }
 for(const id of ['above','side'])document.getElementById(id).onclick=()=>{
   overhead=id==='above';
-  base.traverse(node=>{
+  for(const assembly of twin?[base,twin.base]:[base])assembly.traverse(node=>{
     if(!node.isMesh)return;
     const ink=!!node.material.map;
     node.material.transparent=overhead||ink;
-    node.material.opacity=overhead?.23:1;
+    node.material.opacity=overhead?(twin&&node.userData.tool?.85:.23):1;
     node.material.depthWrite=!overhead&&!ink;
     node.castShadow=!overhead&&!ink;
     node.material.needsUpdate=true;
@@ -224,6 +224,68 @@ export function render(s){
     targets[i].visible=s.focus===i||!!s.blocked[i];
   });
   drawScene();
+}
+
+// In the dual fixture both joint vectors and all object poses come from a
+// single MuJoCo state. The trail buffers store measured wrist positions.
+export function dualView(){
+  base.position.x=-.26;
+  outputRing.visible=outputText.visible=false;
+  [upper,lower,hand,...fingers].forEach((node,k)=>node.name='joint'+k);
+  hand.traverse(n=>n.userData.tool=true);
+  const right=base.clone();
+  right.position.x=.26;
+  right.traverse(n=>{
+    if(n.isMesh&&n.material.color.getHex()===amber){
+      n.material=n.material.clone();n.material.color.setHex(0x46c9de);
+    }
+  });
+  root.add(right);
+  const [u,l,p,a,b]=[0,1,2,3,4].map(k=>right.getObjectByName('joint'+k));
+  twin={base:right};
+  const tools=[0xff934f,0x5bd6ea].map(color=>{
+    const footprint=ring(root,0,0,.002,.022,.003,color);
+    const zone=ring(root,0,0,.0015,.128,.002,color);
+    const trail=new T.BufferGeometry();
+    trail.setAttribute('position',new T.BufferAttribute(new Float32Array(3*3100),3));
+    trail.setDrawRange(0,0);
+    const line=new T.Line(trail,new T.LineBasicMaterial({color}));
+    line.frustumCulled=false;root.add(line);
+    return {footprint,zone,trail};
+  });
+  const surface=new T.Plane(new T.Vector3(0,1,0),0);
+  document.getElementById('above').click();
+  return {
+    point(e){
+      const r=view.getBoundingClientRect();
+      pick.setFromCamera(new T.Vector2(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height),cam);
+      const v=pick.ray.intersectPlane(surface,new T.Vector3());
+      return [v.x,-v.z];
+    },
+    gripUnder(e){
+      const r=view.getBoundingClientRect();
+      const distances=[hand,p].map(node=>{
+        const v=node.getWorldPosition(new T.Vector3()).project(cam);
+        return Math.hypot(e.clientX-r.left-(1+v.x)*r.width/2,e.clientY-r.top-(1-v.y)*r.height/2);
+      });
+      const nearest=distances[0]<distances[1]?0:1;
+      return distances[nearest]<30?nearest:null;
+    },
+    draw(sample,zones,paths){
+      const q=sample.frame;
+      u.rotation.z=q[6];l.rotation.z=q[7];p.rotation.z=q[8];p.position.z=q[9];
+      a.position.x=-q[10];b.position.x=q[11];
+      tools.forEach(({footprint,zone,trail},i)=>{
+        footprint.position.set(...sample.hands[i].slice(0,2),.002);
+        zone.position.set(...zones[i],.0015);
+        const pos=trail.attributes.position;
+        const n=Math.min(paths.length,pos.count);
+        for(let k=0;k<n;k++)pos.setXYZ(k,...paths[k].hands[i].slice(0,3));
+        pos.needsUpdate=true;trail.setDrawRange(0,n);
+      });
+      render({frame:q.slice(0,6).concat(q.slice(12)),config:{items:8,shape:'cup'},blocked:{}});
+    }
+  };
 }
 
 // Ray cast only visible physical objects. The offset keeps the clicked point under the cursor.

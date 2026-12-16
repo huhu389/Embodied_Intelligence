@@ -1,0 +1,29 @@
+input:not([type=range]){padding:8px 10px;border:1px solid #cad1d4;border-radius:5px;min-width:0}
+.tools input{width:92px;margin-left:5px}
+#view{cursor:crosshair;min-height:clamp(435px,54vh,660px)}
+#view .senseTag{pointer-events:none}
+.modes{display:flex;margin:16px 0 10px;gap:7px}
+.modes button,.shortcuts button{flex:1;padding:7px 5px;font-size:13px;white-space:nowrap}
+#left[aria-pressed=true]{border-color:#c55723;color:#a8340a;background:#fff1ea}
+#right[aria-pressed=true],#link[aria-pressed=true]{border-color:#237c87;color:#116172;background:#edfafa}
+.readings{display:grid;grid-template-columns:repeat(5,1fr);gap:5px 12px;padding:10px 12px;background:#f1f5f6;font:14px/1.6 var(--mono);text-align:right;margin-bottom:18px;border-radius:5px}
+.readings b{font-size:12px;color:var(--muted);font-weight:normal}
+.readings strong,.readings b:first-child{text-align:left}
+.readings strong{color:var(--hot)}.readings strong:last-of-type{color:var(--blue)}
+output{color:var(--blue);font:15px var(--mono)}
+input[type=range]{width:100%;height:17px;margin:10px 0;accent-color:#16707c;cursor:pointer}
+.shortcuts{gap:7px;margin:0 0 16px}
+.save{border-top:1px solid var(--edge);padding-top:15px;margin-top:6px}
+.save input{flex:1;width:90px}
+p,#records{color:#54676f;font-size:13px;line-height:1.7;margin:11px 0}
+#outcome{margin:13px 0 0}
+#report{margin-top:14px;background:#edf5f6;color:#125e6b;padding:10px;border-radius:5px;font-size:13px}
+.learning .flex{flex-wrap:wrap}
+#mission{font-size:13px}
+#mission.ok,#outcome.ok{color:#117469;font-weight:600}
+#records{max-height:150px;overflow:auto}
+#records .section{padding:6px 0;border-bottom:1px solid #ebeff0}
+#records button,#export{padding:5px 10px;font-size:12px}
+#manual p{margin:18px 0;font-size:14px}
+@media(max-width:960px){.intro,.tools,.learning .flex{flex-wrap:wrap}.tools{gap:7px;font-size:13px}#view{min-height:70vw}.grid{grid-template-columns:1fr}}
+@media(max-width:630px){nav{gap:14px}.tools input{width:77px}.intro{gap:10px}#view{min-height:325px}.caption,.overlay{font-size:10px}.switch button{padding:3px 7px}.sceneTools span{font-size:12px}#hint{line-height:1.8}.grid{gap:10px}}

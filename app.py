@@ -17,6 +17,7 @@ from assistant_lab import Assistant
 from experiment import Experiment
 from training_jobs import TrainingJob
 from push_lab import PushLab
+from dual_lab import DualLab
 
 
 def create_app(root="data", layout=None):
@@ -47,6 +48,21 @@ def create_app(root="data", layout=None):
         experiment.prepare(config, True, poses)
     training = TrainingJob(root)
     pushes = PushLab(root)
+    dual = DualLab(root)
+
+    @app.get("/dual")
+    def dual_page():
+        return send_from_directory(app.static_folder, "dual.html")
+
+    @app.post("/dual")
+    def dual_command():
+        if request.headers.get("X-Lab") != "1":
+            abort(403)
+        with lock:
+            try:
+                return dual.command(request.get_json())
+            except (KeyError, TypeError, ValueError, OverflowError, OSError) as e:
+                return jsonify(error=str(e) or "请检查双臂控制参数"), 400
 
     @app.get("/push")
     def push_page():
@@ -189,6 +205,6 @@ if __name__ == "__main__":
         print(url, flush=True)
         if args.open:
             threading.Thread(
-                target=webbrowser.open, args=(url + "/training",), daemon=True
+                target=webbrowser.open, args=(url + "/dual",), daemon=True
             ).start()
         server.serve_forever()
