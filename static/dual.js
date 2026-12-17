@@ -1,4 +1,4 @@
-import {dualView} from './rig.js';
+import {dualView,enableDrag} from './rig.js?v=8';
 const $=id=>document.getElementById(id);
 const text=(id,x)=>$(id).textContent=x;
 const view=dualView(),surface=$('view');
@@ -17,13 +17,19 @@ async function request(op,more={}){
 }
 function available(){return !busy&&!playing&&['ready','recording'].includes(s?.mode)}
 function controls(){
-  const idle=!busy&&!moving&&!playing&&!pointer;
+  const live=s?.mode==='running';
+  const idle=!busy&&!moving&&!playing&&!pointer&&!live;
+  $('start').hidden=live;$('stop').hidden=!live;
+  $('start').disabled=!idle||s?.mode==='recording';
+  $('settings').disabled=!idle;
+  $('manualControls').hidden=$('manualBody').hidden=!!s?.live;
+  $('live').hidden=!s?.live;
   for(const id of ['reset','next','seed','mu','export'])$(id).disabled=!idle;
-  for(const id of ['z','gap','up','down','grip','link','left','right'])$(id).disabled=!available();
+  for(const id of ['z','gap','yaw','zero','up','down','grip','link','left','right'])$(id).disabled=!available();
   $('save').disabled=!idle||s?.mode!=='recording';
   $('train').disabled=!idle||s?.mode==='recording'||!history.some(r=>r.result.success);
-  $('run').disabled=!idle||!model||s?.mode==='recording';
-  $('evaluate').disabled=$('run').disabled;
+  $('run').disabled=!idle||s?.mode==='recording';
+  $('evaluate').disabled=$('run').disabled||!model;
   $('cancel').hidden=!playing;
   for(const b of $('records').querySelectorAll('button'))b.disabled=!idle||s?.mode==='recording';
 }
@@ -32,21 +38,26 @@ function sliders(){
   $('link').setAttribute('aria-pressed',String(linked));
   const z=mm(target[arm][2]),gap=mm(2*target[arm][3]-.012);
   $('z').value=z;$('gap').value=gap;
+  $('yaw').value=Math.round((target[arm][4]||0)*180/Math.PI);
+  text('angle',$('yaw').value+'°');
   text('height',z+' mm');text('width',gap+' mm');text('grip',gap<48?'张开夹爪':'闭合夹爪');
   text('cam',(arm?'右臂 R':'左臂 L')+(linked?'　/　镜像联动':'　/　独立控制'));
 }
 function draw(row,trace,zones,stage){
-  view.draw(row,zones,trace);
+  view.draw(row,zones,trace,playing?null:s.live);
   for(const [i,p] of ['l','r'].entries()){
     ['x','y','z'].forEach((k,j)=>text(p+k,mm(row.hands[i][j])));
     text(p+'c',row.contact[i]?'接触':'—');
+    text(p+'a',Math.round(row.angles?.[i]||0)+'°');
   }
   text('clock',row.t.toFixed(2)+' s');text('stage',stage);
 }
 function display(){
-  draw(s,paths,s.zones,{ready:'等待示范',recording:'录制中',saved:'已保存',autonomous:'自主运行结束'}[s.mode]);
+  draw(s,paths,s.zones,s.live?.stage||{ready:'等待示范',recording:'录制中',saved:'已保存',autonomous:'自主运行结束'}[s.mode]);
   text('trial','布局 '+s.seed+'　μ '+s.mu);
   text('samples',s.steps+' 帧');
+  if(s.live)return liveDisplay();
+  text('goal','清空 A、B 两个区域');
   const r=s.result;
   text('mission',r.damage?'发生误推、倾倒或越界':r.success?'双区已清空':r.distances_mm.map((d,i)=>'AB'[i]+' '+Math.round(d)+' / 128 mm').join('　'));
   $('mission').classList.toggle('ok',r.success);
@@ -61,8 +72,9 @@ function summary(data){
   const count=history.filter(r=>r.result.success).length;
   text('version',model?'模型 '+model.version.slice(0,8):'尚未训练');
   text('training','有效示范 '+count+' / '+history.length+' 条。'+(model?
-    '模型已拟合 '+model.ids.length+' 条、'+model.frames+' 帧，控制量拟合误差 '+model.rmse+' mm。'+(count>model.ids.length?'有新示范待训练。':''):
-    '用成功示范学习双臂同步的 XYZ 与夹爪开度。失败示范只供复盘。'));
+    '模型已拟合 '+model.ids.length+' 条、'+model.frames+' 帧，位置及开度拟合误差 '+model.rmse+' mm。'+(count>model.ids.length?'有新示范待训练。':''):
+    '用成功示范学习双臂同步的 XYZ、夹爪开度和旋转。失败示范只供复盘。'));
+  source();
   $('records').replaceChildren();
   if(!history.length)text('records','还没有记录。点击右上角「操作说明」查看首次示范方法。');
   for(const r of [...history].reverse()){
@@ -134,10 +146,10 @@ async function pump(){
 }
 function command(axis,value){
   if(!available())return;
-  const lo=[-.375,-.265,.026,.007],hi=[.375,.265,.18,.053];
+  const lo=[-.375,-.265,.026,.007,-Math.PI],hi=[.375,.265,.18,.053,Math.PI];
   const v=Math.max(lo[axis],Math.min(hi[axis],value));
   target[arm][axis]=v;
-  if(linked)target[1-arm][axis]=axis===0?-v:v;
+  if(linked)target[1-arm][axis]=axis===0||axis===4?-v:v;
 }
 function z(v){command(2,v);sliders();pump()}
 function grip(){command(3,target[arm][3]<.03?.053:.007);sliders();pump()}
@@ -145,6 +157,9 @@ $('left').onclick=()=>{arm=0;sliders()};
 $('right').onclick=()=>{arm=1;sliders()};
 $('link').onclick=()=>{linked=!linked;sliders()};
 $('z').oninput=e=>z(+e.target.value/1000);
+function rotate(v){command(4,v*Math.PI/180);sliders();pump()}
+$('yaw').oninput=e=>rotate(+e.target.value);
+$('zero').onclick=()=>rotate(0);
 $('gap').oninput=e=>{command(3,.006+e.target.value/2000);sliders();pump()};
 $('down').onclick=()=>z(.028);$('up').onclick=()=>z(.14);$('grip').onclick=grip;
 surface.oncontextmenu=e=>e.preventDefault();
@@ -176,6 +191,9 @@ for(const name of ['pointerup','pointercancel','lostpointercapture'])surface.add
   if(pointer?.id===e.pointerId){if(name==='pointerup')drag(e);pointer=null;controls()}
 });
 window.addEventListener('keydown',e=>{
+  if(['KeyQ','KeyE'].includes(e.code)&&available()&&!e.target.closest('input,dialog')){
+    e.preventDefault();rotate(+$('yaw').value+(e.code==='KeyQ'?-5:5));
+  }
   if(e.code==='Space'&&!e.repeat&&available()&&!e.target.closest('input,dialog,button')){
     e.preventDefault();grip();
   }
@@ -206,15 +224,68 @@ $('evaluate').onclick=()=>run(async()=>{
   report(result);
   text('outcome','每组先重放最相近示范的原始指令，再从相同初态运行模型。摩擦系数为 0.45、0.8 和 1.2。导出可查每组结果。');
 });
-$('run').onclick=()=>run(async()=>{
-  const c=settings();text('outcome','模型正在驱动双臂进行物理仿真…');
-  const data=await request('run',c);
-  install(data);
-  const seen=history.some(r=>model.ids.includes(r.id)&&r.seed===s.seed);
-  text('outcome',(seen?'示范布局复测':'新布局测试')+' · '+s.seed+'　'+(s.result.success?'清障成功':'未通过')+'　最近障碍距离 '+s.result.distances_mm.join(' / ')+' mm');
-  $('outcome').classList.toggle('ok',s.result.success);
-  play(data.samples,s.zones,'模型自主清障',s.seed);
-});
+function source(){
+  const local=model&&$('policy').value==='auto';
+  text('source','清障 · '+(local?'本机轨迹模型 '+model.version.slice(0,8):'内置测试轨迹模型')+'　/　估重 · '+$('contact').selectedOptions[0].text+'　/　执行中可拖动物品');
+}
+function liveDisplay(){
+  const {config,events,edits,replans,signal,result,memory}=s.live;
+  const full=!!config.shape;
+  text('goal',full?(config.shape==='cup'?'水杯':'食品盒')+(config.objective==='max'?' · 净重最大':' · 至少 '+config.target+' g'):'双臂清障');
+  text('mission',result?(result.success?'任务通过':'未通过'):s.live.stage);
+  $('mission').classList.toggle('ok',!!result?.success);
+  text('cam',s.live.version==='example'?'清障 · 内置测试轨迹':'清障 · 本机示范');
+  text('hint',result?'已结束，可导出记录或复位示范':s.live.dragging?'正在避让 · 松开后复扫':'左键拖动桌面物品施加干扰 · 已夹持的物品暂时锁定');
+  text('replans','干预 '+edits+' 次　重规划 '+replans+' 次');
+  $('mass').innerHTML=memory.map((b,i)=>'<tr><td>'+('ABC'[i])+'</td><td>'+(signal[i]?.[0]??'—')+'</td><td>'+(signal[i]?.[1]??'—')+'</td><td>'+(b.fresh?b.mean:b.failures?'未确认':'—')+'</td><td>'+(result?.loads?.[i]??'—')+'</td></tr>').join('');
+  text('verdict',result?result.reason+(result.placed&&!result.success?'，净重不符合任务':''):events.at(-1).message);
+  text('logbook',events.slice().reverse().map(e=>e.t.toFixed(2)+' s　'+e.message).join('\n'));
+  text('outcome',result?result.reason:'双臂正在实时仿真，可在视图内拖动物品');
+  $('outcome').classList.toggle('ok',!!result?.success);
+}
+function taskConfig(){
+  const t=$('task').value.trim().normalize('NFKC'),box=/饿|食品|食物|盒|吃/.test(t);
+  if(!t||/轻|不超过|最多|[.负-]\s*\d|公斤|千克|kg/i.test(t)||box&&/渴|杯|水|喝/.test(t))throw Error('请指定一种容器，并用整数克表示最低净重或选择最重样本');
+  const m=t.match(/(\d+)\s*(克|g|毫升|ml)/i);
+  if(!m&&!/最重|渴|饿|喝|吃|杯|盒|水|食品/.test(t)||!m&&/\d/.test(t))throw Error('试试“找最重的水杯”或“我饿了，至少 200 克食品”');
+  return {shape:box?'box':'cup',objective:/最重/.test(t)?'max':'threshold',target:m?+m[1]:200,
+    random:$('random').checked,loads:[0,1,2].map(i=>+$('m'+i).value),friction:[0,1,2].map(i=>+$('u'+i).value),
+    local_contact:$('contact').value==='local'};
+}
+let queued=null,ticking=false,stop=false,timer;
+async function advance(){
+  clearTimeout(timer);
+  if(ticking||s?.mode!=='running')return;
+  ticking=true;
+  const next=queued;queued=null;
+  try{
+    s=await request(stop?'stop':next?'drag':'tick',next||{});
+    paths.push(s);display();
+    if(s.mode!=='running')controls();
+  }catch(e){
+    message(e.message);
+    if(!next){stop=false;return}
+  }finally{ticking=false}
+  if(s.mode==='running'&&(queued||stop||!s.live.dragging))timer=setTimeout(advance,queued||stop?0:55);
+}
+function start(op){
+  run(async()=>{
+    queued=null;stop=false;
+    const args={...settings(),example:!model||$('policy').value==='example',...(op==='start'?taskConfig():{})};
+    install(await request(op,args));
+    timer=setTimeout(advance,40);
+  });
+}
+enableDrag(()=>s?.mode==='running'&&!stop,(index,xy,release)=>{
+  queued={index,xy,release};advance();
+},i=>!s.live.locked.includes(i));
+$('task').oninput=()=>{if(s?.mode==='running')text('source','本轮继续原任务。修改的指令将在下轮开始时使用。')};
+$('run').onclick=()=>start('run');
+$('start').onclick=()=>start('start');
+$('stop').onclick=()=>{stop=true;advance()};
+$('settings').onclick=()=>$('setup').showModal();
+$('setup').onclose=source;
+$('random').onchange=()=>{$('custom').hidden=$('random').checked};
 $('export').onclick=()=>run(async()=>{
   const data=await request('export'),a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
@@ -222,4 +293,10 @@ $('export').onclick=()=>run(async()=>{
 });
 $('help').onclick=()=>$('manual').showModal();$('close').onclick=()=>$('manual').close();
 $('member').value=localStorage.getItem('dualMember')||'';
-busy=false;run(async()=>{install(await request('state'));text('connection','双臂仿真已连接')});
+busy=false;run(async()=>{
+  const data=await request('state');
+  if(!data.angles)throw Error('旧服务未加载双臂交付模块，请重新双击启动实验室');
+  install(data);text('connection','双臂仿真已连接');
+  if(s.live?.dragging)queued={...s.live.resume,release:true};
+  if(s.mode==='running')timer=setTimeout(advance,40);
+});

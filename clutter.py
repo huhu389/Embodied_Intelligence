@@ -116,12 +116,12 @@ def observe(rig):
     return seen, pts, obj
 
 
-def pull(rig, i, xy, release):
+def pull(rig, i, xy, release, offset=6):
     """Damped, speed-limited XY handle near the base of the object."""
     body = rig.first_body + i
     m = rig.model.body_mass[body]
-    pos = rig.d.qpos[6 + 7 * i : 8 + 7 * i]
-    vel = rig.d.qvel[6 + 6 * i : 8 + 6 * i]
+    pos = rig.d.qpos[offset + 7 * i : offset + 2 + 7 * i]
+    vel = rig.d.qvel[offset + 6 * i : offset + 2 + 6 * i]
     wrench = rig.d.xfrc_applied[body]
     f = wrench[:2]
     # Coulomb friction is resolved by the solver. Limit force and speed even
@@ -132,11 +132,11 @@ def pull(rig, i, xy, release):
             desired = delta * min(60, 0.38 / max(1e-8, np.linalg.norm(delta)))
             acc = 160 * (desired - vel)
             f[:] = m * acc * min(1, 19 / max(1e-8, np.linalg.norm(acc)))
-            lever = min(0.030, max(0, rig.d.qpos[8 + 7 * i] - 0.009))
+            lever = min(0.030, max(0, rig.d.qpos[offset + 2 + 7 * i] - 0.009))
             wrench[3:5] = (lever * f[1], -lever * f[0])
             # A soft grasp around the sides damps tipping without resetting rotation.
             rot = rig.d.xmat[body].reshape(3, 3)
-            omega = rot @ rig.d.qvel[9 + 6 * i : 12 + 6 * i]
+            omega = rot @ rig.d.qvel[offset + 3 + 6 * i : offset + 6 + 6 * i]
             if rot[2, 2] > 0.72:
                 wrench[3:5] += m * (
                     np.array([rot[1, 2], -rot[0, 2]]) * 1.8 - 0.042 * omega[:2]

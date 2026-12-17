@@ -8,6 +8,8 @@ import numpy as np
 
 from dual_world import DualWorld, DT, RADIUS
 from dual_policy import fit, predict
+from dual_task import DualTask, example_model
+from contact_model import BUNDLED
 
 
 def read(path):
@@ -36,10 +38,12 @@ class DualLab:
         ]
         self.model_path = self.folder / "model.json"
         self.info = read(self.model_path) if self.model_path.exists() else None
+        self.local_weights = None
         self.reset(0, 0.8)
 
     def reset(self, seed, mu):
         self.world = DualWorld(seed, mu)
+        self.live = None
         self.mode = "ready"
         self.token = uuid4().hex
         self.limited = False
@@ -58,6 +62,7 @@ class DualLab:
             radius=RADIUS,
             zones=e.initial[:2, :2].tolist(),
             anchors=e.anchors.tolist(),
+            live=self.live.state() if self.live else None,
         )
 
     def summary(self):
@@ -191,6 +196,34 @@ class DualLab:
             )
         if args["token"] != self.token:
             raise ValueError("场景已切换，请刷新页面")
+        if self.mode == "running":
+            task = self.live
+            if op == "tick":
+                task.tick(3)
+            elif op == "drag":
+                task.disturb(args)
+            elif op == "stop":
+                task.finish("实验员停止任务")
+            else:
+                raise ValueError("请先停止自主任务")
+            if task.result:
+                self.mode = "autonomous"
+                trial = dict(
+                    version=task.version,
+                    time=now(),
+                    seed=self.world.seed,
+                    mu=self.world.mu,
+                    config=task.config,
+                    contact_model=task.weights.parent.name,
+                    measurements=task.measurements,
+                    edits=task.edits,
+                    pushes=task.pushes,
+                    events=task.events,
+                    result=task.result,
+                    samples=self.world.samples,
+                )
+                write(self.folder / "trials" / (uuid4().hex + ".json"), trial)
+            return self.status()
         if op == "reset":
             self.reset(args["seed"], args["mu"])
         elif op == "step":
@@ -211,24 +244,32 @@ class DualLab:
             if not any(r["id"] == args["id"] for r in self.history):
                 raise ValueError("未找到示范")
             return read(self.folder / args["id"] / "demo.json")
-        elif op == "run":
+        elif op in ("run", "start"):
             if self.mode == "recording":
                 raise ValueError("请先保存示范或复位")
-            world = self.run(args["seed"], args["mu"])
-            trial = dict(
-                version=self.info["version"],
-                time=now(),
-                seed=world.seed,
-                mu=world.mu,
-                result=world.result(),
-                samples=world.samples,
+            if op == "run" and not self.info and not args.get("example"):
+                raise ValueError("请先训练双臂模型，或明确选用内置测试轨迹")
+            if self.info and not args.get("example"):
+                version = self.info["version"]
+                with np.load(
+                    self.folder / (version + ".npz"), allow_pickle=False
+                ) as data:
+                    model = dict(data)
+            else:
+                version = "example"
+                model = example_model()
+            weights = BUNDLED
+            if args.get("local_contact"):
+                if not self.local_weights or not self.local_weights.is_file():
+                    raise ValueError("尚未在本机训练载荷模型，可选择预训练网络")
+                weights = self.local_weights
+            self.live = DualTask(
+                dict(args, only_clear=op == "run"), model, version, weights
             )
-            write(self.folder / "trials" / (uuid4().hex + ".json"), trial)
-            self.world = world
-            self.mode = "autonomous"
+            self.world = self.live.e
+            self.mode = "running"
             self.limited = False
             self.token = uuid4().hex
-            return self.status() | dict(samples=world.samples)
         else:
             raise ValueError("无效的双臂操作")
         return self.status() | self.summary()

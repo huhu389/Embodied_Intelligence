@@ -60,7 +60,12 @@ def create_app(root="data", layout=None):
             abort(403)
         with lock:
             try:
-                return dual.command(request.get_json())
+                args = request.get_json()
+                if args["op"] == "start" and args.get("local_contact"):
+                    training.status()
+                    if training.latest:
+                        dual.local_weights = training.latest / "contact.npz"
+                return dual.command(args)
             except (KeyError, TypeError, ValueError, OverflowError, OSError) as e:
                 return jsonify(error=str(e) or "请检查双臂控制参数"), 400
 

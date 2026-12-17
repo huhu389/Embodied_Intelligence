@@ -1,4 +1,4 @@
-"""Object-relative movement primitives fitted to continuous 8-D teleoperation."""
+"""Object-relative movement primitives fitted to dual XYZ, aperture and yaw."""
 
 import numpy as np
 
@@ -13,6 +13,8 @@ def basis(n, k):
 def compact(samples):
     """Retain synchronized pauses, but cap uninformative mouse idle periods."""
     actions = np.array([s["command"] for s in samples])
+    if actions.shape[-1] == 4:
+        actions = np.pad(actions, ((0, 0), (0, 0), (0, 1)))
     change = (
         np.flatnonzero(np.any(abs(np.diff(actions, axis=0)) > 1e-6, axis=(1, 2))) + 1
     )
@@ -38,10 +40,10 @@ def fit(records):
         contexts.append(context)
         path[:, :, :2] -= context
         phi = basis(len(path), k)
-        target = path.reshape(len(path), 8)
+        target = path.reshape(len(path), 10)
         w = np.linalg.solve(phi.T @ phi + np.eye(k) * 1e-4, phi.T @ target)
         weights.append(w)
-        errors.append(np.mean((phi @ w - target) ** 2))
+        errors.append(np.mean((phi @ w - target).reshape(-1, 5)[:, :4] ** 2))
     return dict(
         w=np.array(weights),
         context=np.array(contexts),
@@ -56,7 +58,9 @@ def predict(model, anchors):
     alpha /= alpha.sum()
     coeff = np.einsum("i,ijk->jk", alpha, model["w"])
     n = round(float(alpha @ model["duration"]))
-    target = (basis(n, len(coeff)) @ coeff).reshape(n, 2, 4)
+    target = (basis(n, len(coeff)) @ coeff).reshape(n, 2, -1)
+    if target.shape[-1] == 4:
+        target = np.pad(target, ((0, 0), (0, 0), (0, 1)))
     target[:, :, :2] += anchors
     # Project infeasible overlaps onto the shared wrist separation boundary.
     overlap = np.maximum(0, 0.141 - (target[:, 1, 0] - target[:, 0, 0]))

@@ -230,7 +230,7 @@ export function render(s){
 // single MuJoCo state. The trail buffers store measured wrist positions.
 export function dualView(){
   base.position.x=-.26;
-  outputRing.visible=outputText.visible=false;
+  const drops=[-.115,.115].map(x=>ring(root,x,-.205,.001,.049,.0015,0x93c2bf));
   [upper,lower,hand,...fingers].forEach((node,k)=>node.name='joint'+k);
   hand.traverse(n=>n.userData.tool=true);
   const right=base.clone();
@@ -271,7 +271,9 @@ export function dualView(){
       const nearest=distances[0]<distances[1]?0:1;
       return distances[nearest]<30?nearest:null;
     },
-    draw(sample,zones,paths){
+    draw(sample,zones,paths,task){
+      outputRing.visible=outputText.visible=!!task?.config.shape;
+      drops.forEach(o=>o.visible=outputRing.visible);
       const q=sample.frame;
       u.rotation.z=q[6];l.rotation.z=q[7];p.rotation.z=q[8];p.position.z=q[9];
       a.position.x=-q[10];b.position.x=q[11];
@@ -283,13 +285,13 @@ export function dualView(){
         for(let k=0;k<n;k++)pos.setXYZ(k,...paths[k].hands[i].slice(0,3));
         pos.needsUpdate=true;trail.setDrawRange(0,n);
       });
-      render({frame:q.slice(0,6).concat(q.slice(12)),config:{items:8,shape:'cup'},blocked:{}});
+      render({frame:q.slice(0,6).concat(q.slice(12)),config:{items:8,shape:task?.config.shape||'cup'},blocked:{},focus:task?.focus[0]});
     }
   };
 }
 
 // Ray cast only visible physical objects. The offset keeps the clicked point under the cursor.
-export function enableDrag(canMove,send){
+export function enableDrag(canMove,send,canPick=()=>true){
   const names=['样本 A','样本 B','样本 C','笔记本','胶带','收纳盒','记号笔','便签','密封罐','橡皮','样品罐'];
   const surface=new T.Plane(new T.Vector3(0,1,0),0);
   let held=null;
@@ -321,7 +323,7 @@ export function enableDrag(canMove,send){
   view.addEventListener('pointerdown',e=>{
     if(held||e.button!==0)return;
     const i=hit(e);
-    if(i==null)return;
+    if(i==null||!canPick(i))return;
     e.preventDefault();
     const {x,y}=objects[i].position;
     const [a,b]=point(e);
@@ -338,7 +340,7 @@ export function enableDrag(canMove,send){
     if(e.type==='pointerup')update(e);
     if(held.moved)send(held.index,held.xy,true);
     held=null;cue.visible=false;view.style.cursor='';
-    document.getElementById('cam').textContent='SCARA　/　04 AXES';
+    document.getElementById('cam').textContent=twin?'双臂 · 自主操作':'SCARA　/　04 AXES';
     renderer.render(scene,cam);
   }
   for(const event of ['pointerup','pointercancel','lostpointercapture'])view.addEventListener(event,end);
