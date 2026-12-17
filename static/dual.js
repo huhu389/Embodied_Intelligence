@@ -1,10 +1,10 @@
-import {dualView,enableDrag} from './rig.js?v=8';
+import {dualView,enableDrag} from './rig.js?v=9';
 const $=id=>document.getElementById(id);
 const text=(id,x)=>$(id).textContent=x;
 const view=dualView(),surface=$('view');
 const help='左键按住拖动 XY　·　滚轮或右键上下拖动 Z　·　空格切换夹爪';
 const clone=x=>structuredClone(x),mm=x=>Math.round(x*1000);
-let s,target,arm=0,linked=true,paths=[],history=[],model=null;
+let s,target,arm=0,linked=true,paths=[],history=[],model=null,items=[];
 let busy=true,moving=false,playing=false,pointer=null,serial=0,toast;
 function message(v){
   text('toast',v);$('toast').hidden=false;clearTimeout(toast);toast=setTimeout(()=>$('toast').hidden=true,3800);
@@ -67,6 +67,7 @@ function display(){
     !r.settled?'等待物体放稳。':'让两个障碍物的中心离开圆圈，保护其余物品。');
 }
 function summary(data){
+  items=data.items||[];
   history=data.history;model=data.model;
   report(data.report);
   const count=history.filter(r=>r.result.success).length;
@@ -225,16 +226,29 @@ $('evaluate').onclick=()=>run(async()=>{
   text('outcome','每组先重放最相近示范的原始指令，再从相同初态运行模型。摩擦系数为 0.45、0.8 和 1.2。导出可查每组结果。');
 });
 function source(){
+  let cfg;
+  try{cfg=taskConfig()}catch(e){text('source',e.message);return}
+  if(cfg.item){
+    text('source','已识别 · '+cfg.item+'　→　OUT 交付区　/　按回车或点击「开始完整任务」');
+    return;
+  }
   const local=model&&$('policy').value==='auto';
   text('source','清障 · '+(local?'本机轨迹模型 '+model.version.slice(0,8):'内置测试轨迹模型')+'　/　估重 · '+$('contact').selectedOptions[0].text+'　/　执行中可拖动物品');
 }
 function liveDisplay(){
   const {config,events,edits,replans,signal,result,memory}=s.live;
   const full=!!config.shape;
-  text('goal',full?(config.shape==='cup'?'水杯':'食品盒')+(config.objective==='max'?' · 净重最大':' · 至少 '+config.target+' g'):'双臂清障');
+  text('goal',config.item?'取物 · '+config.item:full?(config.shape==='cup'?'水杯':'食品盒')+(config.objective==='max'?' · 净重最大':' · 至少 '+config.target+' g'):'双臂清障');
   text('mission',result?(result.success?'任务通过':'未通过'):s.live.stage);
   $('mission').classList.toggle('ok',!!result?.success);
-  text('cam',s.live.version==='example'?'清障 · 内置测试轨迹':'清障 · 本机示范');
+  text('cam',config.item?'直接抓取 · '+config.item:s.live.version==='example'?'清障 · 内置测试轨迹':'清障 · 本机示范');
+  text('liveTitle',config.item?'取物跟踪':'载荷辨识');
+  $('mass').closest('table').hidden=!!config.item;
+  $('position').hidden=!config.item;
+  if(config.item){
+    const k=12+config.index*7;
+    text('position',config.item+'　XYZ / mm　'+s.frame.slice(k,k+3).map(mm).join('　'));
+  }
   text('hint',result?'已结束，可导出记录或复位示范':s.live.dragging?'正在避让 · 松开后复扫':'左键拖动桌面物品施加干扰 · 已夹持的物品暂时锁定');
   text('replans','干预 '+edits+' 次　重规划 '+replans+' 次');
   $('mass').innerHTML=memory.map((b,i)=>'<tr><td>'+('ABC'[i])+'</td><td>'+(signal[i]?.[0]??'—')+'</td><td>'+(signal[i]?.[1]??'—')+'</td><td>'+(b.fresh?b.mean:b.failures?'未确认':'—')+'</td><td>'+(result?.loads?.[i]??'—')+'</td></tr>').join('');
@@ -243,11 +257,27 @@ function liveDisplay(){
   text('outcome',result?result.reason:'双臂正在实时仿真，可在视图内拖动物品');
   $('outcome').classList.toggle('ok',!!result?.success);
 }
+function namedItem(t){
+  const names=new Set();
+  // Match compound nouns before their shorter parts (笔记本, 记号笔, 笔).
+  const rest=t.replace(/笔记本电脑|笔袋|笔盒|笔筒|笔记本|记事本|记号笔|马克笔|签字笔|圆珠笔|中性笔|水笔|笔|收纳盒|胶带|便签(?:纸)?|便利贴|密封罐|橡皮(?:擦)?|样品罐/g,name=>{
+    if(/笔记本电脑|笔袋|笔盒|笔筒/.test(name))throw Error('桌上没有'+name+'，可试试“拿支笔过来”。');
+    names.add(name.endsWith('笔')?'记号笔':name==='记事本'?'笔记本':/便签|便利贴/.test(name)?'便签':name==='橡皮擦'?'橡皮':name);
+    return '';
+  });
+  if(!names.size)return null;
+  if(names.size!==1||/渴|杯|水|喝|饿|食品|食物|吃|不要|别拿|不用|取消|最重|克|多重|称重|两支|两根/.test(rest))throw Error('请一次指定一件桌面物品，例如“拿支笔过来”。');
+  const [item]=names;
+  if(!items.includes(item))throw Error('当前服务不支持点名取物，请重新双击启动实验室。');
+  return item;
+}
 function taskConfig(){
   const t=$('task').value.trim().normalize('NFKC'),box=/饿|食品|食物|盒|吃/.test(t);
+  const item=namedItem(t);
+  if(item)return {item};
   if(!t||/轻|不超过|最多|[.负-]\s*\d|公斤|千克|kg/i.test(t)||box&&/渴|杯|水|喝/.test(t))throw Error('请指定一种容器，并用整数克表示最低净重或选择最重样本');
   const m=t.match(/(\d+)\s*(克|g|毫升|ml)/i);
-  if(!m&&!/最重|渴|饿|喝|吃|杯|盒|水|食品/.test(t)||!m&&/\d/.test(t))throw Error('试试“找最重的水杯”或“我饿了，至少 200 克食品”');
+  if(!m&&!/最重|渴|饿|喝|吃|杯|盒|水|食品/.test(t)||!m&&/\d/.test(t))throw Error('未识别目标。试试“拿支笔过来”“找最重的水杯”或“我饿了”。');
   return {shape:box?'box':'cup',objective:/最重/.test(t)?'max':'threshold',target:m?+m[1]:200,
     random:$('random').checked,loads:[0,1,2].map(i=>+$('m'+i).value),friction:[0,1,2].map(i=>+$('u'+i).value),
     local_contact:$('contact').value==='local'};
@@ -279,7 +309,14 @@ function start(op){
 enableDrag(()=>s?.mode==='running'&&!stop,(index,xy,release)=>{
   queued={index,xy,release};advance();
 },i=>!s.live.locked.includes(i));
-$('task').oninput=()=>{if(s?.mode==='running')text('source','本轮继续原任务。修改的指令将在下轮开始时使用。')};
+$('task').oninput=()=>{if(s?.mode==='running')text('source','本轮继续原任务。修改的指令将在下轮开始时使用。');else source()};
+$('task').onkeydown=e=>{
+  if(e.key!=='Enter'||e.isComposing||e.repeat)return;
+  e.preventDefault();
+  if(s?.mode==='running')return message('任务执行中，请等待结束或点击停止任务。');
+  if(s?.mode==='recording')return message('请先保存当前示范或复位，再启动取物。');
+  if(!$('start').disabled)start('start');
+};
 $('run').onclick=()=>start('run');
 $('start').onclick=()=>start('start');
 $('stop').onclick=()=>{stop=true;advance()};

@@ -8,7 +8,7 @@ import numpy as np
 
 from dual_world import DualWorld, DT, RADIUS
 from dual_policy import fit, predict
-from dual_task import DualTask, example_model
+from dual_task import ITEMS, DualTask, example_model
 from contact_model import BUNDLED
 
 
@@ -71,6 +71,7 @@ class DualLab:
         )
         return dict(
             history=self.history,
+            items=list(ITEMS),
             model=self.info,
             report=read(reports[-1]) if reports else None,
         )
@@ -214,7 +215,7 @@ class DualLab:
                     seed=self.world.seed,
                     mu=self.world.mu,
                     config=task.config,
-                    contact_model=task.weights.parent.name,
+                    contact_model=None if task.item else task.weights.parent.name,
                     measurements=task.measurements,
                     edits=task.edits,
                     pushes=task.pushes,
@@ -249,7 +250,9 @@ class DualLab:
                 raise ValueError("请先保存示范或复位")
             if op == "run" and not self.info and not args.get("example"):
                 raise ValueError("请先训练双臂模型，或明确选用内置测试轨迹")
-            if self.info and not args.get("example"):
+            if op == "start" and "item" in args:
+                version, model = "fetch", None
+            elif self.info and not args.get("example"):
                 version = self.info["version"]
                 with np.load(
                     self.folder / (version + ".npz"), allow_pickle=False
@@ -259,7 +262,7 @@ class DualLab:
                 version = "example"
                 model = example_model()
             weights = BUNDLED
-            if args.get("local_contact"):
+            if version != "fetch" and args.get("local_contact"):
                 if not self.local_weights or not self.local_weights.is_file():
                     raise ValueError("尚未在本机训练载荷模型，可选择预训练网络")
                 weights = self.local_weights

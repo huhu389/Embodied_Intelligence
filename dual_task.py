@@ -6,7 +6,7 @@ import json
 import numpy as np
 import mujoco as mj
 
-from clutter import pull, observe
+from clutter import PROPS, pull, observe
 from contact_model import BUNDLED
 from dual_policy import fit, predict
 from dual_world import DualWorld, BLOCKERS, RADIUS
@@ -20,6 +20,7 @@ from sim import HIGH, LOW
 
 PARK = np.array([[-0.29, 0.08, HIGH, 0.053, 0], [0.29, 0.08, HIGH, 0.053, 0]])
 MASK = np.array([1, 0, 0, 0, 0, 0], np.uint8)
+ITEMS = {prop[0]: i for i, prop in enumerate(PROPS, 3)}
 
 
 def example_model():
@@ -38,6 +39,18 @@ def example_model():
 def configuration(args):
     if args.get("only_clear"):
         return None
+    if "item" in args:
+        name = args["item"]
+        if not isinstance(name, str) or name not in ITEMS:
+            raise ValueError("桌面上没有这个物品")
+        return dict(
+            shape="cup",
+            objective="fetch",
+            item=name,
+            index=ITEMS[name],
+            loads=[40, 360, 140],
+            friction=[1.25, 1.15, 1.1],
+        )
     c = dict(
         shape=args.get("shape", "cup"),
         objective=args.get("objective", "max"),
@@ -90,10 +103,19 @@ class DualTask:
         self.tries = 0
         self.signal = {}
         self.rng = np.random.default_rng(self.e.seed + 127)
-        self.log(
-            "清障使用"
-            + ("内置测试轨迹拟合模型" if version == "example" else "本机双臂示范模型")
-        )
+        self.item = self.config.get("item") if self.config else None
+        if self.item:
+            self.focus = [self.config["index"]]
+            self.log(f"已定位{self.item}，准备抓取并送至 OUT")
+        else:
+            self.log(
+                "清障使用"
+                + (
+                    "内置测试轨迹拟合模型"
+                    if version == "example"
+                    else "本机双臂示范模型"
+                )
+            )
         self.runner = self.routine()
 
     def log(self, msg):
@@ -129,7 +151,15 @@ class DualTask:
         self.log(reason)
         self.stage = "已结束"
         self.locked.clear()
-        if self.config:
+        if self.item:
+            self.result = dict(
+                reason=reason,
+                item=self.item,
+                selected=selected,
+                placed=bool(placed),
+                success=bool(placed and selected == self.config["index"]),
+            )
+        elif self.config:
             loads = self.config["loads"]
             threshold = (
                 max(loads)
@@ -386,14 +416,16 @@ class DualTask:
         if dest is None:
             self.finish("交付区与备选落点均被占用，暂停在高位")
             return
-        self.log(f"交付 {LETTERS[i]}，落点 X {dest[0] * 1000:.0f} mm")
+        name = self.item or LETTERS[i]
+        self.log(f"交付 {name}，落点 X {dest[0] * 1000:.0f} mm")
         p = self.command()
         p[a, :2] = dest
         yield from self.move("搬运至交付区", p, 72)
         if dist(self.e.objects[i, :2], dest) > 0.025 or self.e.objects[i, 2] < 0.085:
             self.finish("搬运中发生滑落，未交付")
             return
-        p[a, 2] = 0.035
+        half_height = PROPS[i - 3][2][2] / 2 if self.item else 0.025
+        p[a, 2] = max(0.035, half_height + 0.009)
         yield from self.move("交付 · 下降", p, 32)
         self.carry = None
         p[a, 3] = 0.053
@@ -405,30 +437,36 @@ class DualTask:
         q = self.e.objects[i]
         ok = (
             dist(dest, q[:2]) < 0.032
-            and abs(q[2] - 0.025) < 0.006
+            and abs(q[2] - half_height) < 0.006
             and 1 - 2 * (q[4] ** 2 + q[5] ** 2) > 0.95
         )
-        self.finish(
-            LETTERS[i] + (" 已直立放入交付区" if ok else " 未稳定落入交付区"), i, ok
-        )
+        self.finish(name + (" 已放入交付区" if ok else " 未稳定落入交付区"), i, ok)
 
     def deliver(self, i, safe):
         x, y, angle = safe[i]
         a = int(x > 0)
         self.focus = [i]
-        self.log(("右" if a else "左") + "臂抓取 " + LETTERS[i])
+        self.log(("右" if a else "左") + "臂抓取 " + (self.item or LETTERS[i]))
+        height, grip = LOW, GRIPS[1]
+        if self.item:
+            w, d, h = PROPS[i - 3][2]
+            height = max(0.026, h / 2)
+            grip = max(0.007, min(w, d) / 2 + 0.006 - 0.012)
         p = PARK.copy()
         p[a] = [x, y, HIGH, 0.053, angle]
         yield from self.move("抓取 · 对齐", p)
-        p[a, 2] = LOW
+        p[a, 2] = height
         yield from self.move("抓取 · 下降", p, 24)
         self.locked = {i}
         self.grasping = {a: i}
-        p[a, 3] = GRIPS[1]
+        p[a, 3] = grip
         yield from self.move("抓取 · 夹紧", p, 14)
         p[a, 2] = HIGH
         yield from self.move("抓取 · 提升", p, 34)
-        if self.height(p[a, :2]) < 80:
+        if (
+            self.e.objects[i, 2] < 0.085
+            or dist(self.e.objects[i, :2], p[a, :2]) > 0.025
+        ):
             self.finish("抓取检查未通过，样本已滑脱")
             return
         self.carry = (a, i)
@@ -443,6 +481,26 @@ class DualTask:
                 yield from self.transfer()
                 return
             yield from self.retract()
+        if self.item:
+            # Align the closing axis to the short side of the current object.
+            i = self.config["index"]
+            x, y, z, w, qx, qy, qz = self.e.objects[i]
+            if (
+                abs(x) > 0.375
+                or abs(y) > 0.265
+                or z < 0
+                or 1 - 2 * (qx * qx + qy * qy) < 0.95
+            ):
+                self.finish(f"{self.item}已倾倒或超出工作区")
+                return
+            _, kind, (width, depth, _), _ = PROPS[i - 3]
+            yaw = 0.0
+            if kind == "box":
+                yaw = 2 * np.arctan2(qz, w) + (np.pi / 2 if width > depth else 0)
+                yaw = (yaw + np.pi / 2) % np.pi - np.pi / 2
+            self.log(f"{self.item} · 夹爪旋转至 {np.rad2deg(yaw):.0f}°，沿短边夹持")
+            yield from self.deliver(i, {i: (x, y, yaw)})
+            return
         yield from self.clear()
         if not self.config:
             self.finish("清障成功" if self.e.result()["success"] else "清障未通过")

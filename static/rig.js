@@ -231,6 +231,7 @@ export function render(s){
 export function dualView(){
   base.position.x=-.26;
   const drops=[-.115,.115].map(x=>ring(root,x,-.205,.001,.049,.0015,0x93c2bf));
+  const selected=ring(root,0,0,.002,.075,.003,amber);
   [upper,lower,hand,...fingers].forEach((node,k)=>node.name='joint'+k);
   hand.traverse(n=>n.userData.tool=true);
   const right=base.clone();
@@ -275,6 +276,11 @@ export function dualView(){
       outputRing.visible=outputText.visible=!!task?.config.shape;
       drops.forEach(o=>o.visible=outputRing.visible);
       const q=sample.frame;
+      selected.visible=!!task?.config.item;
+      if(selected.visible){
+        const j=12+7*task.config.index;
+        selected.position.set(q[j],q[j+1],.002);
+      }
       u.rotation.z=q[6];l.rotation.z=q[7];p.rotation.z=q[8];p.position.z=q[9];
       a.position.x=-q[10];b.position.x=q[11];
       tools.forEach(({footprint,zone,trail},i)=>{

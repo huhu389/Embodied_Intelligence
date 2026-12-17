@@ -9,7 +9,7 @@ import numpy as np
 from dual_lab import DualLab
 from dual_world import DualWorld, HOME
 from dual_policy import fit, predict
-from dual_task import DualTask, example_model
+from dual_task import DualTask, ITEMS, example_model
 
 
 def until(task, stage):
@@ -27,6 +27,31 @@ def task(**options):
 
 
 class LiveTests(unittest.TestCase):
+    def test_fetch_tabletop_items(self):
+        for name, index in ITEMS.items():
+            with self.subTest(name=name):
+                t = DualTask(dict(seed=0, mu=0.8, item=name), None, "fetch")
+                t.tick(1000)
+                self.assertTrue(t.result["success"], t.result)
+                self.assertEqual(t.result["selected"], index)
+                self.assertFalse(t.measurements)
+                self.assertGreater(
+                    max(row["frame"][14 + 7 * index] for row in t.e.samples), 0.085
+                )
+                self.assertLess(
+                    np.linalg.norm(t.e.objects[index, :2] - [0, -0.205]), 0.032
+                )
+        with self.assertRaises(ValueError):
+            task(item="手机")
+
+    def test_pen_disturbance(self):
+        t = task(item="记号笔")
+        t.tick(10)
+        t.disturb(dict(index=6, xy=[-0.18, -0.16], release=True))
+        t.tick(1500)
+        self.assertEqual(t.replans, 1)
+        self.assertTrue(t.result["success"], t.result)
+
     def test_wrist_and_legacy_commands(self):
         e = DualWorld(0, 0.8)
         p = np.column_stack((HOME, [np.pi / 3, -np.pi / 4]))

@@ -13,7 +13,7 @@
 <button id="reset">载入 / 复位</button><button id="next">换一组</button></div></div>
 <article class="job">
 <div class="flex"><b>任务</b><input id="task" maxlength="64" aria-label="任务指令" value="我渴了，找最重的水杯"><button id="settings">实验设置</button><button class="accent" id="start">开始完整任务</button><button id="stop" hidden>停止任务</button></div>
-<div id="source"></div></article>
+<div id="source" role="status"></div></article>
 <div class="grid">
 <article class="figure">
 <div class="sceneTools"><b id="goal">清空 A、B 两个区域</b><span id="mission"></span></div>
@@ -43,7 +43,8 @@
 <p id="guide">首次操控自动录制。将胶带与小罐移出圆圈，避免碰动杯子和其他杂物。</p>
 <div class="flex"><input id="member" placeholder="成员代号" maxlength="24" aria-label="成员代号"><button class="accent" id="save">保存示范</button></div>
 </div></div>
-<div id="live" hidden><div class="section"><h2>载荷辨识</h2><span class="unit" id="replans"></span></div>
+<div id="live" hidden><div class="section"><h2 id="liveTitle">载荷辨识</h2><span class="unit" id="replans"></span></div>
+<p id="position" hidden></p>
 <table><thead><tr><th>标签</th><th>净力 N</th><th>试提 mm</th><th>估重 g</th><th>真值 g</th></tr></thead><tbody id="mass"></tbody></table>
 <p id="verdict"></p><div class="section"><h2>决策与干预</h2><span class="unit">仿真时间 / s</span></div><div id="logbook"></div></div>
 </article>
@@ -63,8 +64,9 @@
 <div id="custom"><div class="inputs"><b>样本</b><b>A</b><b>B</b><b>C</b>
 <label>净重 g</label><input id="m0" type="number" min="0" max="480" value="40"><input id="m1" type="number" min="0" max="480" value="360"><input id="m2" type="number" min="0" max="480" value="140">
 <label>摩擦</label><input id="u0" type="number" min=".5" max="1.5" step=".01" value="1.25"><input id="u1" type="number" min=".5" max="1.5" step=".01" value="1.15"><input id="u2" type="number" min=".5" max="1.5" step=".01" value="1.1"></div></div>
-<p>任务支持“我渴了，至少 200 克水”或“我饿了，找最重的食品盒”。完整任务从当前编号的初始布局开始。执行中可左键拖动未被夹持的物体。</p></form></dialog>
+<p>任务支持“拿支笔过来”“我渴了，至少 200 克水”或“我饿了，找最重的食品盒”。完整任务从当前编号的初始布局开始。执行中可左键拖动未被夹持的物体。</p></form></dialog>
 <dialog id="manual"><div class="section"><h2>如何操作双臂</h2><button id="close">关闭</button></div>
+<p>在任务框输入“拿跟笔过来”后按回车即可取记号笔。也可点名取笔记本、胶带、收纳盒、便签、密封罐、橡皮或样品罐。每次指定一件，夹爪会直接对齐抓取并送到 OUT。</p>
 <p>点击「开始完整任务」即可清障、试提估重、抓取和交付。自动执行时用鼠标拖动桌上的物体，松手后机器人复扫并重规划。橙色 OUT 为交付中心，两侧小圈为备用落点。复位可回到手动示范。</p>
 <p>示范时可用滑块或 Q / E 旋转夹爪。选择镜像联动时两臂反向旋转。角度随轨迹一起学习。</p>
 <p>布局 0 适合第一次操作。橙色是左臂，蓝色是右臂。两只手起始处于高位，夹爪合拢。点击「降至 28 mm」，等实测 Z 到位，再从左侧夹爪按住鼠标左键向外慢拖，把胶带推到圆圈外。镜像联动会让另一只手同时推开小罐。松手后等待物体稳定，升回高位，保存示范。</p>
@@ -72,4 +74,4 @@
 <p>两件障碍的中心都要离 A、B 原位至少 128 mm，放稳后再保存。其余物体位移超过 12 mm、倾倒或越界算失败。失败示范保留供复盘。训练只使用成功示范，建议同一批采用相近的左右臂动作顺序。</p>
 <p>点「训练双臂模型」，再点「换一组」和「自主清障」。自主运行会从场景初态启动，重新进行物理仿真。导出记录含两臂指令、实际位置、接触、全部关节和物体状态。手动复位会丢弃未保存的示范。</p></dialog>
 <div id="toast" hidden role="alert"></div>
-<script type="module" src="/static/dual.js?v=8"></script></html>
+<script type="module" src="/static/dual.js?v=9"></script></html>
