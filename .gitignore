@@ -7,5 +7,6 @@ data/
 *.log
 .check/
 .mypy_cache/
+.ruff_cache/
 .env
 MUJOCO_LOG.TXT

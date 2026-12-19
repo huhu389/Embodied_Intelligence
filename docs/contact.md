@@ -19,7 +19,7 @@
 
 ## 采集和误差
 
-**每个场景由一条轻夹轨迹和三条复测轨迹组成。** [采集器](../collect_contact.py)先在 MuJoCo 里试提、放回、松开并重新定位。保存此时的动力学状态和随机数状态，分别执行二、三、四档。每次记录 52 帧、25 Hz 的净力和离桌高度。夹爪左右目标间距的一半依次为 27.5、24、19、12 mm。实际开度与夹持力由接触和伺服响应决定。轻夹后物体移出局部感知区域时无法得到成组复测，训练种子 7201070 使用 7211070 补采。完整搬运评测不替换失败任务。
+**每个场景由一条轻夹轨迹和三条复测轨迹组成。** [采集器](../shifang/training/collect_contact.py)先在 MuJoCo 里试提、放回、松开并重新定位。保存此时的动力学状态和随机数状态，分别执行二、三、四档。每次记录 52 帧、25 Hz 的净力和离桌高度。夹爪左右目标间距的一半依次为 27.5、24、19、12 mm。实际开度与夹持力由接触和伺服响应决定。轻夹后物体移出局部感知区域时无法得到成组复测，训练种子 7201070 使用 7211070 补采。完整搬运评测不替换失败任务。
 
 两个压缩包共 3,968 组成组试验、15,872 条轨迹。每个数组按同一场景顺序排列，四个动作始终在同一划分内。
 
@@ -33,7 +33,7 @@
 - `trace[N,4,52,2]` 记录净力 N 和高度 mm。每次试提重新空载校准。只有观测和执行档位进入网络。
 - `actual[N,4,2]` 记录稳态最后六帧的最低真实抬升和整个保持期首尾高度差，单位 mm。最低抬升至少 12 mm 且首尾高度差绝对值小于 3 mm 记为稳定。真实位姿只生成监督和评测标签。
 
-**随机误差直接作用于仿真控制或观测。** [物理环境](../probe_world.py)把滑动摩擦系数写入样本几何体，影响夹爪和桌面接触，滚动和扭转摩擦保持固定。测力独立高斯噪声标准差在 0.03–0.20 N 内均匀采样。其余误差共享一个在 0.45–1.35 内采样的倍率。以下给出倍率为 1 的设定。
+**随机误差直接作用于仿真控制或观测。** [物理环境](../shifang/physics/probe_world.py)把滑动摩擦系数写入样本几何体，影响夹爪和桌面接触，滚动和扭转摩擦保持固定。测力独立高斯噪声标准差在 0.03–0.20 N 内均匀采样。其余误差共享一个在 0.45–1.35 内采样的倍率。以下给出倍率为 1 的设定。
 
 | 环节 | 误差假设 |
 | --- | --- |
@@ -46,14 +46,14 @@
 
 ## 训练和部署
 
-**模型从同一物体四档动作的实际效果学习。** [训练脚本](../train_contact.py)将两路时序按每四帧取均值，再拼接末十帧均值、标准差与档位独热向量，得到 34 维输入。仅用训练集做标准化。全连接网络为 34 → 96 → 64 → 6，两个隐层使用 ReLU。
+**模型从同一物体四档动作的实际效果学习。** [训练脚本](../shifang/training/train_contact.py)将两路时序按每四帧取均值，再拼接末十帧均值、标准差与档位独热向量，得到 34 维输入。仅用训练集做标准化。全连接网络为 34 → 96 → 64 → 6，两个隐层使用 ReLU。
 
 1. 初次轻夹的四个动作输出使用交叉熵，目标为最轻的稳定档。四档全失败时跳过该项。可选惩罚等于分配给物理失败动作的 softmax 得分之和，权重 8。
 2. 稳定性输出对全部轨迹使用二元交叉熵，权重 0.65。净重回归只在稳定轨迹上使用 Smooth L1，质量目标为 g / 240 − 1，权重 3。
 3. AdamW 每批 64 个场景，学习率从 0.0025 余弦衰减至 0.00015，权重衰减 0.002。种子 17，100 轮，PyTorch 2.5.1+cu121，RTX 4070 Laptop GPU。三个模型分别选中验证总损失最低的第 26、14、14 轮。不同惩罚和划分下的损失数值不能直接横向比较。
 4. 三组各训练 2,048 组、验证 256 组。混合条件将训练和验证各一半换为低摩擦场景。测试集在模型间共享，低摩擦对混合模型属于训练所覆盖的摩擦范围。训练设计参考过早期试验，最终搬运评测另取新种子。当前每种配置只有一个训练种子。
 
-**网络的选择会改变下一次物理接触。** [部署代码](../learned_policy.py)每个工位先轻夹。如果动作得分最高的是一档且稳定性至少 0.5，采纳净重。否则在二至四档中选最高分复测一次。复测仍不稳就放弃该位。净重与旧记忆融合时以验证集稳定轨迹的均方根误差近似观测尺度。区间未作覆盖率校准。工位选择沿用信息量、达标概率与距离的启发式评分。机械臂运动采用解析逆运动学，最终搬运统一用最强档。
+**网络的选择会改变下一次物理接触。** [部署代码](../shifang/contact/learned_policy.py)每个工位先轻夹。如果动作得分最高的是一档且稳定性至少 0.5，采纳净重。否则在二至四档中选最高分复测一次。复测仍不稳就放弃该位。净重与旧记忆融合时以验证集稳定轨迹的均方根误差近似观测尺度。区间未作覆盖率校准。工位选择沿用信息量、达标概率与距离的启发式评分。机械臂运动采用解析逆运动学，最终搬运统一用最强档。
 
 **交付对照以整轮任务评分。** 种子 9800000–9800059，各有一个 0–89 g、100–174 g 和 245–480 g 的随机样本，随机排列，杯盒各半。每个布局分别运行两档摩擦分布和四种策略，清空历史，目标至少 200 g，预算 6 次。只有选中达标物体且交付区实际检测到它才计成功。最高档次数按 `actions` 中的 3 统计。每轮导出的 `grip` 沿用旧版编号，按从轻到强依次为 0、2、3、1。
 
@@ -63,20 +63,20 @@
 
 ```powershell
 python -m pip install -r requirements-train.txt
-python train_contact.py --domain normal --risk 0 --output data/imitation
-python train_contact.py --domain normal --risk 8 --output data/risk
-python train_contact.py --domain mixed --risk 8 --output data/mixed
-python contact_benchmark.py --weights data/mixed/contact.npz
-python contact_benchmark.py
+python -m shifang.training.train_contact --domain normal --risk 0 --output data/imitation
+python -m shifang.training.train_contact --domain normal --risk 8 --output data/risk
+python -m shifang.training.train_contact --domain mixed --risk 8 --output data/mixed
+python -m benchmarks.contact --weights data/mixed/contact.npz
+python -m benchmarks.contact
 python -m unittest -v
 ```
 
-单模型结果写入 `data/closed-loop-local.json`。省略权重参数会使用仓库发布的三个模型和规则策略，结果写入 `data/closed-loop.json`。界面每次重训在 `data/training/<运行编号>/` 中保存日志、权重和指标。训练解释器依次查找环境变量 `SHIFANG_TRAIN_PYTHON`、本机文件 `.venv/train-python.txt` 中的路径、启动服务的 Python。训练结果由 [NumPy 推理模块](../contact_model.py) 加载。盲测记录包含权重 SHA-256，便于区分多次训练。
+单模型结果写入 `data/closed-loop-local.json`。省略权重参数会使用仓库发布的三个模型和规则策略，结果写入 `data/closed-loop.json`。界面每次重训在 `data/training/<运行编号>/` 中保存日志、权重和指标。训练解释器依次查找环境变量 `SHIFANG_TRAIN_PYTHON`、本机文件 `.venv/train-python.txt` 中的路径、启动服务的 Python。训练结果由 [NumPy 推理模块](../shifang/contact/model.py) 加载。盲测记录包含权重 SHA-256，便于区分多次训练。
 
 重新采集时使用独立路径。已有输出会被当作断点，若需从头开始请另换文件名。
 
 ```powershell
-python collect_contact.py --train 2048 --workers 8 --output data/new-normal.npz
-python collect_contact.py --train 1024 --workers 8 --slippery --output data/new-slippery.npz
-python train_contact.py --dataset data/new-normal.npz --extra data/new-slippery.npz --output data/new-mixed
+python -m shifang.training.collect_contact --train 2048 --workers 8 --output data/new-normal.npz
+python -m shifang.training.collect_contact --train 1024 --workers 8 --slippery --output data/new-slippery.npz
+python -m shifang.training.train_contact --dataset data/new-normal.npz --extra data/new-slippery.npz --output data/new-mixed
 ```
