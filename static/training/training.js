@@ -54,6 +54,19 @@ function draw(){
   plot();
   $('scores').replaceChildren();
   $('archive').replaceChildren();
+  $('slipResults').replaceChildren();
+  if(data.slip_eval){
+    for(const [key,title] of [['slip','滑移估重网络'],['retry_force','复测力公式'],['active','原规则'],['learned','原混合训练网络']]){
+      const row=$('slipResults').insertRow();
+      row.insertCell().textContent=title;
+      for(const group of ['original','fresh']){
+        for(const regime of ['normal','slippery']){
+          const r=data.slip_eval[group][regime][key];
+          row.insertCell().textContent=r.success+' / '+r.n;
+        }
+      }
+    }
+  }
   for(const [key,title] of [['imitation','常规训练 · 模仿'],['risk','常规训练 · 加滑落惩罚'],['learned','混合训练 · 加滑落惩罚'],['active','规则 · 轻夹失败后用最强档']]){
     const row=$('archive').insertRow();
     row.insertCell().textContent=title;

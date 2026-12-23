@@ -2,7 +2,8 @@ import {render,enableDrag} from '../shared/rig.js';
 const $=id=>document.getElementById(id);
 const txt=(id,v)=>$(id).textContent=v;
 const ids='ABC';
-const methods={learned:'预训练网络',local:'本机最新训练',active:'规则 · 自主选点',fixed:'固定顺序 + 复测',force_only:'仅测力'};
+const fixedModels=['slip','retry_force'];
+const methods={slip:'滑移估重网络',retry_force:'复测力公式',learned:'预训练网络',local:'本机最新训练',active:'规则 · 自主选点',fixed:'固定顺序 + 复测',force_only:'仅测力'};
 const initial={items:8,layout_seed:4,shape:'cup',loads:[0,140,360],friction:[1.25,1.15,1.1],target:200,objective:'threshold',strategy:'learned',errors:1,noise:.1,budget:6,seed:42};
 initial.push_policy='network';
 let config=structuredClone(initial),random=false,forget=false,s,timer,notifyTimer,locked=false;
@@ -78,9 +79,19 @@ async function act(op,extra={}){
         config.push_policy=push;history.replaceState(null,'','/');
         toast('下轮推障 · '+{local:'本机最新训练',network:'预训练网络',rule:'几何规则'}[push]);
       }
+      if(fixedModels.includes(model)||model==='active'){
+        Object.assign(config,initial,{items:-1,strategy:model,loads:[40,360,140],friction:[.71,.62,.78]});
+        forget=true;
+        setTask();
+        history.replaceState(null,'','/probe');
+        if(s.config.items!==-1||s.config.shape!==config.shape||s.status!=='ready'){
+          s=readProbeState(await post('scene',{items:-1,shape:config.shape,layout_seed:config.layout_seed}));
+        }
+        toast('低摩擦对照 · '+methods[model]+' · 已忽略历史');
+      }
       if(['local','learned'].includes(model)){
         config.strategy=model;
-        history.replaceState(null,'','/');
+        history.replaceState(null,'','/probe');
         toast('下轮使用'+methods[model]);
       }
     }
@@ -141,6 +152,9 @@ function display(){
   render(s);summary();scope();
   const running=s.status==='running',finished=s.status==='finished',wait=s.status==='budget',idle=finished||s.status==='ready';
   const fixed=s.config.items<0;
+  for(const option of $('strategy').options){
+    if(fixedModels.includes(option.value))option.disabled=!fixed;
+  }
   $('items').value=s.config.items;
   $('items').disabled=$('resetLayout').disabled=!idle||s.legacy;
   $('layoutSeed').disabled=s.legacy;
@@ -205,7 +219,14 @@ function scene(){
   const {items,shape,layout_seed}=config;
   return act('scene',{items,shape,layout_seed});
 }
-$('items').onchange=()=>{config.items=+$('items').value;scene()};
+$('items').onchange=()=>{
+  config.items=+$('items').value;
+  if(config.items!==-1&&fixedModels.includes(config.strategy)){
+    config.strategy='learned';
+    toast('自由布局使用原预训练网络');
+  }
+  scene();
+};
 $('shuffle').onclick=()=>{config.layout_seed=Math.floor(Math.random()*1000000);scene()};
 $('resetLayout').onclick=scene;
 function update(){
@@ -302,9 +323,13 @@ $('detail').onclick=()=>{
     scope($('past'),r.trace);
     const scores=Object.entries(r.scores).map(([i,v])=>ids[i]+' '+v.toFixed(3)).join('　');
     txt('basis','第 '+(j+1)+' 次 · '+(scores?'候选收益评分　'+scores:
-      (['active','local','learned'].includes(s.config.strategy)?'上次试提未通过，直接复测。':'固定顺序，不计算选点收益。')));
+      (['active','local','learned',...fixedModels].includes(s.config.strategy)?'上次试提未通过，直接复测。':'固定顺序，不计算选点收益。')));
     if(r.prediction){
       const p=r.prediction;
+      if(p.estimator==='slip'){
+        txt('calculation','滑移网络根据试提和保持阶段的 30 帧力与深度预测净重 '+p.mass.toFixed(1)+' g，验证集均方根误差 '+p.sd.toFixed(1)+' g。');
+        return;
+      }
       const actions=p.actions?'　各档得分（1–4） '+p.actions.map(v=>(v*100).toFixed(1)+'%').join(' / '):'';
       txt('calculation','网络稳定性 '+(p.stable*100).toFixed(1)+'%　'+(r.accepted?'净重预测 '+p.mass.toFixed(1)+' g，融合后 '+r.estimate+' g':'未采纳净重')+actions+(p.force_gap!=null?'　测力偏差 '+p.force_gap.toFixed(2)+' N / 上限 '+p.force_limit.toFixed(2)+' N':''));
       return;

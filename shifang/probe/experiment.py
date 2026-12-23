@@ -9,6 +9,7 @@ from statistics import mean, pstdev
 from shifang.contact.inference import LETTERS, Belief, Explorer
 from shifang.contact.learned_policy import LearnedExplorer, force_gate
 from shifang.contact.model import BUNDLED
+from shifang.contact.slip import SLIP, SlipNet
 from shifang.physics.probe_world import GRIPS, LIFT, STATIONS, TRAY, Rig
 from shifang.physics.sim import HIGH, LOW, OPEN
 from shifang.probe.workspace_scene import WorkspaceScene
@@ -58,9 +59,20 @@ def validate(config):
         c["shape"] not in ("cup", "box")
         or c["push_policy"] not in ("network", "rule", "local")
         or c["objective"] not in ("threshold", "max")
-        or c["strategy"] not in ("active", "fixed", "force_only", "learned", "local")
+        or c["strategy"]
+        not in (
+            "active",
+            "fixed",
+            "force_only",
+            "learned",
+            "local",
+            "slip",
+            "retry_force",
+        )
     ):
         raise ValueError("实验配置无效")
+    if c["strategy"] in ("slip", "retry_force") and c["items"] != -1:
+        raise ValueError("滑移估重与复测力对照仅适用于固定工位")
     return {k: c[k] for k in DEFAULT}
 
 
@@ -126,6 +138,9 @@ class Experiment(WorkspaceScene):
         self.weight_id = (
             hashlib.sha256(path.read_bytes()).hexdigest() if self.learned else None
         )
+        self.slip = SlipNet() if config["strategy"] == "slip" else None
+        if self.slip:
+            self.weight_id = hashlib.sha256(SLIP.read_bytes()).hexdigest()
         if self.learned:
             self.policy = LearnedExplorer(
                 self.memory, config["objective"], config["target"], path
@@ -133,8 +148,12 @@ class Experiment(WorkspaceScene):
             if config["items"] >= 0:
                 self.policy.force_limit = force_gate(path)
         else:
+            mode = config["strategy"]
             self.policy = Explorer(
-                self.memory, config["objective"], config["target"], config["strategy"]
+                self.memory,
+                config["objective"],
+                config["target"],
+                "active" if mode in ("slip", "retry_force") else mode,
             )
         self.prior = self.policy.snapshot()
         self.samples = []
@@ -210,8 +229,24 @@ class Experiment(WorkspaceScene):
         force = mean(hold[-6:]) - self.rig.tare
         lift = mean(row[2] for row in self.trace[-6:])
         scatter = pstdev(hold[-6:])
+        prediction = None
         if self.learned:
             accepted, reason = self.policy.observe(i, level, self.trace)
+            prediction = self.policy.prediction
+        elif level == 1 and self.c["strategy"] in ("slip", "retry_force"):
+            # Same first probe, retry and transfer as active. Only the estimator changes.
+            self.policy.retry = None
+            if self.slip:
+                grams = float(self.slip.predict([row[1:] for row in self.trace]))
+                sd = float(self.slip.params["residual_sd"])
+                prediction = dict(estimator="slip", mass=grams, sd=sd)
+                label = "滑移网络估重"
+            else:
+                grams = force * 1000 / 9.81 - 90
+                sd = max(3.0, self.c["noise"] * 1000 / 9.81 * (2 / 6) ** 0.5)
+                label = "复测末段测力估重"
+            accepted, reason = self.policy.fuse(i, level, grams, sd)
+            reason = label + "，" + reason
         else:
             accepted, reason = self.policy.update(
                 i, level, force, lift, scatter, self.c["noise"]
@@ -233,7 +268,7 @@ class Experiment(WorkspaceScene):
                 lift=lift,
                 variation=scatter,
                 accepted=accepted,
-                prediction=self.policy.prediction if self.learned else None,
+                prediction=prediction,
                 scores=self.policy.scores.copy()
                 if self.policy.strategy == "active"
                 else {},

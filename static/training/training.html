@@ -53,7 +53,13 @@
 <p>重训需要 PyTorch。进入盲测后可拖动杂物或样本，观察复扫和重规划。夹爪碰撞分类器使用独立训练权重。</p>
 </article>
 <article class="bench">
-<div class="section"><h2>完整交付对照</h2><span class="unit">发布实验　/　480 次搬运</span></div>
+<div class="section"><h2>滑移估重与规则对照</h2><span class="unit">固定工位 · 每轮最多试提 6 次</span></div>
+<div class="scroll"><table><thead><tr><th>策略</th><th>原场景 · 常规</th><th>原场景 · 低摩擦</th><th>新场景 · 常规</th><th>新场景 · 低摩擦</th></tr></thead><tbody id="slipResults"></tbody></table></div>
+<p>每格为正确交付次数 / 总轮数。新网络保留规则选点与最强档复测，用试提和保持阶段的 30 帧力与深度估重。复测力公式组直接换算末段净力。两组都保留滑移读数。上方训练表单仅训练原接触网络。</p>
+<p>用同一个低摩擦场景试跑　<a href="/probe?model=slip">滑移估重网络</a>　<a href="/probe?model=retry_force">复测力公式</a>　<a href="/probe?model=active">原规则</a></p>
+</article>
+<article class="bench">
+<div class="section"><h2>原接触网络交付对照</h2><span class="unit">发布实验　/　480 轮任务</span></div>
 <div class="scroll"><table><thead><tr><th>策略</th><th>常规 · 成功次数</th><th>平均试提</th><th>低摩擦 · 成功次数</th><th>平均试提</th></tr></thead><tbody id="archive"></tbody></table></div>
 <p>同一批新布局，三件物体中仅一件净重达到 200 g。每种条件 60 次，最多试提 6 次。此表为仓库保存的独立实验，不随本机重训更新。</p>
 </article></section>

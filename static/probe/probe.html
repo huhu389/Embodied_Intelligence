@@ -55,7 +55,7 @@
 <label>任务目标<select id="objective"><option value="threshold">达到最低净载荷</option><option value="max">找出最重样本</option></select></label>
 <label>最低净载荷 / g<input type="number" id="target" min="10" max="470" required></label>
 <label>试探预算 / 次<input type="number" id="budgetBox" min="1" max="12" required></label>
-<label>控制策略<select id="strategy"><option value="learned">预训练网络</option><option value="local">本机最新训练</option><option value="active">规则 · 自主选点</option><option value="fixed">固定顺序 + 复测</option><option value="force_only">固定顺序 · 仅测力</option></select></label>
+<label>控制策略<select id="strategy"><option value="slip">滑移估重网络 · 固定工位</option><option value="retry_force">复测力公式 · 固定工位</option><option value="learned">预训练网络</option><option value="local">本机最新训练</option><option value="active">规则 · 自主选点</option><option value="fixed">固定顺序 + 复测</option><option value="force_only">固定顺序 · 仅测力</option></select></label>
 <label>推障策略<select id="push_policy"><option value="network">预训练 · 动作价值网络</option><option value="local">本机 · 最新推障训练</option><option value="rule">对照 · 几何规则</option></select></label>
 <label>测力噪声 σ / N<input type="number" id="noise" min="0" max="0.3" step="0.005" required></label>
 <label>传感器与夹爪误差倍率<input type="number" id="errors" min="0" max="2" step="0.05" required></label><label>仿真种子<input type="number" id="seed" min="0" max="4294967295" required></label></div>

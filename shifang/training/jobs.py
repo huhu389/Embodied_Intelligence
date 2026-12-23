@@ -21,6 +21,9 @@ class TrainingJob:
             (MODELS / "metrics.json").read_text(encoding="utf8")
         )
         raw = json.loads((MODELS / "closed-loop.json").read_text(encoding="utf8"))
+        self.slip_eval = json.loads(
+            (MODELS / "slip-eval.json").read_text(encoding="utf8")
+        )
         self.benchmark = {}
         for row in raw:
             group = self.benchmark.setdefault(row["strategy"], {}).setdefault(
@@ -119,4 +122,5 @@ class TrainingJob:
             published=self.published,
             local=local,
             benchmark=self.benchmark,
+            slip_eval=self.slip_eval,
         )

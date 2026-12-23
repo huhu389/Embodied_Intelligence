@@ -1,0 +1,245 @@
+{
+  "weights_sha256": "e99d26fb324e872deae9bf3e8ff56e9be399d0244cebbfcc46a130780086230b",
+  "original": {
+    "normal": {
+      "active": {
+        "n": 60,
+        "success": 60,
+        "wrong": 0,
+        "outcomes": {
+          "delivered": 60
+        },
+        "probes": 180,
+        "strong": 50,
+        "slip_wins": 0,
+        "slip_losses": 0
+      },
+      "learned": {
+        "n": 60,
+        "success": 57,
+        "wrong": 0,
+        "outcomes": {
+          "delivered": 57,
+          "abstain": 3
+        },
+        "probes": 189,
+        "strong": 4,
+        "slip_wins": 3,
+        "slip_losses": 0
+      },
+      "retry_force": {
+        "n": 60,
+        "success": 60,
+        "wrong": 0,
+        "outcomes": {
+          "delivered": 60
+        },
+        "probes": 180,
+        "strong": 50,
+        "slip_wins": 0,
+        "slip_losses": 0
+      },
+      "slip": {
+        "n": 60,
+        "success": 60,
+        "wrong": 0,
+        "outcomes": {
+          "delivered": 60
+        },
+        "probes": 180,
+        "strong": 50
+      }
+    },
+    "slippery": {
+      "active": {
+        "n": 60,
+        "success": 34,
+        "wrong": 0,
+        "outcomes": {
+          "abstain": 26,
+          "delivered": 34
+        },
+        "probes": 271,
+        "strong": 116,
+        "slip_wins": 26,
+        "slip_losses": 0
+      },
+      "learned": {
+        "n": 60,
+        "success": 28,
+        "wrong": 0,
+        "outcomes": {
+          "abstain": 32,
+          "delivered": 28
+        },
+        "probes": 284,
+        "strong": 63,
+        "slip_wins": 32,
+        "slip_losses": 0
+      },
+      "retry_force": {
+        "n": 60,
+        "success": 58,
+        "wrong": 0,
+        "outcomes": {
+          "delivered": 58,
+          "abstain": 2
+        },
+        "probes": 225,
+        "strong": 93,
+        "slip_wins": 2,
+        "slip_losses": 0
+      },
+      "slip": {
+        "n": 60,
+        "success": 60,
+        "wrong": 0,
+        "outcomes": {
+          "delivered": 60
+        },
+        "probes": 223,
+        "strong": 92
+      }
+    }
+  },
+  "fresh": {
+    "normal": {
+      "active": {
+        "n": 120,
+        "success": 120,
+        "wrong": 0,
+        "outcomes": {
+          "delivered": 120
+        },
+        "probes": 329,
+        "strong": 97,
+        "slip_wins": 0,
+        "slip_losses": 0
+      },
+      "learned": {
+        "n": 120,
+        "success": 107,
+        "wrong": 0,
+        "outcomes": {
+          "delivered": 107,
+          "abstain": 13
+        },
+        "probes": 352,
+        "strong": 12,
+        "slip_wins": 13,
+        "slip_losses": 0
+      },
+      "retry_force": {
+        "n": 120,
+        "success": 120,
+        "wrong": 0,
+        "outcomes": {
+          "delivered": 120
+        },
+        "probes": 329,
+        "strong": 97,
+        "slip_wins": 0,
+        "slip_losses": 0
+      },
+      "slip": {
+        "n": 120,
+        "success": 120,
+        "wrong": 0,
+        "outcomes": {
+          "delivered": 120
+        },
+        "probes": 329,
+        "strong": 97
+      }
+    },
+    "slippery": {
+      "active": {
+        "n": 120,
+        "success": 68,
+        "wrong": 0,
+        "outcomes": {
+          "abstain": 52,
+          "delivered": 68
+        },
+        "probes": 525,
+        "strong": 236,
+        "slip_wins": 52,
+        "slip_losses": 0
+      },
+      "learned": {
+        "n": 120,
+        "success": 52,
+        "wrong": 0,
+        "outcomes": {
+          "abstain": 68,
+          "delivered": 52
+        },
+        "probes": 559,
+        "strong": 122,
+        "slip_wins": 68,
+        "slip_losses": 0
+      },
+      "retry_force": {
+        "n": 120,
+        "success": 112,
+        "wrong": 0,
+        "outcomes": {
+          "abstain": 8,
+          "delivered": 112
+        },
+        "probes": 423,
+        "strong": 186,
+        "slip_wins": 8,
+        "slip_losses": 0
+      },
+      "slip": {
+        "n": 120,
+        "success": 120,
+        "wrong": 0,
+        "outcomes": {
+          "delivered": 120
+        },
+        "probes": 416,
+        "strong": 183
+      }
+    }
+  },
+  "holdout": {
+    "normal": {
+      "slip": {
+        "n": 256,
+        "mae_g": 7.110851868987083,
+        "max_error_g": 174.02960205078125,
+        "wrong": 1,
+        "near_n": 16,
+        "near_wrong": 1
+      },
+      "retry_force": {
+        "n": 256,
+        "mae_g": 7.802914261817932,
+        "max_error_g": 33.758087158203125,
+        "wrong": 0,
+        "near_n": 16,
+        "near_wrong": 0
+      }
+    },
+    "slippery": {
+      "slip": {
+        "n": 256,
+        "mae_g": 6.910539787262678,
+        "max_error_g": 36.08245849609375,
+        "wrong": 4,
+        "near_n": 22,
+        "near_wrong": 4
+      },
+      "retry_force": {
+        "n": 256,
+        "mae_g": 17.227864801883698,
+        "max_error_g": 444.58036041259766,
+        "wrong": 9,
+        "near_n": 22,
+        "near_wrong": 2
+      }
+    }
+  }
+}
