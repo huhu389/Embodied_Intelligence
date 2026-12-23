@@ -39,6 +39,7 @@ python -m venv .venv
 ## 数据与版本
 
 - `main` 为当前开发入口。[datasets/](datasets/) 保存发布数据，[models/](models/) 保存发布权重和评测记录。
+- [课程报告 V2 补充实验归档](experiments/report_v2/) 保存多种子模型、基线与消融、配对统计、参数敏感性、双臂迁移、接触失败归因的原始记录及复现脚本；实验采用历史提交 `bf7e307`。
 - 本机示范、训练和回放写入 `data/`，由 Git 忽略。备份时复制整个目录。运行 `python app.py --data data/group-02 --open` 可为另一组实验建立独立档案。
 - 早期原型保留在 [shifang/legacy/](shifang/legacy/)，可单独访问 [桌面助手](docs/assistant.md)（`/assistant`）和 [方块示范学习](docs/learning.md)（`/learning`）。两者的训练记录与双臂分开。
 

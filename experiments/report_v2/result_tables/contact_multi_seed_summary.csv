@@ -1,0 +1,13 @@
+﻿config,split,metric,n,mean,sample_sd
+imitation,test,reliability_accuracy,5,0.9951171875,0.0015440808887540916
+imitation,test,mass_mae_g,5,6.406583061218262,0.22830430959220777
+imitation,low_friction,reliability_accuracy,5,0.983984375,0.003942701023083271
+imitation,low_friction,mass_mae_g,5,5.961384076072323,0.33041736475848144
+risk,test,reliability_accuracy,5,0.9916015625,0.0025465634395322847
+risk,test,mass_mae_g,5,6.735811571076859,0.5827915635423109
+risk,low_friction,reliability_accuracy,5,0.9748046875,0.006153118750790377
+risk,low_friction,mass_mae_g,5,6.389620067996364,0.4747059829154116
+mixed,test,reliability_accuracy,5,0.993359375,0.0017469281074217107
+mixed,test,mass_mae_g,5,7.11844188712364,0.4172901842176103
+mixed,low_friction,reliability_accuracy,5,0.991015625,0.0020013575714764842
+mixed,low_friction,mass_mae_g,5,6.44860402384112,0.4700445714166474

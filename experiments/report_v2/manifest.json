@@ -1,0 +1,209 @@
+{
+  "A": {
+    "jobs": 2400,
+    "errors": 0,
+    "sha256": "44cb36ef817d8348a50b2cd2d7f3ea97f56c0006789d36dc3a5c6d42eb2b3116"
+  },
+  "BC": {
+    "jobs": 1258,
+    "errors": 0,
+    "sha256": "e015699fb20329211e03baa850b0a27eb74d70bf0bf62227da9512cd7013d21c"
+  },
+  "D": {
+    "jobs": 1218,
+    "errors": 0,
+    "sha256": "cd75375aa09dc1e1a70b7cef9be7f70f1e5626bdbac18fdf324263e63d359d0f"
+  },
+  "F": {
+    "jobs": 144,
+    "errors": 0,
+    "sha256": "c8310edebacf9c81087ee8165493ba0298855ff157c723c387df0f226ab73ab3"
+  },
+  "historic_fixed_exact_replay": 120,
+  "historic_drag_success_exact_replay": 120,
+  "historic_failure_exact_replay": 144,
+  "weights_and_dataset_hashes": "20 models verified",
+  "seeds": [
+    17,
+    23,
+    42,
+    73,
+    101
+  ],
+  "git_head": "bf7e3071630a5542c03a901fdfe70d767ebbda69",
+  "git_status": "",
+  "simulation_environment": {
+    "numpy": "2.2.6",
+    "mujoco": "3.3.7",
+    "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+    "executable": "F:\\jszn\\.report-venv\\Scripts\\python.exe"
+  },
+  "train_environment": [
+    {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "torch": "2.6.0+cu124",
+      "seed": 17,
+      "seconds": 41.47,
+      "domain": "normal",
+      "risk": 0
+    },
+    {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "torch": "2.6.0+cu124",
+      "seed": 23,
+      "seconds": 24.55,
+      "domain": "normal",
+      "risk": 0
+    },
+    {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "torch": "2.6.0+cu124",
+      "seed": 42,
+      "seconds": 27.84,
+      "domain": "normal",
+      "risk": 0
+    },
+    {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "torch": "2.6.0+cu124",
+      "seed": 73,
+      "seconds": 30.61,
+      "domain": "normal",
+      "risk": 0
+    },
+    {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "torch": "2.6.0+cu124",
+      "seed": 101,
+      "seconds": 35.39,
+      "domain": "normal",
+      "risk": 0
+    },
+    {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "torch": "2.6.0+cu124",
+      "seed": 17,
+      "seconds": 23.98,
+      "domain": "normal",
+      "risk": 8
+    },
+    {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "torch": "2.6.0+cu124",
+      "seed": 23,
+      "seconds": 25.45,
+      "domain": "normal",
+      "risk": 8
+    },
+    {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "torch": "2.6.0+cu124",
+      "seed": 42,
+      "seconds": 26.53,
+      "domain": "normal",
+      "risk": 8
+    },
+    {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "torch": "2.6.0+cu124",
+      "seed": 73,
+      "seconds": 32.75,
+      "domain": "normal",
+      "risk": 8
+    },
+    {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "torch": "2.6.0+cu124",
+      "seed": 101,
+      "seconds": 47.67,
+      "domain": "normal",
+      "risk": 8
+    },
+    {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "torch": "2.6.0+cu124",
+      "seed": 17,
+      "seconds": 19.8,
+      "domain": "mixed",
+      "risk": 8
+    },
+    {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "torch": "2.6.0+cu124",
+      "seed": 23,
+      "seconds": 26.64,
+      "domain": "mixed",
+      "risk": 8
+    },
+    {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "torch": "2.6.0+cu124",
+      "seed": 42,
+      "seconds": 28.28,
+      "domain": "mixed",
+      "risk": 8
+    },
+    {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "torch": "2.6.0+cu124",
+      "seed": 73,
+      "seconds": 32.53,
+      "domain": "mixed",
+      "risk": 8
+    },
+    {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "torch": "2.6.0+cu124",
+      "seed": 101,
+      "seconds": 50.38,
+      "domain": "mixed",
+      "risk": 8
+    }
+  ],
+  "source_sha256": {
+    "datasets\\clearance.npz": "f1241848f407ede93ee71adb81dbfcc4f8010d1d681d58880ef0b9cf13494d21",
+    "datasets\\contact.npz": "7eaf76d22e4a7d2ba3dc5eac33b71f685ddc9a6c313dc4211a46542f1f56cd61",
+    "datasets\\dual-smoke.json": "5c96c2bb6d6b02b0aeb7f6544e7e53a2e0ddb5de8ee68adbdd037547216fc94d",
+    "datasets\\push.npz": "bf6c8529dfcef6b97ccd0154be7929b7bd6e38070e8644a3478ace3c20d230f5",
+    "datasets\\slippery.npz": "5134611b2e54cc84b4e8ac94e62e02c05de6fe2070aaa65f31ef34d44a204dea",
+    "models\\autonomous.json": "55beeefb37a55139b9acb7c204ff98c12eb9b34a7198011e4fefa3836971cb82",
+    "models\\clearance.json": "2aeb9e089c53191e234b0fd50120eca8e318e63500db0015892c05631d2b3aeb",
+    "models\\clearance.npz": "5ef0170c99de3b54b4af07eb5449282a96474f45ec6cea7d11e5fed29dcd4d22",
+    "models\\closed-loop.json": "d6e72679a5633b14e8f4af7e00d5f0b3a3534462e03f778b6f8795ad1836ca9e",
+    "models\\clutter.json": "fd8fd9e45f1838d015c57045c987ab2c762a964eed1b5a755eed0e84879215bd",
+    "models\\contact.npz": "94c4cf0a0de462598691196d239a3978c50680c6df1289f410881bd4762713e6",
+    "models\\imitation.json": "2ecf63170b53e56a75818cb76b5b69dc589890bf0ae909a9a4ac8db82b7da4dc",
+    "models\\imitation.npz": "dec18b9ab62a08e817d999052a05753335252c2d44db8db9f359679295af3f90",
+    "models\\metrics.json": "a47d0ebcd8fd02bacde50b8ed26612686ed2fcda49faf9bc5c01181570efcf18",
+    "models\\push-eval.json": "3d910291578ebaeb8169a7cee8b70c09bccb14b516b88879b3d3ac2063cf76d3",
+    "models\\push.json": "68b326b6571dfde3e79f3fb3615aba44306408aaffe909eb8970ddc406ef7073",
+    "models\\push.npz": "3df76a6562395e7ad1ff0b80ddf550af50d9e06399138ea63f4fa5adc321a453",
+    "models\\risk.json": "e3c7e3f94b3f44303a31aee73a26404e11d610c008cae2289b8626f41050efb9",
+    "models\\risk.npz": "c548f198acdf34eeeb42fa2d52497d08b71806b21a095bb83a50b6ab38fea77d"
+  },
+  "script_sha256": {
+    "analyze_results.py": "45d1646dabeeadbdcda6a986c1e10785122fed992bbc337de28320cb9a7b25e9",
+    "build_docx_v2.py": "013ff6b62e27feb7e98ba6efcf9edc5cb3aa4cc4ef4138565d34b5d6be6a2215",
+    "check_references.py": "83393ec2316bb10876b493f00e2c19aaaf0ed7c69f6e57e9b4de6106193b12e0",
+    "dual_alignment_check.py": "7956f23000eb3a75331ad45f6789f95f946702cd5f2b19727915604dfc24a7d9",
+    "dual_transfer.py": "6067030c9af0c5923875b52722c38d2a053db51dcea786e7ef2ce6f849b13f5c",
+    "export_result_tables.py": "314dcda810847480eead273befd9d820625cbed5de765415ef1f329ac01e63ac",
+    "instrument_failure.py": "ae6113e52510a2e184fccdbb9fdf6f0c69cc4a261684c209ca1c2b4a83dd465a",
+    "make_figures.py": "4e1bdf34fa8b632cd22cf1ec3f7beb3d8c15732a1417aa3acdfa43c9d9249fa0",
+    "pack_results.py": "c61040f52d711f27b54f9bf001fbe8d49b1ace225aede10ebc501b26f05425f8",
+    "reference_audit.py": "693a48b87545b6592cca947902be7f0e2ba8b4da0770cc5fc97993beb7ea783e",
+    "render_review.py": "24723527b915b3efcdb971374054a2d111254faaeda23d0db308a91eac9ff7bb",
+    "revise_manuscript.py": "e4bde45fe0915deb3b95980213847d6ca5baefc675744bcbdefe2add70006e3a",
+    "run_experiments.py": "c3294dcb794055af2e9cb0f6545f59c2a1dd3b2cfa862a1c450f8be84b0b65f2",
+    "train_seeds.py": "a8d038ec736633d95eb1dae44bca0b7982789792217e190a759417f28b1c21ad",
+    "update_diagrams.py": "f6b6bd989ba9b323b9e29ae5329330e6b5573630bd5e5f6a4c7b15efaa536025",
+    "verify_document.py": "57cc5aa7de55872a8c7f5c631367e64e1b0639314d05b05d80c1024ca694c50f",
+    "verify_experiments.py": "a3ed82ab0bddd7e7f50f392574038f87eb9ee999d96e4f4fba9ac38ad7bfff59",
+    "export_diagrams.ps1": "5c86aa0bc591be966d9286fcac08aa67fa6c16cfdff5fdda4c13843d6a298c95"
+  },
+  "generated_sha256": {
+    "results.json": "c19665d4685a94d44cd917c584b306b56f8de9b38b6d1acf46d2812bbd281d26",
+    "episode_results.csv": "0b8bc053c112990dcd84c9df1562e63921fb4bf5d715322827e2c887db495bd8",
+    "manuscript_v2.md": "4ffacca1211f5e66246a57144523d6d61b2819c6b86dbc09e1d8c627331803db"
+  }
+}

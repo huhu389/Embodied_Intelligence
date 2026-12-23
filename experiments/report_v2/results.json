@@ -1,0 +1,5405 @@
+{
+  "counts": {
+    "A": 2400,
+    "BC": 1258,
+    "D": 1218,
+    "F": 144
+  },
+  "contact": {
+    "imitation": {
+      "test": {
+        "reliability_accuracy": {
+          "n": 5,
+          "mean": 0.9951171875,
+          "sd": 0.0015440808887540916,
+          "values": [
+            0.99609375,
+            0.9931640625,
+            0.9970703125,
+            0.9951171875,
+            0.994140625
+          ]
+        },
+        "mass_mae_g": {
+          "n": 5,
+          "mean": 6.406583061218262,
+          "sd": 0.22830430959220777,
+          "values": [
+            6.565117685184922,
+            6.059632025208584,
+            6.446666777411172,
+            6.639455401620199,
+            6.32204341666643
+          ]
+        }
+      },
+      "low_friction": {
+        "reliability_accuracy": {
+          "n": 5,
+          "mean": 0.983984375,
+          "sd": 0.003942701023083271,
+          "values": [
+            0.984375,
+            0.9873046875,
+            0.98828125,
+            0.9794921875,
+            0.98046875
+          ]
+        },
+        "mass_mae_g": {
+          "n": 5,
+          "mean": 5.961384076072323,
+          "sd": 0.33041736475848144,
+          "values": [
+            5.904466915515162,
+            5.463456388442747,
+            6.3595007350367885,
+            5.9538637784219555,
+            6.125632562944966
+          ]
+        }
+      }
+    },
+    "risk": {
+      "test": {
+        "reliability_accuracy": {
+          "n": 5,
+          "mean": 0.9916015625,
+          "sd": 0.0025465634395322847,
+          "values": [
+            0.9931640625,
+            0.9873046875,
+            0.9931640625,
+            0.9931640625,
+            0.9912109375
+          ]
+        },
+        "mass_mae_g": {
+          "n": 5,
+          "mean": 6.735811571076859,
+          "sd": 0.5827915635423109,
+          "values": [
+            6.535764237337334,
+            7.656208086013794,
+            6.049665111719176,
+            6.7238807478616405,
+            6.71353967245235
+          ]
+        }
+      },
+      "low_friction": {
+        "reliability_accuracy": {
+          "n": 5,
+          "mean": 0.9748046875,
+          "sd": 0.006153118750790377,
+          "values": [
+            0.9755859375,
+            0.9775390625,
+            0.9814453125,
+            0.974609375,
+            0.96484375
+          ]
+        },
+        "mass_mae_g": {
+          "n": 5,
+          "mean": 6.389620067996364,
+          "sd": 0.4747059829154116,
+          "values": [
+            6.295776059550624,
+            6.534499247227946,
+            5.957384342147458,
+            6.027001694325478,
+            7.1334389967303125
+          ]
+        }
+      }
+    },
+    "mixed": {
+      "test": {
+        "reliability_accuracy": {
+          "n": 5,
+          "mean": 0.993359375,
+          "sd": 0.0017469281074217107,
+          "values": [
+            0.9931640625,
+            0.9951171875,
+            0.9921875,
+            0.9951171875,
+            0.9912109375
+          ]
+        },
+        "mass_mae_g": {
+          "n": 5,
+          "mean": 7.11844188712364,
+          "sd": 0.4172901842176103,
+          "values": [
+            7.853222525397013,
+            6.855391886067945,
+            6.927803861263186,
+            6.901813004737677,
+            7.053978158152381
+          ]
+        }
+      },
+      "low_friction": {
+        "reliability_accuracy": {
+          "n": 5,
+          "mean": 0.991015625,
+          "sd": 0.0020013575714764842,
+          "values": [
+            0.994140625,
+            0.9912109375,
+            0.9892578125,
+            0.9912109375,
+            0.9892578125
+          ]
+        },
+        "mass_mae_g": {
+          "n": 5,
+          "mean": 6.44860402384112,
+          "sd": 0.4700445714166474,
+          "values": [
+            7.1932698911236175,
+            5.899246398479708,
+            6.428295050897906,
+            6.437660628749478,
+            6.2845481499548885
+          ]
+        }
+      }
+    }
+  },
+  "fixed": {
+    "imitation": {
+      "per_seed": [
+        {
+          "seed": 17,
+          "normal": {
+            "n": 60,
+            "success": 53,
+            "rate": 0.8833333333333333,
+            "probes": 190,
+            "strong": 0,
+            "strong_success": 0,
+            "cost": 0.0,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 53,
+              "abstain": 7
+            },
+            "reasons": {
+              "C 已进入交付区。": 20,
+              "B 已进入交付区。": 13,
+              "A 已进入交付区。": 20,
+              "证据不足，停止递送。": 7
+            }
+          },
+          "slippery": {
+            "n": 60,
+            "success": 22,
+            "rate": 0.36666666666666664,
+            "probes": 290,
+            "strong": 33,
+            "strong_success": 0,
+            "cost": 1.5,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 22,
+              "abstain": 38
+            },
+            "reasons": {
+              "B 已进入交付区。": 3,
+              "C 已进入交付区。": 10,
+              "A 已进入交付区。": 9,
+              "证据不足，停止递送。": 38
+            }
+          },
+          "total": {
+            "n": 120,
+            "success": 75,
+            "rate": 0.625,
+            "probes": 480,
+            "strong": 33,
+            "strong_success": 0,
+            "cost": 0.44,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 75,
+              "abstain": 45
+            },
+            "reasons": {
+              "C 已进入交付区。": 30,
+              "B 已进入交付区。": 16,
+              "A 已进入交付区。": 29,
+              "证据不足，停止递送。": 45
+            }
+          }
+        },
+        {
+          "seed": 23,
+          "normal": {
+            "n": 60,
+            "success": 55,
+            "rate": 0.9166666666666666,
+            "probes": 190,
+            "strong": 0,
+            "strong_success": 0,
+            "cost": 0.0,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 55,
+              "abstain": 5
+            },
+            "reasons": {
+              "B 已进入交付区。": 13,
+              "C 已进入交付区。": 21,
+              "A 已进入交付区。": 21,
+              "证据不足，停止递送。": 5
+            }
+          },
+          "slippery": {
+            "n": 60,
+            "success": 22,
+            "rate": 0.36666666666666664,
+            "probes": 288,
+            "strong": 38,
+            "strong_success": 0,
+            "cost": 1.7272727272727273,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 22,
+              "abstain": 38
+            },
+            "reasons": {
+              "B 已进入交付区。": 3,
+              "C 已进入交付区。": 10,
+              "A 已进入交付区。": 9,
+              "证据不足，停止递送。": 38
+            }
+          },
+          "total": {
+            "n": 120,
+            "success": 77,
+            "rate": 0.6416666666666667,
+            "probes": 478,
+            "strong": 38,
+            "strong_success": 0,
+            "cost": 0.4935064935064935,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 77,
+              "abstain": 43
+            },
+            "reasons": {
+              "B 已进入交付区。": 16,
+              "C 已进入交付区。": 31,
+              "A 已进入交付区。": 30,
+              "证据不足，停止递送。": 43
+            }
+          }
+        },
+        {
+          "seed": 42,
+          "normal": {
+            "n": 60,
+            "success": 54,
+            "rate": 0.9,
+            "probes": 190,
+            "strong": 1,
+            "strong_success": 1,
+            "cost": 0.018518518518518517,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 54,
+              "abstain": 6
+            },
+            "reasons": {
+              "B 已进入交付区。": 13,
+              "C 已进入交付区。": 20,
+              "A 已进入交付区。": 21,
+              "证据不足，停止递送。": 6
+            }
+          },
+          "slippery": {
+            "n": 60,
+            "success": 22,
+            "rate": 0.36666666666666664,
+            "probes": 290,
+            "strong": 37,
+            "strong_success": 0,
+            "cost": 1.6818181818181819,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 22,
+              "abstain": 38
+            },
+            "reasons": {
+              "C 已进入交付区。": 10,
+              "B 已进入交付区。": 3,
+              "证据不足，停止递送。": 38,
+              "A 已进入交付区。": 9
+            }
+          },
+          "total": {
+            "n": 120,
+            "success": 76,
+            "rate": 0.6333333333333333,
+            "probes": 480,
+            "strong": 38,
+            "strong_success": 1,
+            "cost": 0.5,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 76,
+              "abstain": 44
+            },
+            "reasons": {
+              "B 已进入交付区。": 16,
+              "C 已进入交付区。": 30,
+              "A 已进入交付区。": 30,
+              "证据不足，停止递送。": 44
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "normal": {
+            "n": 60,
+            "success": 55,
+            "rate": 0.9166666666666666,
+            "probes": 190,
+            "strong": 2,
+            "strong_success": 2,
+            "cost": 0.03636363636363636,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 55,
+              "abstain": 5
+            },
+            "reasons": {
+              "B 已进入交付区。": 13,
+              "C 已进入交付区。": 22,
+              "A 已进入交付区。": 20,
+              "证据不足，停止递送。": 5
+            }
+          },
+          "slippery": {
+            "n": 60,
+            "success": 22,
+            "rate": 0.36666666666666664,
+            "probes": 289,
+            "strong": 42,
+            "strong_success": 0,
+            "cost": 1.9090909090909092,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 22,
+              "abstain": 38
+            },
+            "reasons": {
+              "B 已进入交付区。": 3,
+              "C 已进入交付区。": 10,
+              "A 已进入交付区。": 9,
+              "证据不足，停止递送。": 38
+            }
+          },
+          "total": {
+            "n": 120,
+            "success": 77,
+            "rate": 0.6416666666666667,
+            "probes": 479,
+            "strong": 44,
+            "strong_success": 2,
+            "cost": 0.5714285714285714,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 77,
+              "abstain": 43
+            },
+            "reasons": {
+              "B 已进入交付区。": 16,
+              "C 已进入交付区。": 32,
+              "A 已进入交付区。": 29,
+              "证据不足，停止递送。": 43
+            }
+          }
+        },
+        {
+          "seed": 101,
+          "normal": {
+            "n": 60,
+            "success": 55,
+            "rate": 0.9166666666666666,
+            "probes": 190,
+            "strong": 1,
+            "strong_success": 1,
+            "cost": 0.01818181818181818,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 55,
+              "abstain": 5
+            },
+            "reasons": {
+              "B 已进入交付区。": 13,
+              "C 已进入交付区。": 21,
+              "A 已进入交付区。": 21,
+              "证据不足，停止递送。": 5
+            }
+          },
+          "slippery": {
+            "n": 60,
+            "success": 22,
+            "rate": 0.36666666666666664,
+            "probes": 288,
+            "strong": 38,
+            "strong_success": 0,
+            "cost": 1.7272727272727273,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 22,
+              "abstain": 38
+            },
+            "reasons": {
+              "B 已进入交付区。": 3,
+              "C 已进入交付区。": 10,
+              "A 已进入交付区。": 9,
+              "证据不足，停止递送。": 38
+            }
+          },
+          "total": {
+            "n": 120,
+            "success": 77,
+            "rate": 0.6416666666666667,
+            "probes": 478,
+            "strong": 39,
+            "strong_success": 1,
+            "cost": 0.5064935064935064,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 77,
+              "abstain": 43
+            },
+            "reasons": {
+              "B 已进入交付区。": 16,
+              "C 已进入交付区。": 31,
+              "A 已进入交付区。": 30,
+              "证据不足，停止递送。": 43
+            }
+          }
+        }
+      ],
+      "normal_rate": {
+        "n": 5,
+        "mean": 0.9066666666666666,
+        "sd": 0.014907119849998589,
+        "values": [
+          0.8833333333333333,
+          0.9166666666666666,
+          0.9,
+          0.9166666666666666,
+          0.9166666666666666
+        ]
+      },
+      "slippery_rate": {
+        "n": 5,
+        "mean": 0.36666666666666664,
+        "sd": 0.0,
+        "values": [
+          0.36666666666666664,
+          0.36666666666666664,
+          0.36666666666666664,
+          0.36666666666666664,
+          0.36666666666666664
+        ]
+      },
+      "strong": {
+        "n": 5,
+        "mean": 38.4,
+        "sd": 3.9115214431215892,
+        "values": [
+          33,
+          38,
+          38,
+          44,
+          39
+        ]
+      },
+      "success": {
+        "n": 5,
+        "mean": 76.4,
+        "sd": 0.8944271909999159,
+        "values": [
+          75,
+          77,
+          76,
+          77,
+          77
+        ]
+      },
+      "aggregate": {
+        "n": 600,
+        "success": 382,
+        "rate": 0.6366666666666667,
+        "probes": 2395,
+        "strong": 192,
+        "strong_success": 4,
+        "cost": 0.5026178010471204,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 382,
+          "abstain": 218
+        },
+        "reasons": {
+          "C 已进入交付区。": 154,
+          "B 已进入交付区。": 80,
+          "A 已进入交付区。": 148,
+          "证据不足，停止递送。": 218
+        }
+      }
+    },
+    "risk": {
+      "per_seed": [
+        {
+          "seed": 17,
+          "normal": {
+            "n": 60,
+            "success": 58,
+            "rate": 0.9666666666666667,
+            "probes": 186,
+            "strong": 7,
+            "strong_success": 6,
+            "cost": 0.1206896551724138,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 58,
+              "abstain": 2
+            },
+            "reasons": {
+              "B 已进入交付区。": 13,
+              "C 已进入交付区。": 24,
+              "A 已进入交付区。": 21,
+              "证据不足，停止递送。": 2
+            }
+          },
+          "slippery": {
+            "n": 60,
+            "success": 23,
+            "rate": 0.38333333333333336,
+            "probes": 288,
+            "strong": 53,
+            "strong_success": 4,
+            "cost": 2.3043478260869565,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 23,
+              "abstain": 37
+            },
+            "reasons": {
+              "B 已进入交付区。": 3,
+              "C 已进入交付区。": 11,
+              "A 已进入交付区。": 9,
+              "证据不足，停止递送。": 37
+            }
+          },
+          "total": {
+            "n": 120,
+            "success": 81,
+            "rate": 0.675,
+            "probes": 474,
+            "strong": 60,
+            "strong_success": 10,
+            "cost": 0.7407407407407407,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 81,
+              "abstain": 39
+            },
+            "reasons": {
+              "B 已进入交付区。": 16,
+              "C 已进入交付区。": 35,
+              "A 已进入交付区。": 30,
+              "证据不足，停止递送。": 39
+            }
+          }
+        },
+        {
+          "seed": 23,
+          "normal": {
+            "n": 60,
+            "success": 58,
+            "rate": 0.9666666666666667,
+            "probes": 186,
+            "strong": 7,
+            "strong_success": 6,
+            "cost": 0.1206896551724138,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 58,
+              "abstain": 2
+            },
+            "reasons": {
+              "B 已进入交付区。": 13,
+              "C 已进入交付区。": 24,
+              "A 已进入交付区。": 21,
+              "证据不足，停止递送。": 2
+            }
+          },
+          "slippery": {
+            "n": 60,
+            "success": 23,
+            "rate": 0.38333333333333336,
+            "probes": 289,
+            "strong": 50,
+            "strong_success": 3,
+            "cost": 2.1739130434782608,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 23,
+              "abstain": 37
+            },
+            "reasons": {
+              "B 已进入交付区。": 3,
+              "C 已进入交付区。": 11,
+              "A 已进入交付区。": 9,
+              "证据不足，停止递送。": 37
+            }
+          },
+          "total": {
+            "n": 120,
+            "success": 81,
+            "rate": 0.675,
+            "probes": 475,
+            "strong": 57,
+            "strong_success": 9,
+            "cost": 0.7037037037037037,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 81,
+              "abstain": 39
+            },
+            "reasons": {
+              "B 已进入交付区。": 16,
+              "C 已进入交付区。": 35,
+              "A 已进入交付区。": 30,
+              "证据不足，停止递送。": 39
+            }
+          }
+        },
+        {
+          "seed": 42,
+          "normal": {
+            "n": 60,
+            "success": 57,
+            "rate": 0.95,
+            "probes": 188,
+            "strong": 5,
+            "strong_success": 4,
+            "cost": 0.08771929824561403,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 57,
+              "abstain": 3
+            },
+            "reasons": {
+              "B 已进入交付区。": 13,
+              "A 已进入交付区。": 21,
+              "C 已进入交付区。": 23,
+              "证据不足，停止递送。": 3
+            }
+          },
+          "slippery": {
+            "n": 60,
+            "success": 22,
+            "rate": 0.36666666666666664,
+            "probes": 290,
+            "strong": 49,
+            "strong_success": 2,
+            "cost": 2.227272727272727,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 22,
+              "abstain": 38
+            },
+            "reasons": {
+              "B 已进入交付区。": 3,
+              "C 已进入交付区。": 10,
+              "证据不足，停止递送。": 38,
+              "A 已进入交付区。": 9
+            }
+          },
+          "total": {
+            "n": 120,
+            "success": 79,
+            "rate": 0.6583333333333333,
+            "probes": 478,
+            "strong": 54,
+            "strong_success": 6,
+            "cost": 0.6835443037974683,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 79,
+              "abstain": 41
+            },
+            "reasons": {
+              "B 已进入交付区。": 16,
+              "A 已进入交付区。": 30,
+              "C 已进入交付区。": 33,
+              "证据不足，停止递送。": 41
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "normal": {
+            "n": 60,
+            "success": 58,
+            "rate": 0.9666666666666667,
+            "probes": 186,
+            "strong": 7,
+            "strong_success": 6,
+            "cost": 0.1206896551724138,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 58,
+              "abstain": 2
+            },
+            "reasons": {
+              "B 已进入交付区。": 13,
+              "C 已进入交付区。": 24,
+              "A 已进入交付区。": 21,
+              "证据不足，停止递送。": 2
+            }
+          },
+          "slippery": {
+            "n": 60,
+            "success": 22,
+            "rate": 0.36666666666666664,
+            "probes": 290,
+            "strong": 48,
+            "strong_success": 1,
+            "cost": 2.1818181818181817,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 22,
+              "abstain": 38
+            },
+            "reasons": {
+              "B 已进入交付区。": 3,
+              "C 已进入交付区。": 10,
+              "A 已进入交付区。": 9,
+              "证据不足，停止递送。": 38
+            }
+          },
+          "total": {
+            "n": 120,
+            "success": 80,
+            "rate": 0.6666666666666666,
+            "probes": 476,
+            "strong": 55,
+            "strong_success": 7,
+            "cost": 0.6875,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 80,
+              "abstain": 40
+            },
+            "reasons": {
+              "B 已进入交付区。": 16,
+              "C 已进入交付区。": 34,
+              "A 已进入交付区。": 30,
+              "证据不足，停止递送。": 40
+            }
+          }
+        },
+        {
+          "seed": 101,
+          "normal": {
+            "n": 60,
+            "success": 58,
+            "rate": 0.9666666666666667,
+            "probes": 186,
+            "strong": 7,
+            "strong_success": 6,
+            "cost": 0.1206896551724138,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 58,
+              "abstain": 2
+            },
+            "reasons": {
+              "B 已进入交付区。": 13,
+              "C 已进入交付区。": 24,
+              "A 已进入交付区。": 21,
+              "证据不足，停止递送。": 2
+            }
+          },
+          "slippery": {
+            "n": 60,
+            "success": 24,
+            "rate": 0.4,
+            "probes": 284,
+            "strong": 53,
+            "strong_success": 4,
+            "cost": 2.2083333333333335,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 24,
+              "abstain": 36
+            },
+            "reasons": {
+              "B 已进入交付区。": 4,
+              "C 已进入交付区。": 11,
+              "A 已进入交付区。": 9,
+              "证据不足，停止递送。": 36
+            }
+          },
+          "total": {
+            "n": 120,
+            "success": 82,
+            "rate": 0.6833333333333333,
+            "probes": 470,
+            "strong": 60,
+            "strong_success": 10,
+            "cost": 0.7317073170731707,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 82,
+              "abstain": 38
+            },
+            "reasons": {
+              "B 已进入交付区。": 17,
+              "C 已进入交付区。": 35,
+              "A 已进入交付区。": 30,
+              "证据不足，停止递送。": 38
+            }
+          }
+        }
+      ],
+      "normal_rate": {
+        "n": 5,
+        "mean": 0.9633333333333334,
+        "sd": 0.007453559924999322,
+        "values": [
+          0.9666666666666667,
+          0.9666666666666667,
+          0.95,
+          0.9666666666666667,
+          0.9666666666666667
+        ]
+      },
+      "slippery_rate": {
+        "n": 5,
+        "mean": 0.38,
+        "sd": 0.01394433377556795,
+        "values": [
+          0.38333333333333336,
+          0.38333333333333336,
+          0.36666666666666664,
+          0.36666666666666664,
+          0.4
+        ]
+      },
+      "strong": {
+        "n": 5,
+        "mean": 57.2,
+        "sd": 2.7748873851023217,
+        "values": [
+          60,
+          57,
+          54,
+          55,
+          60
+        ]
+      },
+      "success": {
+        "n": 5,
+        "mean": 80.6,
+        "sd": 1.140175425099138,
+        "values": [
+          81,
+          81,
+          79,
+          80,
+          82
+        ]
+      },
+      "aggregate": {
+        "n": 600,
+        "success": 403,
+        "rate": 0.6716666666666666,
+        "probes": 2373,
+        "strong": 286,
+        "strong_success": 42,
+        "cost": 0.7096774193548387,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 403,
+          "abstain": 197
+        },
+        "reasons": {
+          "B 已进入交付区。": 81,
+          "C 已进入交付区。": 172,
+          "A 已进入交付区。": 150,
+          "证据不足，停止递送。": 197
+        }
+      }
+    },
+    "mixed": {
+      "per_seed": [
+        {
+          "seed": 17,
+          "normal": {
+            "n": 60,
+            "success": 58,
+            "rate": 0.9666666666666667,
+            "probes": 187,
+            "strong": 4,
+            "strong_success": 4,
+            "cost": 0.06896551724137931,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 58,
+              "abstain": 2
+            },
+            "reasons": {
+              "B 已进入交付区。": 13,
+              "C 已进入交付区。": 23,
+              "A 已进入交付区。": 22,
+              "证据不足，停止递送。": 2
+            }
+          },
+          "slippery": {
+            "n": 60,
+            "success": 25,
+            "rate": 0.4166666666666667,
+            "probes": 288,
+            "strong": 56,
+            "strong_success": 1,
+            "cost": 2.24,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 25,
+              "abstain": 35
+            },
+            "reasons": {
+              "B 已进入交付区。": 3,
+              "C 已进入交付区。": 11,
+              "A 已进入交付区。": 11,
+              "证据不足，停止递送。": 35
+            }
+          },
+          "total": {
+            "n": 120,
+            "success": 83,
+            "rate": 0.6916666666666667,
+            "probes": 475,
+            "strong": 60,
+            "strong_success": 5,
+            "cost": 0.7228915662650602,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 83,
+              "abstain": 37
+            },
+            "reasons": {
+              "B 已进入交付区。": 16,
+              "C 已进入交付区。": 34,
+              "A 已进入交付区。": 33,
+              "证据不足，停止递送。": 37
+            }
+          }
+        },
+        {
+          "seed": 23,
+          "normal": {
+            "n": 60,
+            "success": 57,
+            "rate": 0.95,
+            "probes": 188,
+            "strong": 6,
+            "strong_success": 5,
+            "cost": 0.10526315789473684,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 57,
+              "abstain": 3
+            },
+            "reasons": {
+              "B 已进入交付区。": 13,
+              "C 已进入交付区。": 23,
+              "A 已进入交付区。": 21,
+              "证据不足，停止递送。": 3
+            }
+          },
+          "slippery": {
+            "n": 60,
+            "success": 29,
+            "rate": 0.48333333333333334,
+            "probes": 284,
+            "strong": 66,
+            "strong_success": 1,
+            "cost": 2.2758620689655173,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 29,
+              "abstain": 31
+            },
+            "reasons": {
+              "B 已进入交付区。": 4,
+              "C 已进入交付区。": 12,
+              "证据不足，停止递送。": 31,
+              "A 已进入交付区。": 13
+            }
+          },
+          "total": {
+            "n": 120,
+            "success": 86,
+            "rate": 0.7166666666666667,
+            "probes": 472,
+            "strong": 72,
+            "strong_success": 6,
+            "cost": 0.8372093023255814,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 86,
+              "abstain": 34
+            },
+            "reasons": {
+              "B 已进入交付区。": 17,
+              "C 已进入交付区。": 35,
+              "A 已进入交付区。": 34,
+              "证据不足，停止递送。": 34
+            }
+          }
+        },
+        {
+          "seed": 42,
+          "normal": {
+            "n": 60,
+            "success": 57,
+            "rate": 0.95,
+            "probes": 188,
+            "strong": 5,
+            "strong_success": 4,
+            "cost": 0.08771929824561403,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 57,
+              "abstain": 3
+            },
+            "reasons": {
+              "B 已进入交付区。": 13,
+              "C 已进入交付区。": 23,
+              "A 已进入交付区。": 21,
+              "证据不足，停止递送。": 3
+            }
+          },
+          "slippery": {
+            "n": 60,
+            "success": 29,
+            "rate": 0.48333333333333334,
+            "probes": 284,
+            "strong": 63,
+            "strong_success": 1,
+            "cost": 2.1724137931034484,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 29,
+              "abstain": 31
+            },
+            "reasons": {
+              "B 已进入交付区。": 4,
+              "C 已进入交付区。": 12,
+              "A 已进入交付区。": 13,
+              "证据不足，停止递送。": 31
+            }
+          },
+          "total": {
+            "n": 120,
+            "success": 86,
+            "rate": 0.7166666666666667,
+            "probes": 472,
+            "strong": 68,
+            "strong_success": 5,
+            "cost": 0.7906976744186046,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 86,
+              "abstain": 34
+            },
+            "reasons": {
+              "B 已进入交付区。": 17,
+              "C 已进入交付区。": 35,
+              "A 已进入交付区。": 34,
+              "证据不足，停止递送。": 34
+            }
+          }
+        },
+        {
+          "seed": 73,
+          "normal": {
+            "n": 60,
+            "success": 56,
+            "rate": 0.9333333333333333,
+            "probes": 190,
+            "strong": 5,
+            "strong_success": 4,
+            "cost": 0.08928571428571429,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 56,
+              "abstain": 4
+            },
+            "reasons": {
+              "B 已进入交付区。": 13,
+              "C 已进入交付区。": 22,
+              "A 已进入交付区。": 21,
+              "证据不足，停止递送。": 4
+            }
+          },
+          "slippery": {
+            "n": 60,
+            "success": 28,
+            "rate": 0.4666666666666667,
+            "probes": 284,
+            "strong": 69,
+            "strong_success": 1,
+            "cost": 2.4642857142857144,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 28,
+              "abstain": 32
+            },
+            "reasons": {
+              "B 已进入交付区。": 4,
+              "C 已进入交付区。": 12,
+              "A 已进入交付区。": 12,
+              "证据不足，停止递送。": 32
+            }
+          },
+          "total": {
+            "n": 120,
+            "success": 84,
+            "rate": 0.7,
+            "probes": 474,
+            "strong": 74,
+            "strong_success": 5,
+            "cost": 0.8809523809523809,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 84,
+              "abstain": 36
+            },
+            "reasons": {
+              "B 已进入交付区。": 17,
+              "C 已进入交付区。": 34,
+              "A 已进入交付区。": 33,
+              "证据不足，停止递送。": 36
+            }
+          }
+        },
+        {
+          "seed": 101,
+          "normal": {
+            "n": 60,
+            "success": 58,
+            "rate": 0.9666666666666667,
+            "probes": 187,
+            "strong": 5,
+            "strong_success": 5,
+            "cost": 0.08620689655172414,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 58,
+              "abstain": 2
+            },
+            "reasons": {
+              "B 已进入交付区。": 13,
+              "C 已进入交付区。": 23,
+              "A 已进入交付区。": 22,
+              "证据不足，停止递送。": 2
+            }
+          },
+          "slippery": {
+            "n": 60,
+            "success": 30,
+            "rate": 0.5,
+            "probes": 282,
+            "strong": 62,
+            "strong_success": 1,
+            "cost": 2.066666666666667,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 30,
+              "abstain": 30
+            },
+            "reasons": {
+              "B 已进入交付区。": 4,
+              "C 已进入交付区。": 13,
+              "A 已进入交付区。": 13,
+              "证据不足，停止递送。": 30
+            }
+          },
+          "total": {
+            "n": 120,
+            "success": 88,
+            "rate": 0.7333333333333333,
+            "probes": 469,
+            "strong": 67,
+            "strong_success": 6,
+            "cost": 0.7613636363636364,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 88,
+              "abstain": 32
+            },
+            "reasons": {
+              "B 已进入交付区。": 17,
+              "C 已进入交付区。": 36,
+              "A 已进入交付区。": 35,
+              "证据不足，停止递送。": 32
+            }
+          }
+        }
+      ],
+      "normal_rate": {
+        "n": 5,
+        "mean": 0.9533333333333334,
+        "sd": 0.013944333775567929,
+        "values": [
+          0.9666666666666667,
+          0.95,
+          0.95,
+          0.9333333333333333,
+          0.9666666666666667
+        ]
+      },
+      "slippery_rate": {
+        "n": 5,
+        "mean": 0.47000000000000003,
+        "sd": 0.0320589734361189,
+        "values": [
+          0.4166666666666667,
+          0.48333333333333334,
+          0.48333333333333334,
+          0.4666666666666667,
+          0.5
+        ]
+      },
+      "strong": {
+        "n": 5,
+        "mean": 68.2,
+        "sd": 5.403702434442518,
+        "values": [
+          60,
+          72,
+          68,
+          74,
+          67
+        ]
+      },
+      "success": {
+        "n": 5,
+        "mean": 85.4,
+        "sd": 1.949358868961793,
+        "values": [
+          83,
+          86,
+          86,
+          84,
+          88
+        ]
+      },
+      "aggregate": {
+        "n": 600,
+        "success": 427,
+        "rate": 0.7116666666666667,
+        "probes": 2362,
+        "strong": 341,
+        "strong_success": 27,
+        "cost": 0.7985948477751756,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 427,
+          "abstain": 173
+        },
+        "reasons": {
+          "B 已进入交付区。": 84,
+          "C 已进入交付区。": 174,
+          "A 已进入交付区。": 169,
+          "证据不足，停止递送。": 173
+        }
+      }
+    },
+    "active": {
+      "normal": {
+        "n": 60,
+        "success": 60,
+        "rate": 1.0,
+        "probes": 180,
+        "strong": 50,
+        "strong_success": 50,
+        "cost": 0.8333333333333334,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 60
+        },
+        "reasons": {
+          "B 已进入交付区。": 14,
+          "C 已进入交付区。": 24,
+          "A 已进入交付区。": 22
+        }
+      },
+      "slippery": {
+        "n": 60,
+        "success": 34,
+        "rate": 0.5666666666666667,
+        "probes": 271,
+        "strong": 116,
+        "strong_success": 41,
+        "cost": 3.411764705882353,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 34,
+          "abstain": 26
+        },
+        "reasons": {
+          "B 已进入交付区。": 6,
+          "C 已进入交付区。": 13,
+          "A 已进入交付区。": 15,
+          "证据不足，停止递送。": 26
+        }
+      },
+      "aggregate": {
+        "n": 120,
+        "success": 94,
+        "rate": 0.7833333333333333,
+        "probes": 451,
+        "strong": 166,
+        "strong_success": 91,
+        "cost": 1.7659574468085106,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 94,
+          "abstain": 26
+        },
+        "reasons": {
+          "B 已进入交付区。": 20,
+          "C 已进入交付区。": 37,
+          "A 已进入交付区。": 37,
+          "证据不足，停止递送。": 26
+        }
+      }
+    },
+    "strongest": {
+      "normal": {
+        "n": 60,
+        "success": 60,
+        "rate": 1.0,
+        "probes": 129,
+        "strong": 129,
+        "strong_success": 129,
+        "cost": 2.15,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 60
+        },
+        "reasons": {
+          "C 已进入交付区。": 24,
+          "B 已进入交付区。": 14,
+          "A 已进入交付区。": 22
+        }
+      },
+      "slippery": {
+        "n": 60,
+        "success": 33,
+        "rate": 0.55,
+        "probes": 222,
+        "strong": 222,
+        "strong_success": 81,
+        "cost": 6.7272727272727275,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 33,
+          "abstain": 27
+        },
+        "reasons": {
+          "B 已进入交付区。": 5,
+          "C 已进入交付区。": 13,
+          "证据不足，停止递送。": 27,
+          "A 已进入交付区。": 15
+        }
+      },
+      "aggregate": {
+        "n": 120,
+        "success": 93,
+        "rate": 0.775,
+        "probes": 351,
+        "strong": 351,
+        "strong_success": 210,
+        "cost": 3.774193548387097,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 93,
+          "abstain": 27
+        },
+        "reasons": {
+          "C 已进入交付区。": 37,
+          "B 已进入交付区。": 19,
+          "A 已进入交付区。": 37,
+          "证据不足，停止递送。": 27
+        }
+      }
+    },
+    "random_grip": {
+      "normal": {
+        "n": 60,
+        "success": 53,
+        "rate": 0.8833333333333333,
+        "probes": 149,
+        "strong": 32,
+        "strong_success": 28,
+        "cost": 0.6037735849056604,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 53,
+          "abstain": 7
+        },
+        "reasons": {
+          "B 已进入交付区。": 13,
+          "C 已进入交付区。": 21,
+          "A 已进入交付区。": 19,
+          "证据不足，停止递送。": 7
+        }
+      },
+      "slippery": {
+        "n": 60,
+        "success": 29,
+        "rate": 0.48333333333333334,
+        "probes": 242,
+        "strong": 60,
+        "strong_success": 13,
+        "cost": 2.0689655172413794,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 29,
+          "abstain": 31
+        },
+        "reasons": {
+          "B 已进入交付区。": 5,
+          "C 已进入交付区。": 12,
+          "A 已进入交付区。": 12,
+          "证据不足，停止递送。": 31
+        }
+      },
+      "aggregate": {
+        "n": 120,
+        "success": 82,
+        "rate": 0.6833333333333333,
+        "probes": 391,
+        "strong": 92,
+        "strong_success": 41,
+        "cost": 1.1219512195121952,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 82,
+          "abstain": 38
+        },
+        "reasons": {
+          "B 已进入交付区。": 18,
+          "C 已进入交付区。": 33,
+          "A 已进入交付区。": 31,
+          "证据不足，停止递送。": 38
+        }
+      }
+    }
+  },
+  "push": {
+    "heldout": {
+      "success": {
+        "n": 5,
+        "mean": 236.8,
+        "sd": 1.0954451150103321,
+        "values": [
+          235,
+          237,
+          237,
+          237,
+          238
+        ]
+      },
+      "mean_return": {
+        "n": 5,
+        "mean": 1.878208,
+        "sd": 0.014855211880010273,
+        "values": [
+          1.85654,
+          1.88466,
+          1.87304,
+          1.88012,
+          1.89668
+        ]
+      },
+      "unsafe": {
+        "n": 5,
+        "mean": 0,
+        "sd": 0.0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "n": 240
+    },
+    "random_heldout": {
+      "n": 240,
+      "success": 214,
+      "unsafe": 0,
+      "mean_return": 1.6790785,
+      "choices": [
+        2,
+        2,
+        1,
+        2,
+        4,
+        1,
+        4,
+        3,
+        2,
+        3,
+        0,
+        2,
+        1,
+        0,
+        0,
+        3,
+        2,
+        4,
+        2,
+        4,
+        1,
+        2,
+        1,
+        1,
+        1,
+        3,
+        4,
+        2,
+        4,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        4,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        3,
+        1,
+        0,
+        4,
+        4,
+        2,
+        3,
+        4,
+        2,
+        4,
+        4,
+        2,
+        2,
+        2,
+        4,
+        2,
+        0,
+        1,
+        1,
+        2,
+        3,
+        3,
+        0,
+        2,
+        1,
+        3,
+        4,
+        1,
+        1,
+        1,
+        4,
+        4,
+        3,
+        4,
+        3,
+        1,
+        3,
+        0,
+        1,
+        2,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        0,
+        4,
+        2,
+        1,
+        3,
+        0,
+        0,
+        3,
+        0,
+        3,
+        1,
+        3,
+        1,
+        3,
+        3,
+        3,
+        0,
+        1,
+        3,
+        4,
+        2,
+        4,
+        0,
+        0,
+        4,
+        2,
+        1,
+        0,
+        3,
+        0,
+        3,
+        2,
+        4,
+        2,
+        0,
+        4,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        0,
+        0,
+        3,
+        4,
+        2,
+        0,
+        3,
+        4,
+        1,
+        3,
+        3,
+        4,
+        1,
+        3,
+        0,
+        0,
+        2,
+        4,
+        2,
+        1,
+        1,
+        0,
+        1,
+        1,
+        3,
+        4,
+        4,
+        0,
+        1,
+        3,
+        0,
+        4,
+        1,
+        3,
+        4,
+        0,
+        1,
+        3,
+        4,
+        1,
+        3,
+        3,
+        4,
+        1,
+        1,
+        3,
+        0,
+        1,
+        2,
+        3,
+        1,
+        4,
+        3,
+        2,
+        1,
+        2,
+        0,
+        1,
+        3,
+        1,
+        3,
+        0,
+        2,
+        0,
+        3,
+        4,
+        3,
+        4,
+        0,
+        1,
+        3,
+        2,
+        3,
+        1,
+        1,
+        0,
+        0,
+        1,
+        4,
+        0,
+        2,
+        1,
+        4,
+        4,
+        4,
+        0,
+        3,
+        0,
+        2,
+        2,
+        0,
+        2,
+        0,
+        1,
+        3,
+        0,
+        1,
+        0,
+        0,
+        4,
+        1,
+        3,
+        3,
+        1,
+        0,
+        1,
+        0,
+        3,
+        1,
+        4
+      ],
+      "seeds": [
+        21000960,
+        21000961,
+        21000962,
+        21000963,
+        21000964,
+        21000965,
+        21000966,
+        21000967,
+        21000968,
+        21000969,
+        21000970,
+        21000971,
+        21000972,
+        21000973,
+        21000974,
+        21000975,
+        21000976,
+        21000977,
+        21000978,
+        21000979,
+        21000980,
+        21000981,
+        21000982,
+        21000983,
+        21000984,
+        21000985,
+        21000986,
+        21000987,
+        21000988,
+        21000989,
+        21000990,
+        21000991,
+        21000992,
+        21000993,
+        21000994,
+        21000995,
+        21000996,
+        21000997,
+        21000998,
+        21000999,
+        21001000,
+        21001001,
+        21001002,
+        21001003,
+        21001004,
+        21001005,
+        21001006,
+        21001007,
+        21001008,
+        21001009,
+        21001010,
+        21001011,
+        21001012,
+        21001013,
+        21001014,
+        21001015,
+        21001016,
+        21001017,
+        21001018,
+        21001019,
+        21001020,
+        21001021,
+        21001022,
+        21001023,
+        21001024,
+        21001025,
+        21001026,
+        21001027,
+        21001028,
+        21001029,
+        21001030,
+        21001031,
+        21001032,
+        21001033,
+        21001034,
+        21001035,
+        21001036,
+        21001037,
+        21001038,
+        21001039,
+        21001040,
+        21001041,
+        21001042,
+        21001043,
+        21001044,
+        21001045,
+        21001046,
+        21001047,
+        21001048,
+        21001049,
+        21001050,
+        21001051,
+        21001052,
+        21001053,
+        21001054,
+        21001055,
+        21001056,
+        21001057,
+        21001058,
+        21001059,
+        21001060,
+        21001061,
+        21001062,
+        21001063,
+        21001064,
+        21001065,
+        21001066,
+        21001067,
+        21001068,
+        21001069,
+        21001070,
+        21001071,
+        21001072,
+        21001073,
+        21001074,
+        21001075,
+        21001076,
+        21001077,
+        21001078,
+        21001079,
+        21001080,
+        21001081,
+        21001082,
+        21001083,
+        21001084,
+        21001085,
+        21001086,
+        21001087,
+        21001088,
+        21001089,
+        21001090,
+        21001091,
+        21001092,
+        21001093,
+        21001094,
+        21001095,
+        21001096,
+        21001097,
+        21001098,
+        21001099,
+        21001100,
+        21001101,
+        21001102,
+        21001103,
+        21001104,
+        21001105,
+        21001106,
+        21001107,
+        21001108,
+        21001109,
+        21001110,
+        21001111,
+        21001112,
+        21001113,
+        21001114,
+        21001115,
+        21001116,
+        21001117,
+        21001118,
+        21001119,
+        21001120,
+        21001121,
+        21001122,
+        21001123,
+        21001124,
+        21001125,
+        21001126,
+        21001127,
+        21001128,
+        21001129,
+        21001130,
+        21001131,
+        21001132,
+        21001133,
+        21001134,
+        21001135,
+        21001136,
+        21001137,
+        21001138,
+        21001139,
+        21001140,
+        21001141,
+        21001142,
+        21001143,
+        21001144,
+        21001145,
+        21001146,
+        21001147,
+        21001148,
+        21001149,
+        21001150,
+        21001151,
+        21001152,
+        21001153,
+        21001154,
+        21001155,
+        21001156,
+        21001157,
+        21001158,
+        21001159,
+        21001160,
+        21001161,
+        21001162,
+        21001163,
+        21001164,
+        21001165,
+        21001166,
+        21001167,
+        21001168,
+        21001169,
+        21001170,
+        21001171,
+        21001172,
+        21001173,
+        21001174,
+        21001175,
+        21001176,
+        21001177,
+        21001178,
+        21001179,
+        21001180,
+        21001181,
+        21001182,
+        21001183,
+        21001184,
+        21001185,
+        21001186,
+        21001187,
+        21001188,
+        21001189,
+        21001190,
+        21001191,
+        21001192,
+        21001193,
+        21001194,
+        21001195,
+        21001196,
+        21001197,
+        21001198,
+        21001199
+      ],
+      "collateral_ge8": 0
+    },
+    "random_full": {
+      "random": {
+        "n": 160,
+        "success": 135,
+        "unsafe": 0,
+        "mean_return": 1.578604875,
+        "collateral_ge8": 2
+      },
+      "rule": {
+        "n": 160,
+        "success": 158,
+        "unsafe": 0,
+        "mean_return": 1.8929186875,
+        "collateral_ge8": 0
+      }
+    },
+    "drag_seeded": {
+      "per_seed": [
+        {
+          "seed": 17,
+          "n": 120,
+          "success": 109,
+          "rate": 0.9083333333333333,
+          "probes": 482,
+          "strong": 17,
+          "strong_success": 15,
+          "cost": 0.1559633027522936,
+          "pushes": 34,
+          "cleared": 29,
+          "outcomes": {
+            "delivered": 109,
+            "abstain": 11
+          },
+          "reasons": {
+            "B 已进入交付区。": 33,
+            "A 已进入交付区。": 43,
+            "证据不足，停止递送。": 8,
+            "C 已进入交付区。": 33,
+            "未找到可行的清障路径或已达到清障上限，本轮停止。": 3
+          }
+        },
+        {
+          "seed": 23,
+          "n": 120,
+          "success": 111,
+          "rate": 0.925,
+          "probes": 483,
+          "strong": 17,
+          "strong_success": 16,
+          "cost": 0.15315315315315314,
+          "pushes": 37,
+          "cleared": 30,
+          "outcomes": {
+            "delivered": 111,
+            "abstain": 9
+          },
+          "reasons": {
+            "B 已进入交付区。": 34,
+            "A 已进入交付区。": 43,
+            "证据不足，停止递送。": 7,
+            "C 已进入交付区。": 34,
+            "未找到可行的清障路径或已达到清障上限，本轮停止。": 2
+          }
+        },
+        {
+          "seed": 42,
+          "n": 120,
+          "success": 110,
+          "rate": 0.9166666666666666,
+          "probes": 481,
+          "strong": 16,
+          "strong_success": 15,
+          "cost": 0.14545454545454545,
+          "pushes": 37,
+          "cleared": 31,
+          "outcomes": {
+            "delivered": 110,
+            "abstain": 10
+          },
+          "reasons": {
+            "B 已进入交付区。": 34,
+            "证据不足，停止递送。": 8,
+            "A 已进入交付区。": 42,
+            "C 已进入交付区。": 34,
+            "未找到可行的清障路径或已达到清障上限，本轮停止。": 2
+          }
+        },
+        {
+          "seed": 73,
+          "n": 120,
+          "success": 111,
+          "rate": 0.925,
+          "probes": 481,
+          "strong": 17,
+          "strong_success": 16,
+          "cost": 0.15315315315315314,
+          "pushes": 35,
+          "cleared": 29,
+          "outcomes": {
+            "delivered": 111,
+            "abstain": 9
+          },
+          "reasons": {
+            "B 已进入交付区。": 34,
+            "证据不足，停止递送。": 7,
+            "A 已进入交付区。": 43,
+            "C 已进入交付区。": 34,
+            "未找到可行的清障路径或已达到清障上限，本轮停止。": 2
+          }
+        },
+        {
+          "seed": 101,
+          "n": 120,
+          "success": 110,
+          "rate": 0.9166666666666666,
+          "probes": 482,
+          "strong": 17,
+          "strong_success": 15,
+          "cost": 0.15454545454545454,
+          "pushes": 37,
+          "cleared": 30,
+          "outcomes": {
+            "delivered": 110,
+            "abstain": 10
+          },
+          "reasons": {
+            "B 已进入交付区。": 33,
+            "证据不足，停止递送。": 8,
+            "A 已进入交付区。": 43,
+            "C 已进入交付区。": 34,
+            "未找到可行的清障路径或已达到清障上限，本轮停止。": 2
+          }
+        }
+      ],
+      "rate": {
+        "n": 5,
+        "mean": 0.9183333333333333,
+        "sd": 0.006972166887783991,
+        "values": [
+          0.9083333333333333,
+          0.925,
+          0.9166666666666666,
+          0.925,
+          0.9166666666666666
+        ]
+      }
+    }
+  },
+  "probe": {
+    "no_height": {
+      "cold": {
+        "n": 6,
+        "success": 0,
+        "rate": 0.0,
+        "probes": 20,
+        "strong": 2,
+        "strong_success": 0,
+        "cost": null,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "abstain": 6
+        },
+        "reasons": {
+          "三个样本均未确认达到目标。": 6
+        }
+      },
+      "repeat": {
+        "n": 6,
+        "success": 1,
+        "rate": 0.16666666666666666,
+        "probes": 18,
+        "strong": 3,
+        "strong_success": 2,
+        "cost": 3.0,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "abstain": 5,
+          "delivered": 1
+        },
+        "reasons": {
+          "三个样本均未确认达到目标。": 5,
+          "A 已进入交付区。": 1
+        }
+      },
+      "changed": {
+        "n": 6,
+        "success": 2,
+        "rate": 0.3333333333333333,
+        "probes": 19,
+        "strong": 5,
+        "strong_success": 3,
+        "cost": 2.5,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "abstain": 4,
+          "delivered": 2
+        },
+        "reasons": {
+          "三个样本均未确认达到目标。": 4,
+          "C 已进入交付区。": 2
+        }
+      }
+    },
+    "no_prior": {
+      "cold": {
+        "n": 6,
+        "success": 6,
+        "rate": 1.0,
+        "probes": 18,
+        "strong": 6,
+        "strong_success": 6,
+        "cost": 1.0,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 6
+        },
+        "reasons": {
+          "B 已进入交付区。": 2,
+          "C 已进入交付区。": 2,
+          "A 已进入交付区。": 2
+        }
+      },
+      "repeat": {
+        "n": 6,
+        "success": 6,
+        "rate": 1.0,
+        "probes": 18,
+        "strong": 6,
+        "strong_success": 6,
+        "cost": 1.0,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 6
+        },
+        "reasons": {
+          "B 已进入交付区。": 2,
+          "C 已进入交付区。": 2,
+          "A 已进入交付区。": 2
+        }
+      },
+      "changed": {
+        "n": 6,
+        "success": 6,
+        "rate": 1.0,
+        "probes": 18,
+        "strong": 6,
+        "strong_success": 6,
+        "cost": 1.0,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 6
+        },
+        "reasons": {
+          "A 已进入交付区。": 2,
+          "B 已进入交付区。": 2,
+          "C 已进入交付区。": 2
+        }
+      }
+    },
+    "no_retry": {
+      "cold": {
+        "n": 6,
+        "success": 0,
+        "rate": 0.0,
+        "probes": 18,
+        "strong": 0,
+        "strong_success": 0,
+        "cost": null,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "abstain": 6
+        },
+        "reasons": {
+          "证据不足，停止递送。": 6
+        }
+      },
+      "repeat": {
+        "n": 6,
+        "success": 6,
+        "rate": 1.0,
+        "probes": 6,
+        "strong": 6,
+        "strong_success": 6,
+        "cost": 1.0,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 6
+        },
+        "reasons": {
+          "C 已进入交付区。": 2,
+          "B 已进入交付区。": 2,
+          "A 已进入交付区。": 2
+        }
+      },
+      "changed": {
+        "n": 6,
+        "success": 1,
+        "rate": 0.16666666666666666,
+        "probes": 17,
+        "strong": 8,
+        "strong_success": 2,
+        "cost": 8.0,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "abstain": 5,
+          "delivered": 1
+        },
+        "reasons": {
+          "证据不足，停止递送。": 5,
+          "C 已进入交付区。": 1
+        }
+      }
+    }
+  },
+  "drag": {
+    "no_push": {
+      "fresh": {
+        "n": 120,
+        "success": 100,
+        "rate": 0.8333333333333334,
+        "probes": 454,
+        "strong": 13,
+        "strong_success": 11,
+        "cost": 0.13,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 100,
+          "abstain": 20
+        },
+        "reasons": {
+          "B 已进入交付区。": 32,
+          "证据不足，停止递送。": 6,
+          "A 已进入交付区。": 38,
+          "C 已进入交付区。": 30,
+          "未找到可行的清障路径或已达到清障上限，本轮停止。": 14
+        },
+        "wilson": [
+          0.7565471860673773,
+          0.8894400363201539
+        ]
+      },
+      "original_replay": {
+        "n": 40,
+        "success": 30,
+        "rate": 0.75,
+        "probes": 145,
+        "strong": 8,
+        "strong_success": 7,
+        "cost": 0.26666666666666666,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 30,
+          "abstain": 10
+        },
+        "reasons": {
+          "B 已进入交付区。": 8,
+          "C 已进入交付区。": 11,
+          "未找到可行的清障路径或已达到清障上限，本轮停止。": 6,
+          "证据不足，停止递送。": 4,
+          "A 已进入交付区。": 11
+        }
+      }
+    },
+    "rule": {
+      "fresh": {
+        "n": 120,
+        "success": 111,
+        "rate": 0.925,
+        "probes": 484,
+        "strong": 16,
+        "strong_success": 15,
+        "cost": 0.14414414414414414,
+        "pushes": 32,
+        "cleared": 30,
+        "outcomes": {
+          "delivered": 111,
+          "abstain": 9
+        },
+        "reasons": {
+          "B 已进入交付区。": 34,
+          "证据不足，停止递送。": 7,
+          "A 已进入交付区。": 43,
+          "C 已进入交付区。": 34,
+          "未找到可行的清障路径或已达到清障上限，本轮停止。": 2
+        },
+        "wilson": [
+          0.8635908239400624,
+          0.9600428846040397
+        ]
+      },
+      "original_replay": {
+        "n": 40,
+        "success": 34,
+        "rate": 0.85,
+        "probes": 153,
+        "strong": 6,
+        "strong_success": 5,
+        "cost": 0.17647058823529413,
+        "pushes": 15,
+        "cleared": 13,
+        "outcomes": {
+          "delivered": 34,
+          "abstain": 6
+        },
+        "reasons": {
+          "C 已进入交付区。": 12,
+          "B 已进入交付区。": 9,
+          "证据不足，停止递送。": 6,
+          "A 已进入交付区。": 13
+        }
+      }
+    },
+    "network": {
+      "fresh": {
+        "n": 120,
+        "success": 109,
+        "rate": 0.9083333333333333,
+        "probes": 482,
+        "strong": 17,
+        "strong_success": 15,
+        "cost": 0.1559633027522936,
+        "pushes": 34,
+        "cleared": 29,
+        "outcomes": {
+          "delivered": 109,
+          "abstain": 11
+        },
+        "reasons": {
+          "B 已进入交付区。": 33,
+          "证据不足，停止递送。": 8,
+          "A 已进入交付区。": 43,
+          "C 已进入交付区。": 33,
+          "未找到可行的清障路径或已达到清障上限，本轮停止。": 3
+        },
+        "wilson": [
+          0.843291530273291,
+          0.9480428171514347
+        ]
+      },
+      "original_replay": {
+        "n": 40,
+        "success": 36,
+        "rate": 0.9,
+        "probes": 150,
+        "strong": 6,
+        "strong_success": 5,
+        "cost": 0.16666666666666666,
+        "pushes": 17,
+        "cleared": 13,
+        "outcomes": {
+          "delivered": 36,
+          "abstain": 4
+        },
+        "reasons": {
+          "C 已进入交付区。": 13,
+          "B 已进入交付区。": 9,
+          "证据不足，停止递送。": 4,
+          "A 已进入交付区。": 14
+        }
+      }
+    },
+    "random_push": {
+      "fresh": {
+        "n": 120,
+        "success": 109,
+        "rate": 0.9083333333333333,
+        "probes": 479,
+        "strong": 15,
+        "strong_success": 13,
+        "cost": 0.13761467889908258,
+        "pushes": 38,
+        "cleared": 29,
+        "outcomes": {
+          "delivered": 109,
+          "abstain": 11
+        },
+        "reasons": {
+          "B 已进入交付区。": 33,
+          "证据不足，停止递送。": 9,
+          "A 已进入交付区。": 42,
+          "C 已进入交付区。": 34,
+          "未找到可行的清障路径或已达到清障上限，本轮停止。": 2
+        },
+        "wilson": [
+          0.843291530273291,
+          0.9480428171514347
+        ]
+      },
+      "original_replay": {
+        "n": 40,
+        "success": 36,
+        "rate": 0.9,
+        "probes": 151,
+        "strong": 7,
+        "strong_success": 6,
+        "cost": 0.19444444444444445,
+        "pushes": 18,
+        "cleared": 14,
+        "outcomes": {
+          "delivered": 36,
+          "abstain": 4
+        },
+        "reasons": {
+          "C 已进入交付区。": 13,
+          "B 已进入交付区。": 9,
+          "证据不足，停止递送。": 4,
+          "A 已进入交付区。": 14
+        }
+      },
+      "original_other": {
+        "scatter": {
+          "n": 40,
+          "success": 35,
+          "rate": 0.875,
+          "probes": 111,
+          "strong": 4,
+          "strong_success": 4,
+          "cost": 0.11428571428571428,
+          "pushes": 0,
+          "cleared": 0,
+          "outcomes": {
+            "delivered": 35,
+            "abstain": 5
+          },
+          "reasons": {
+            "C 已进入交付区。": 15,
+            "证据不足，停止递送。": 5,
+            "B 已进入交付区。": 8,
+            "A 已进入交付区。": 12
+          }
+        },
+        "clutter": {
+          "n": 40,
+          "success": 35,
+          "rate": 0.875,
+          "probes": 114,
+          "strong": 5,
+          "strong_success": 4,
+          "cost": 0.14285714285714285,
+          "pushes": 0,
+          "cleared": 0,
+          "outcomes": {
+            "delivered": 35,
+            "abstain": 5
+          },
+          "reasons": {
+            "C 已进入交付区。": 14,
+            "证据不足，停止递送。": 5,
+            "B 已进入交付区。": 8,
+            "A 已进入交付区。": 13
+          }
+        }
+      }
+    },
+    "test": [
+      {
+        "a": "no_push",
+        "b": "rule",
+        "n": 120,
+        "a_only": 0,
+        "b_only": 11,
+        "delta": 0.09166666666666666,
+        "p": 0.0009765625,
+        "p_holm": 0.0029296875
+      },
+      {
+        "a": "no_push",
+        "b": "network",
+        "n": 120,
+        "a_only": 0,
+        "b_only": 9,
+        "delta": 0.075,
+        "p": 0.00390625,
+        "p_holm": 0.0078125
+      },
+      {
+        "a": "rule",
+        "b": "network",
+        "n": 120,
+        "a_only": 2,
+        "b_only": 0,
+        "delta": -0.016666666666666666,
+        "p": 0.5,
+        "p_holm": 0.5
+      }
+    ],
+    "all_pairs": [
+      {
+        "a": "no_push",
+        "b": "rule",
+        "n": 120,
+        "a_only": 0,
+        "b_only": 11,
+        "delta": 0.09166666666666666,
+        "p": 0.0009765625,
+        "p_holm": 0.005859375
+      },
+      {
+        "a": "no_push",
+        "b": "network",
+        "n": 120,
+        "a_only": 0,
+        "b_only": 9,
+        "delta": 0.075,
+        "p": 0.00390625,
+        "p_holm": 0.01953125
+      },
+      {
+        "a": "no_push",
+        "b": "random_push",
+        "n": 120,
+        "a_only": 1,
+        "b_only": 10,
+        "delta": 0.075,
+        "p": 0.01171875,
+        "p_holm": 0.046875
+      },
+      {
+        "a": "rule",
+        "b": "network",
+        "n": 120,
+        "a_only": 2,
+        "b_only": 0,
+        "delta": -0.016666666666666666,
+        "p": 0.5,
+        "p_holm": 1
+      },
+      {
+        "a": "rule",
+        "b": "random_push",
+        "n": 120,
+        "a_only": 2,
+        "b_only": 0,
+        "delta": -0.016666666666666666,
+        "p": 0.5,
+        "p_holm": 1
+      },
+      {
+        "a": "network",
+        "b": "random_push",
+        "n": 120,
+        "a_only": 1,
+        "b_only": 1,
+        "delta": 0.0,
+        "p": 1.0,
+        "p_holm": 1
+      }
+    ]
+  },
+  "sensitivity": {
+    "weight": [
+      {
+        "value": 0.1,
+        "n": 120,
+        "success": 94,
+        "rate": 0.7833333333333333,
+        "probes": 451,
+        "strong": 166,
+        "strong_success": 91,
+        "cost": 1.7659574468085106,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 94,
+          "abstain": 26
+        },
+        "reasons": {
+          "B 已进入交付区。": 20,
+          "C 已进入交付区。": 37,
+          "A 已进入交付区。": 37,
+          "证据不足，停止递送。": 26
+        }
+      },
+      {
+        "value": 0.24,
+        "n": 120,
+        "success": 94,
+        "rate": 0.7833333333333333,
+        "probes": 451,
+        "strong": 166,
+        "strong_success": 91,
+        "cost": 1.7659574468085106,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 94,
+          "abstain": 26
+        },
+        "reasons": {
+          "B 已进入交付区。": 20,
+          "C 已进入交付区。": 37,
+          "A 已进入交付区。": 37,
+          "证据不足，停止递送。": 26
+        }
+      },
+      {
+        "value": 0.4,
+        "n": 120,
+        "success": 94,
+        "rate": 0.7833333333333333,
+        "probes": 451,
+        "strong": 166,
+        "strong_success": 91,
+        "cost": 1.7659574468085106,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 94,
+          "abstain": 26
+        },
+        "reasons": {
+          "C 已进入交付区。": 37,
+          "A 已进入交付区。": 37,
+          "B 已进入交付区。": 20,
+          "证据不足，停止递送。": 26
+        }
+      }
+    ],
+    "lift": [
+      {
+        "value": 18,
+        "n": 120,
+        "success": 89,
+        "rate": 0.7416666666666667,
+        "probes": 465,
+        "strong": 176,
+        "strong_success": 87,
+        "cost": 1.9775280898876404,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 89,
+          "abstain": 31
+        },
+        "reasons": {
+          "B 已进入交付区。": 19,
+          "C 已进入交付区。": 35,
+          "A 已进入交付区。": 35,
+          "证据不足，停止递送。": 31
+        }
+      },
+      {
+        "value": 22,
+        "n": 120,
+        "success": 94,
+        "rate": 0.7833333333333333,
+        "probes": 451,
+        "strong": 166,
+        "strong_success": 91,
+        "cost": 1.7659574468085106,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 94,
+          "abstain": 26
+        },
+        "reasons": {
+          "B 已进入交付区。": 20,
+          "C 已进入交付区。": 37,
+          "A 已进入交付区。": 37,
+          "证据不足，停止递送。": 26
+        }
+      },
+      {
+        "value": 26,
+        "n": 120,
+        "success": 100,
+        "rate": 0.8333333333333334,
+        "probes": 421,
+        "strong": 146,
+        "strong_success": 96,
+        "cost": 1.46,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 100,
+          "abstain": 20
+        },
+        "reasons": {
+          "C 已进入交付区。": 40,
+          "B 已进入交付区。": 23,
+          "A 已进入交付区。": 37,
+          "证据不足，停止递送。": 20
+        }
+      }
+    ],
+    "height": [
+      {
+        "value": 7,
+        "n": 120,
+        "success": 98,
+        "rate": 0.8166666666666667,
+        "probes": 429,
+        "strong": 150,
+        "strong_success": 94,
+        "cost": 1.530612244897959,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 98,
+          "abstain": 22
+        },
+        "reasons": {
+          "B 已进入交付区。": 22,
+          "C 已进入交付区。": 38,
+          "A 已进入交付区。": 38,
+          "证据不足，停止递送。": 22
+        }
+      },
+      {
+        "value": 10,
+        "n": 120,
+        "success": 94,
+        "rate": 0.7833333333333333,
+        "probes": 451,
+        "strong": 166,
+        "strong_success": 91,
+        "cost": 1.7659574468085106,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 94,
+          "abstain": 26
+        },
+        "reasons": {
+          "B 已进入交付区。": 20,
+          "C 已进入交付区。": 37,
+          "A 已进入交付区。": 37,
+          "证据不足，停止递送。": 26
+        }
+      },
+      {
+        "value": 13,
+        "n": 120,
+        "success": 89,
+        "rate": 0.7416666666666667,
+        "probes": 468,
+        "strong": 175,
+        "strong_success": 86,
+        "cost": 1.9662921348314606,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 89,
+          "abstain": 31
+        },
+        "reasons": {
+          "B 已进入交付区。": 18,
+          "C 已进入交付区。": 36,
+          "A 已进入交付区。": 35,
+          "证据不足，停止递送。": 31
+        }
+      }
+    ],
+    "force": [
+      {
+        "value": 0.25,
+        "n": 120,
+        "success": 94,
+        "rate": 0.7833333333333333,
+        "probes": 451,
+        "strong": 166,
+        "strong_success": 91,
+        "cost": 1.7659574468085106,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 94,
+          "abstain": 26
+        },
+        "reasons": {
+          "C 已进入交付区。": 37,
+          "B 已进入交付区。": 20,
+          "A 已进入交付区。": 37,
+          "证据不足，停止递送。": 26
+        }
+      },
+      {
+        "value": 0.35,
+        "n": 120,
+        "success": 94,
+        "rate": 0.7833333333333333,
+        "probes": 451,
+        "strong": 166,
+        "strong_success": 91,
+        "cost": 1.7659574468085106,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 94,
+          "abstain": 26
+        },
+        "reasons": {
+          "B 已进入交付区。": 20,
+          "C 已进入交付区。": 37,
+          "A 已进入交付区。": 37,
+          "证据不足，停止递送。": 26
+        }
+      },
+      {
+        "value": 0.45,
+        "n": 120,
+        "success": 94,
+        "rate": 0.7833333333333333,
+        "probes": 451,
+        "strong": 166,
+        "strong_success": 91,
+        "cost": 1.7659574468085106,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 94,
+          "abstain": 26
+        },
+        "reasons": {
+          "C 已进入交付区。": 37,
+          "B 已进入交付区。": 20,
+          "A 已进入交付区。": 37,
+          "证据不足，停止递送。": 26
+        }
+      }
+    ],
+    "risk_threshold": [
+      {
+        "value": 0.1,
+        "n": 120,
+        "success": 110,
+        "rate": 0.9166666666666666,
+        "probes": 486,
+        "strong": 16,
+        "strong_success": 15,
+        "cost": 0.14545454545454545,
+        "pushes": 34,
+        "cleared": 32,
+        "outcomes": {
+          "delivered": 110,
+          "abstain": 10
+        },
+        "reasons": {
+          "B 已进入交付区。": 34,
+          "证据不足，停止递送。": 8,
+          "A 已进入交付区。": 42,
+          "C 已进入交付区。": 34,
+          "未找到可行的清障路径或已达到清障上限，本轮停止。": 2
+        }
+      },
+      {
+        "value": 0.175,
+        "n": 120,
+        "success": 111,
+        "rate": 0.925,
+        "probes": 484,
+        "strong": 16,
+        "strong_success": 15,
+        "cost": 0.14414414414414414,
+        "pushes": 32,
+        "cleared": 30,
+        "outcomes": {
+          "delivered": 111,
+          "abstain": 9
+        },
+        "reasons": {
+          "B 已进入交付区。": 34,
+          "证据不足，停止递送。": 7,
+          "A 已进入交付区。": 43,
+          "C 已进入交付区。": 34,
+          "未找到可行的清障路径或已达到清障上限，本轮停止。": 2
+        }
+      },
+      {
+        "value": 0.25,
+        "n": 120,
+        "success": 111,
+        "rate": 0.925,
+        "probes": 484,
+        "strong": 16,
+        "strong_success": 15,
+        "cost": 0.14414414414414414,
+        "pushes": 32,
+        "cleared": 30,
+        "outcomes": {
+          "delivered": 111,
+          "abstain": 9
+        },
+        "reasons": {
+          "B 已进入交付区。": 34,
+          "证据不足，停止递送。": 7,
+          "A 已进入交付区。": 43,
+          "C 已进入交付区。": 34,
+          "未找到可行的清障路径或已达到清障上限，本轮停止。": 2
+        }
+      }
+    ],
+    "weight_repeated": [
+      {
+        "value": 0.1,
+        "n": 18,
+        "success": 18,
+        "rate": 1.0,
+        "probes": 43,
+        "strong": 24,
+        "strong_success": 24,
+        "cost": 1.3333333333333333,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 18
+        },
+        "reasons": {
+          "B 已进入交付区。": 6,
+          "A 已进入交付区。": 6,
+          "C 已进入交付区。": 6
+        },
+        "cases": {
+          "cold": {
+            "n": 6,
+            "success": 6,
+            "rate": 1.0,
+            "probes": 18,
+            "strong": 6,
+            "strong_success": 6,
+            "cost": 1.0,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 6
+            },
+            "reasons": {
+              "B 已进入交付区。": 2,
+              "A 已进入交付区。": 2,
+              "C 已进入交付区。": 2
+            }
+          },
+          "repeat": {
+            "n": 6,
+            "success": 6,
+            "rate": 1.0,
+            "probes": 6,
+            "strong": 6,
+            "strong_success": 6,
+            "cost": 1.0,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 6
+            },
+            "reasons": {
+              "B 已进入交付区。": 2,
+              "A 已进入交付区。": 2,
+              "C 已进入交付区。": 2
+            }
+          },
+          "changed": {
+            "n": 6,
+            "success": 6,
+            "rate": 1.0,
+            "probes": 19,
+            "strong": 12,
+            "strong_success": 12,
+            "cost": 2.0,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 6
+            },
+            "reasons": {
+              "A 已进入交付区。": 2,
+              "C 已进入交付区。": 2,
+              "B 已进入交付区。": 2
+            }
+          }
+        }
+      },
+      {
+        "value": 0.24,
+        "n": 18,
+        "success": 18,
+        "rate": 1.0,
+        "probes": 43,
+        "strong": 24,
+        "strong_success": 24,
+        "cost": 1.3333333333333333,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 18
+        },
+        "reasons": {
+          "B 已进入交付区。": 6,
+          "A 已进入交付区。": 6,
+          "C 已进入交付区。": 6
+        },
+        "cases": {
+          "cold": {
+            "n": 6,
+            "success": 6,
+            "rate": 1.0,
+            "probes": 18,
+            "strong": 6,
+            "strong_success": 6,
+            "cost": 1.0,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 6
+            },
+            "reasons": {
+              "B 已进入交付区。": 2,
+              "C 已进入交付区。": 2,
+              "A 已进入交付区。": 2
+            }
+          },
+          "repeat": {
+            "n": 6,
+            "success": 6,
+            "rate": 1.0,
+            "probes": 6,
+            "strong": 6,
+            "strong_success": 6,
+            "cost": 1.0,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 6
+            },
+            "reasons": {
+              "B 已进入交付区。": 2,
+              "C 已进入交付区。": 2,
+              "A 已进入交付区。": 2
+            }
+          },
+          "changed": {
+            "n": 6,
+            "success": 6,
+            "rate": 1.0,
+            "probes": 19,
+            "strong": 12,
+            "strong_success": 12,
+            "cost": 2.0,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 6
+            },
+            "reasons": {
+              "A 已进入交付区。": 2,
+              "B 已进入交付区。": 2,
+              "C 已进入交付区。": 2
+            }
+          }
+        }
+      },
+      {
+        "value": 0.4,
+        "n": 18,
+        "success": 18,
+        "rate": 1.0,
+        "probes": 50,
+        "strong": 24,
+        "strong_success": 24,
+        "cost": 1.3333333333333333,
+        "pushes": 0,
+        "cleared": 0,
+        "outcomes": {
+          "delivered": 18
+        },
+        "reasons": {
+          "C 已进入交付区。": 6,
+          "B 已进入交付区。": 6,
+          "A 已进入交付区。": 6
+        },
+        "cases": {
+          "cold": {
+            "n": 6,
+            "success": 6,
+            "rate": 1.0,
+            "probes": 18,
+            "strong": 6,
+            "strong_success": 6,
+            "cost": 1.0,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 6
+            },
+            "reasons": {
+              "C 已进入交付区。": 2,
+              "B 已进入交付区。": 2,
+              "A 已进入交付区。": 2
+            }
+          },
+          "repeat": {
+            "n": 6,
+            "success": 6,
+            "rate": 1.0,
+            "probes": 10,
+            "strong": 6,
+            "strong_success": 6,
+            "cost": 1.0,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 6
+            },
+            "reasons": {
+              "C 已进入交付区。": 2,
+              "B 已进入交付区。": 2,
+              "A 已进入交付区。": 2
+            }
+          },
+          "changed": {
+            "n": 6,
+            "success": 6,
+            "rate": 1.0,
+            "probes": 22,
+            "strong": 12,
+            "strong_success": 12,
+            "cost": 2.0,
+            "pushes": 0,
+            "cleared": 0,
+            "outcomes": {
+              "delivered": 6
+            },
+            "reasons": {
+              "B 已进入交付区。": 2,
+              "A 已进入交付区。": 2,
+              "C 已进入交付区。": 2
+            }
+          }
+        }
+      }
+    ]
+  },
+  "failure": {
+    "n": 144,
+    "matched": 144,
+    "groups": {
+      "normal": {
+        "n": 11,
+        "partial": 0,
+        "slip": 10,
+        "pose_change": 0,
+        "unclassified": 1
+      },
+      "slippery": {
+        "n": 133,
+        "partial": 0,
+        "slip": 107,
+        "pose_change": 0,
+        "unclassified": 26
+      }
+    },
+    "records": [
+      {
+        "k": 8,
+        "regime": "normal",
+        "strategy": "imitation",
+        "seed": 9800008,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.23731489509546877,
+        "max_normal_force_n": 9.126681695219016,
+        "max_tangential_speed_mm_s": 70.94079143453077
+      },
+      {
+        "k": 26,
+        "regime": "normal",
+        "strategy": "imitation",
+        "seed": 9800026,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.10519870500743142,
+        "max_normal_force_n": 13.591194520787965,
+        "max_tangential_speed_mm_s": 32.08033485825165
+      },
+      {
+        "k": 4,
+        "regime": "normal",
+        "strategy": "imitation",
+        "seed": 9800004,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.1535573488813645,
+        "max_normal_force_n": 9.90811972012171,
+        "max_tangential_speed_mm_s": 33.99670592212786
+      },
+      {
+        "k": 6,
+        "regime": "normal",
+        "strategy": "imitation",
+        "seed": 9800006,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.0637073873205146,
+        "max_normal_force_n": 12.968263373028222,
+        "max_tangential_speed_mm_s": 39.879756712720635
+      },
+      {
+        "k": 68,
+        "regime": "normal",
+        "strategy": "risk",
+        "seed": 9800008,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.23731489509546877,
+        "max_normal_force_n": 9.126681695219016,
+        "max_tangential_speed_mm_s": 70.94079143453077
+      },
+      {
+        "k": 86,
+        "regime": "normal",
+        "strategy": "risk",
+        "seed": 9800026,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.10298921722466525,
+        "max_normal_force_n": 21.21210436434845,
+        "max_tangential_speed_mm_s": 37.97919799231606
+      },
+      {
+        "k": 28,
+        "regime": "normal",
+        "strategy": "imitation",
+        "seed": 9800028,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.08233523301076415,
+        "max_normal_force_n": 7.280843618437604,
+        "max_tangential_speed_mm_s": 34.53138858164886
+      },
+      {
+        "k": 36,
+        "regime": "normal",
+        "strategy": "imitation",
+        "seed": 9800036,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.14249093654738879,
+        "max_normal_force_n": 7.573928615227247,
+        "max_tangential_speed_mm_s": 35.367213541286745
+      },
+      {
+        "k": 148,
+        "regime": "normal",
+        "strategy": "learned",
+        "seed": 9800028,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.08233523301076415,
+        "max_normal_force_n": 7.280843618437604,
+        "max_tangential_speed_mm_s": 34.53138858164886
+      },
+      {
+        "k": 156,
+        "regime": "normal",
+        "strategy": "learned",
+        "seed": 9800036,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.11138423431259174,
+        "max_normal_force_n": 13.052601380273394,
+        "max_tangential_speed_mm_s": 36.45409572946848
+      },
+      {
+        "k": 128,
+        "regime": "normal",
+        "strategy": "learned",
+        "seed": 9800008,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.23731489509546877,
+        "max_normal_force_n": 9.126681695219016,
+        "max_tangential_speed_mm_s": 70.94079143453077
+      },
+      {
+        "k": 240,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800000,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.08035184140432754,
+        "max_normal_force_n": 20.712534396934508,
+        "max_tangential_speed_mm_s": 74.08766580772351
+      },
+      {
+        "k": 244,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800004,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.1967579067375303,
+        "max_normal_force_n": 10.260073228304346,
+        "max_tangential_speed_mm_s": 69.95130426571275
+      },
+      {
+        "k": 248,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800008,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.16971228959330256,
+        "max_normal_force_n": 21.16957531464896,
+        "max_tangential_speed_mm_s": 34.01674300330434
+      },
+      {
+        "k": 249,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800009,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.1149686203766276,
+        "max_normal_force_n": 9.407454292453602,
+        "max_tangential_speed_mm_s": 50.396562205984836
+      },
+      {
+        "k": 246,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800006,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.12266301581259204,
+        "max_normal_force_n": 20.9240379690578,
+        "max_tangential_speed_mm_s": 35.9434140977576
+      },
+      {
+        "k": 242,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800002,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.19904476710081595,
+        "max_normal_force_n": 21.22928143475972,
+        "max_tangential_speed_mm_s": 73.80427692180744
+      },
+      {
+        "k": 250,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800010,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.2562476731461908,
+        "max_normal_force_n": 20.604081658932536,
+        "max_tangential_speed_mm_s": 76.28151452120946
+      },
+      {
+        "k": 252,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800012,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.08542437760041535,
+        "max_normal_force_n": 21.11495025597835,
+        "max_tangential_speed_mm_s": 83.46523681816117
+      },
+      {
+        "k": 255,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800015,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.2609230632705406,
+        "max_normal_force_n": 8.756396693578756,
+        "max_tangential_speed_mm_s": 49.44620595585368
+      },
+      {
+        "k": 253,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800013,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.10700068960338273,
+        "max_normal_force_n": 11.17336131216701,
+        "max_tangential_speed_mm_s": 45.63127354685069
+      },
+      {
+        "k": 254,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800014,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.30534465357026525,
+        "max_normal_force_n": 21.393979135458082,
+        "max_tangential_speed_mm_s": 101.32506908053745
+      },
+      {
+        "k": 256,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800016,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.19624019471720103,
+        "max_normal_force_n": 21.365930677789116,
+        "max_tangential_speed_mm_s": 52.56449809511102
+      },
+      {
+        "k": 258,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800018,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.15519891758793491,
+        "max_normal_force_n": 8.16129134455355,
+        "max_tangential_speed_mm_s": 41.34032363763931
+      },
+      {
+        "k": 262,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800022,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.09799755421869626,
+        "max_normal_force_n": 20.19133201962586,
+        "max_tangential_speed_mm_s": 77.90947690734863
+      },
+      {
+        "k": 260,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800020,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.1759254962392417,
+        "max_normal_force_n": 20.700026751813432,
+        "max_tangential_speed_mm_s": 63.08274793679426
+      },
+      {
+        "k": 264,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800024,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.12441489221742569,
+        "max_normal_force_n": 20.943444029774973,
+        "max_tangential_speed_mm_s": 38.26662572779592
+      },
+      {
+        "k": 266,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800026,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.173018861163852,
+        "max_normal_force_n": 21.58314062443134,
+        "max_tangential_speed_mm_s": 36.71382337028943
+      },
+      {
+        "k": 274,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800034,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.24500144035759483,
+        "max_normal_force_n": 14.163308444231454,
+        "max_tangential_speed_mm_s": 73.65629692474647
+      },
+      {
+        "k": 270,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800030,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.21567460395374374,
+        "max_normal_force_n": 20.863585949285152,
+        "max_tangential_speed_mm_s": 37.1221547215513
+      },
+      {
+        "k": 268,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800028,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.12118593557454933,
+        "max_normal_force_n": 20.30958107433859,
+        "max_tangential_speed_mm_s": 69.60388406214669
+      },
+      {
+        "k": 272,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800032,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.1577477774454718,
+        "max_normal_force_n": 20.67385664855631,
+        "max_tangential_speed_mm_s": 80.84601125681644
+      },
+      {
+        "k": 275,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800035,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 1.4834327864304464,
+        "max_normal_force_n": 10.026041696396295,
+        "max_tangential_speed_mm_s": 52.2252049567892
+      },
+      {
+        "k": 276,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800036,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.0950137205492111,
+        "max_normal_force_n": 7.524784256724169,
+        "max_tangential_speed_mm_s": 79.87069502398401
+      },
+      {
+        "k": 278,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800038,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.1435618119852953,
+        "max_normal_force_n": 13.531563413780265,
+        "max_tangential_speed_mm_s": 49.274952416299904
+      },
+      {
+        "k": 277,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800037,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.09375168750020246,
+        "max_normal_force_n": 9.072639479364717,
+        "max_tangential_speed_mm_s": 53.053204504758725
+      },
+      {
+        "k": 282,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800042,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.227794792491555,
+        "max_normal_force_n": 21.696837116616017,
+        "max_tangential_speed_mm_s": 84.88850388025162
+      },
+      {
+        "k": 280,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800040,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.18209483541952828,
+        "max_normal_force_n": 21.363992984544662,
+        "max_tangential_speed_mm_s": 44.94222603771105
+      },
+      {
+        "k": 284,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800044,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.11774412381864051,
+        "max_normal_force_n": 20.743617742307,
+        "max_tangential_speed_mm_s": 35.43723976904287
+      },
+      {
+        "k": 286,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800046,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.2541412155086544,
+        "max_normal_force_n": 20.24049960962138,
+        "max_tangential_speed_mm_s": 87.3570054108684
+      },
+      {
+        "k": 288,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800048,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.13470309534399655,
+        "max_normal_force_n": 20.318160721076847,
+        "max_tangential_speed_mm_s": 60.97508670208356
+      },
+      {
+        "k": 290,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800050,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.21672092324992673,
+        "max_normal_force_n": 21.095391470474148,
+        "max_tangential_speed_mm_s": 84.91678276750665
+      },
+      {
+        "k": 287,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800047,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.5005842095678292,
+        "max_normal_force_n": 11.921823894572041,
+        "max_tangential_speed_mm_s": 46.50450106978975
+      },
+      {
+        "k": 292,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800052,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.19172373325310202,
+        "max_normal_force_n": 21.39759006209752,
+        "max_tangential_speed_mm_s": 32.6788214846904
+      },
+      {
+        "k": 294,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800054,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.1868554649116287,
+        "max_normal_force_n": 21.35080008105168,
+        "max_tangential_speed_mm_s": 65.32468119405138
+      },
+      {
+        "k": 291,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800051,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.08031131978306894,
+        "max_normal_force_n": 9.21820511319968,
+        "max_tangential_speed_mm_s": 60.23473463502088
+      },
+      {
+        "k": 296,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800056,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.15199060702519526,
+        "max_normal_force_n": 13.1134568464689,
+        "max_tangential_speed_mm_s": 55.1989375641882
+      },
+      {
+        "k": 295,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800055,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.09651814035311405,
+        "max_normal_force_n": 10.495809750162461,
+        "max_tangential_speed_mm_s": 56.96284886601305
+      },
+      {
+        "k": 298,
+        "regime": "slippery",
+        "strategy": "imitation",
+        "seed": 9800058,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.2007705363559393,
+        "max_normal_force_n": 21.102897714182383,
+        "max_tangential_speed_mm_s": 99.54095044882152
+      },
+      {
+        "k": 302,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800002,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.1990447754578193,
+        "max_normal_force_n": 21.229281435720015,
+        "max_tangential_speed_mm_s": 73.80427688708953
+      },
+      {
+        "k": 306,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800006,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.12266301581259204,
+        "max_normal_force_n": 20.9240379690578,
+        "max_tangential_speed_mm_s": 35.9434140977576
+      },
+      {
+        "k": 300,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800000,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.08035184140432754,
+        "max_normal_force_n": 20.712534396934508,
+        "max_tangential_speed_mm_s": 74.08766580772351
+      },
+      {
+        "k": 308,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800008,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.16971228959330256,
+        "max_normal_force_n": 21.16957531464896,
+        "max_tangential_speed_mm_s": 34.01674300330434
+      },
+      {
+        "k": 304,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800004,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.14497557624915383,
+        "max_normal_force_n": 20.488339246215407,
+        "max_tangential_speed_mm_s": 49.728892419895885
+      },
+      {
+        "k": 312,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800012,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.08542437760041535,
+        "max_normal_force_n": 21.11495025597835,
+        "max_tangential_speed_mm_s": 83.46523681816117
+      },
+      {
+        "k": 310,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800010,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.256247671217531,
+        "max_normal_force_n": 20.60408165890672,
+        "max_tangential_speed_mm_s": 76.28151451525797
+      },
+      {
+        "k": 313,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800013,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.10700068960338273,
+        "max_normal_force_n": 11.17336131216701,
+        "max_tangential_speed_mm_s": 45.63127354685069
+      },
+      {
+        "k": 316,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800016,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.19624019471720103,
+        "max_normal_force_n": 21.365930677789116,
+        "max_tangential_speed_mm_s": 52.56449809511102
+      },
+      {
+        "k": 315,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800015,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.2609230632705406,
+        "max_normal_force_n": 8.756396693578756,
+        "max_tangential_speed_mm_s": 49.44620595585368
+      },
+      {
+        "k": 318,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800018,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.22930492259526852,
+        "max_normal_force_n": 21.432850129076392,
+        "max_tangential_speed_mm_s": 76.77136540369274
+      },
+      {
+        "k": 314,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800014,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.3053446537612443,
+        "max_normal_force_n": 21.39397913582921,
+        "max_tangential_speed_mm_s": 101.32506906111523
+      },
+      {
+        "k": 320,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800020,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.1759254962392417,
+        "max_normal_force_n": 20.700026751813432,
+        "max_tangential_speed_mm_s": 63.08274793679426
+      },
+      {
+        "k": 324,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800024,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.12441489186589404,
+        "max_normal_force_n": 20.943444029642116,
+        "max_tangential_speed_mm_s": 38.26662571052663
+      },
+      {
+        "k": 322,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800022,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.11863872715933901,
+        "max_normal_force_n": 20.19018513579948,
+        "max_tangential_speed_mm_s": 77.34120829900081
+      },
+      {
+        "k": 328,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800028,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.12118593557454933,
+        "max_normal_force_n": 20.30958107433859,
+        "max_tangential_speed_mm_s": 69.60388406214669
+      },
+      {
+        "k": 330,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800030,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.21567460395374374,
+        "max_normal_force_n": 20.863585949285152,
+        "max_tangential_speed_mm_s": 37.1221547215513
+      },
+      {
+        "k": 326,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800026,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.173018861163852,
+        "max_normal_force_n": 21.58314062443134,
+        "max_tangential_speed_mm_s": 36.71382337028943
+      },
+      {
+        "k": 334,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800034,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.21905803828731393,
+        "max_normal_force_n": 21.72563025199978,
+        "max_tangential_speed_mm_s": 47.169414830733
+      },
+      {
+        "k": 337,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800037,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.09375168750020246,
+        "max_normal_force_n": 9.072639479364717,
+        "max_tangential_speed_mm_s": 53.053204504758725
+      },
+      {
+        "k": 332,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800032,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.15774777739926324,
+        "max_normal_force_n": 20.67385664855632,
+        "max_tangential_speed_mm_s": 80.84601125682666
+      },
+      {
+        "k": 335,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800035,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 1.4834327864304464,
+        "max_normal_force_n": 10.026041696396295,
+        "max_tangential_speed_mm_s": 52.2252049567892
+      },
+      {
+        "k": 336,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800036,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.18676976718072477,
+        "max_normal_force_n": 20.68219338825454,
+        "max_tangential_speed_mm_s": 104.52182256961127
+      },
+      {
+        "k": 338,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800038,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.15597784811570448,
+        "max_normal_force_n": 21.238129398797053,
+        "max_tangential_speed_mm_s": 56.33134131757473
+      },
+      {
+        "k": 342,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800042,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.227794792491555,
+        "max_normal_force_n": 21.696837116616017,
+        "max_tangential_speed_mm_s": 84.88850388025162
+      },
+      {
+        "k": 344,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800044,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.11774412381864051,
+        "max_normal_force_n": 20.743617742307,
+        "max_tangential_speed_mm_s": 35.43723976904287
+      },
+      {
+        "k": 340,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800040,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.18209483541952828,
+        "max_normal_force_n": 21.363992984544662,
+        "max_tangential_speed_mm_s": 44.94222603771105
+      },
+      {
+        "k": 347,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800047,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.5005842095678292,
+        "max_normal_force_n": 11.921823894572041,
+        "max_tangential_speed_mm_s": 46.50450106978975
+      },
+      {
+        "k": 346,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800046,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.2541412155086544,
+        "max_normal_force_n": 20.24049960962138,
+        "max_tangential_speed_mm_s": 87.3570054108684
+      },
+      {
+        "k": 350,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800050,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.21672092324992673,
+        "max_normal_force_n": 21.095391470474148,
+        "max_tangential_speed_mm_s": 84.91678276750665
+      },
+      {
+        "k": 351,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800051,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.08031131978306894,
+        "max_normal_force_n": 9.21820511319968,
+        "max_tangential_speed_mm_s": 60.23473463502088
+      },
+      {
+        "k": 348,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800048,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.13470309534399655,
+        "max_normal_force_n": 20.318160721076847,
+        "max_tangential_speed_mm_s": 60.97508670208356
+      },
+      {
+        "k": 352,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800052,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.19172373330632975,
+        "max_normal_force_n": 21.397590062095674,
+        "max_tangential_speed_mm_s": 32.67882148493189
+      },
+      {
+        "k": 355,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800055,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.09651814035311405,
+        "max_normal_force_n": 10.495809750162461,
+        "max_tangential_speed_mm_s": 56.96284886601305
+      },
+      {
+        "k": 354,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800054,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.1868554649116287,
+        "max_normal_force_n": 21.35080008105168,
+        "max_tangential_speed_mm_s": 65.32468119405138
+      },
+      {
+        "k": 356,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800056,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.1465230664226091,
+        "max_normal_force_n": 20.836076651453226,
+        "max_tangential_speed_mm_s": 43.78933206648072
+      },
+      {
+        "k": 358,
+        "regime": "slippery",
+        "strategy": "risk",
+        "seed": 9800058,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.2007705363559393,
+        "max_normal_force_n": 21.102897714182383,
+        "max_tangential_speed_mm_s": 99.54095044882152
+      },
+      {
+        "k": 360,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800000,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.07440478298568778,
+        "max_normal_force_n": 20.71252717405078,
+        "max_tangential_speed_mm_s": 75.41199421009927
+      },
+      {
+        "k": 362,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800002,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.1990447754578193,
+        "max_normal_force_n": 21.229281435720015,
+        "max_tangential_speed_mm_s": 73.80427688708953
+      },
+      {
+        "k": 364,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800004,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.14497557621898613,
+        "max_normal_force_n": 20.48833924621784,
+        "max_tangential_speed_mm_s": 49.72889241963586
+      },
+      {
+        "k": 366,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800006,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.12266301581259204,
+        "max_normal_force_n": 20.9240379690578,
+        "max_tangential_speed_mm_s": 35.9434140977576
+      },
+      {
+        "k": 368,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800008,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.16971228959330256,
+        "max_normal_force_n": 21.16957531464896,
+        "max_tangential_speed_mm_s": 34.01674300330434
+      },
+      {
+        "k": 372,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800012,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.08542437760041535,
+        "max_normal_force_n": 21.11495025597835,
+        "max_tangential_speed_mm_s": 83.46523681816117
+      },
+      {
+        "k": 373,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800013,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.10700068960338273,
+        "max_normal_force_n": 11.17336131216701,
+        "max_tangential_speed_mm_s": 45.63127354685069
+      },
+      {
+        "k": 370,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800010,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.2562476711265028,
+        "max_normal_force_n": 20.604081658905372,
+        "max_tangential_speed_mm_s": 76.28151451475469
+      },
+      {
+        "k": 376,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800016,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.19624019471720103,
+        "max_normal_force_n": 21.365930677789116,
+        "max_tangential_speed_mm_s": 52.56449809511102
+      },
+      {
+        "k": 374,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800014,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.30534465269176175,
+        "max_normal_force_n": 21.393979133866797,
+        "max_tangential_speed_mm_s": 101.32506916398646
+      },
+      {
+        "k": 378,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800018,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.16012553156825146,
+        "max_normal_force_n": 13.495218983492286,
+        "max_tangential_speed_mm_s": 53.526684476024414
+      },
+      {
+        "k": 380,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800020,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.1759254969187593,
+        "max_normal_force_n": 20.70002675929851,
+        "max_tangential_speed_mm_s": 63.08274748302065
+      },
+      {
+        "k": 386,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800026,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.17301886113857398,
+        "max_normal_force_n": 21.58314062443189,
+        "max_tangential_speed_mm_s": 36.71382337025418
+      },
+      {
+        "k": 384,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800024,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.12441489192448264,
+        "max_normal_force_n": 20.943444029647196,
+        "max_tangential_speed_mm_s": 38.26662571123592
+      },
+      {
+        "k": 382,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800022,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.09799755421869626,
+        "max_normal_force_n": 20.19133201962586,
+        "max_tangential_speed_mm_s": 77.90947690734863
+      },
+      {
+        "k": 388,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800028,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.15742901551968622,
+        "max_normal_force_n": 20.408350011765847,
+        "max_tangential_speed_mm_s": 95.25145320936946
+      },
+      {
+        "k": 390,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800030,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.21567460397402236,
+        "max_normal_force_n": 20.863585949285202,
+        "max_tangential_speed_mm_s": 37.12215472149927
+      },
+      {
+        "k": 392,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800032,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.1577477774454718,
+        "max_normal_force_n": 20.67385664855631,
+        "max_tangential_speed_mm_s": 80.84601125681644
+      },
+      {
+        "k": 394,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800034,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.21905803828731393,
+        "max_normal_force_n": 21.72563025199978,
+        "max_tangential_speed_mm_s": 47.169414830733
+      },
+      {
+        "k": 396,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800036,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.20663033956849877,
+        "max_normal_force_n": 13.323239879094398,
+        "max_tangential_speed_mm_s": 39.487031993513085
+      },
+      {
+        "k": 398,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800038,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.15597784811570448,
+        "max_normal_force_n": 21.238129398797053,
+        "max_tangential_speed_mm_s": 56.33134131757473
+      },
+      {
+        "k": 402,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800042,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.22779479234435773,
+        "max_normal_force_n": 21.69683711663531,
+        "max_tangential_speed_mm_s": 84.88850390884096
+      },
+      {
+        "k": 400,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800040,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.18209483541952828,
+        "max_normal_force_n": 21.363992984544662,
+        "max_tangential_speed_mm_s": 44.94222603771105
+      },
+      {
+        "k": 404,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800044,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.11774412381864051,
+        "max_normal_force_n": 20.743617742307,
+        "max_tangential_speed_mm_s": 35.43723976904287
+      },
+      {
+        "k": 407,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800047,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.5005842095678292,
+        "max_normal_force_n": 11.921823894572041,
+        "max_tangential_speed_mm_s": 46.50450106978975
+      },
+      {
+        "k": 408,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800048,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.13470309534399655,
+        "max_normal_force_n": 20.318160721076847,
+        "max_tangential_speed_mm_s": 60.97508670208356
+      },
+      {
+        "k": 406,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800046,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.2541412155086544,
+        "max_normal_force_n": 20.24049960962138,
+        "max_tangential_speed_mm_s": 87.3570054108684
+      },
+      {
+        "k": 412,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800052,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.19172373325310202,
+        "max_normal_force_n": 21.39759006209757,
+        "max_tangential_speed_mm_s": 32.67882148467039
+      },
+      {
+        "k": 410,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800050,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.21672092324992673,
+        "max_normal_force_n": 21.095391470474148,
+        "max_tangential_speed_mm_s": 84.91678276750665
+      },
+      {
+        "k": 416,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800056,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.1465230664226091,
+        "max_normal_force_n": 20.836076651453226,
+        "max_tangential_speed_mm_s": 43.78933206648072
+      },
+      {
+        "k": 414,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800054,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.1868554649116287,
+        "max_normal_force_n": 21.35080008105168,
+        "max_tangential_speed_mm_s": 65.32468119405138
+      },
+      {
+        "k": 420,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800000,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.07440478298568778,
+        "max_normal_force_n": 20.71252717405078,
+        "max_tangential_speed_mm_s": 75.41199421009927
+      },
+      {
+        "k": 418,
+        "regime": "slippery",
+        "strategy": "learned",
+        "seed": 9800058,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.2007705363559393,
+        "max_normal_force_n": 21.102897714182383,
+        "max_tangential_speed_mm_s": 99.54095044882152
+      },
+      {
+        "k": 422,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800002,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.1990447754578193,
+        "max_normal_force_n": 21.229281435720015,
+        "max_tangential_speed_mm_s": 73.80427688708953
+      },
+      {
+        "k": 424,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800004,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.14497557617876256,
+        "max_normal_force_n": 20.488339246217997,
+        "max_tangential_speed_mm_s": 49.72889241951687
+      },
+      {
+        "k": 426,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800006,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.09565624474083775,
+        "max_normal_force_n": 20.559280272619624,
+        "max_tangential_speed_mm_s": 55.28314941267458
+      },
+      {
+        "k": 430,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800010,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.2562476711265028,
+        "max_normal_force_n": 20.604081658905372,
+        "max_tangential_speed_mm_s": 76.28151451475469
+      },
+      {
+        "k": 428,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800008,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.16971228959330256,
+        "max_normal_force_n": 21.16957531464896,
+        "max_tangential_speed_mm_s": 34.01674300330434
+      },
+      {
+        "k": 432,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800012,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.08542437760041535,
+        "max_normal_force_n": 21.11495025597835,
+        "max_tangential_speed_mm_s": 83.46523681816117
+      },
+      {
+        "k": 434,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800014,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.30534465269176175,
+        "max_normal_force_n": 21.393979133866797,
+        "max_tangential_speed_mm_s": 101.32506916398646
+      },
+      {
+        "k": 436,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800016,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.19624019494749864,
+        "max_normal_force_n": 21.365930678152637,
+        "max_tangential_speed_mm_s": 52.56449807383224
+      },
+      {
+        "k": 442,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800022,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.09799836831602989,
+        "max_normal_force_n": 20.191332019684886,
+        "max_tangential_speed_mm_s": 77.90947859702439
+      },
+      {
+        "k": 444,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800024,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.12441489186589404,
+        "max_normal_force_n": 20.943444029642116,
+        "max_tangential_speed_mm_s": 38.26662571052663
+      },
+      {
+        "k": 446,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800026,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.173018861163852,
+        "max_normal_force_n": 21.583140624461866,
+        "max_tangential_speed_mm_s": 36.71382337025821
+      },
+      {
+        "k": 448,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800028,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.15742901551968622,
+        "max_normal_force_n": 20.408350011765847,
+        "max_tangential_speed_mm_s": 95.25145320936946
+      },
+      {
+        "k": 450,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800030,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.21567460397402236,
+        "max_normal_force_n": 20.863585949285202,
+        "max_tangential_speed_mm_s": 37.12215472149927
+      },
+      {
+        "k": 452,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800032,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.15774777739926324,
+        "max_normal_force_n": 20.67385664855632,
+        "max_tangential_speed_mm_s": 80.84601125682666
+      },
+      {
+        "k": 454,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800034,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.21905803828731393,
+        "max_normal_force_n": 21.72563025199978,
+        "max_tangential_speed_mm_s": 47.169414830733
+      },
+      {
+        "k": 456,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800036,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.18676976718072477,
+        "max_normal_force_n": 20.68219338825454,
+        "max_tangential_speed_mm_s": 104.52182256961127
+      },
+      {
+        "k": 460,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800040,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.18209483541952828,
+        "max_normal_force_n": 21.363992984544662,
+        "max_tangential_speed_mm_s": 44.94222603771105
+      },
+      {
+        "k": 462,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800042,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.22779479247235537,
+        "max_normal_force_n": 21.696837116616642,
+        "max_tangential_speed_mm_s": 84.88850388327198
+      },
+      {
+        "k": 464,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800044,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.11774412381864051,
+        "max_normal_force_n": 20.743617742307,
+        "max_tangential_speed_mm_s": 35.43723976904287
+      },
+      {
+        "k": 466,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800046,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.2541412155086544,
+        "max_normal_force_n": 20.24049960962138,
+        "max_tangential_speed_mm_s": 87.3570054108684
+      },
+      {
+        "k": 470,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800050,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.21672092324992673,
+        "max_normal_force_n": 21.095391470474148,
+        "max_tangential_speed_mm_s": 84.91678276750665
+      },
+      {
+        "k": 472,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800052,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.19172373325310202,
+        "max_normal_force_n": 21.39759006209757,
+        "max_tangential_speed_mm_s": 32.67882148467039
+      },
+      {
+        "k": 474,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800054,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.1868554649116287,
+        "max_normal_force_n": 21.35080008105168,
+        "max_tangential_speed_mm_s": 65.32468119405138
+      },
+      {
+        "k": 476,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800056,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": true,
+        "pose_change": false,
+        "rotation_deg": 0.1465230664226091,
+        "max_normal_force_n": 20.836076651453226,
+        "max_tangential_speed_mm_s": 43.78933206648072
+      },
+      {
+        "k": 478,
+        "regime": "slippery",
+        "strategy": "active",
+        "seed": 9800058,
+        "matched": true,
+        "tail_frames": 6,
+        "partial": false,
+        "slip": false,
+        "pose_change": false,
+        "rotation_deg": 0.2007705363559393,
+        "max_normal_force_n": 21.102897714182383,
+        "max_tangential_speed_mm_s": 99.54095044882152
+      }
+    ]
+  },
+  "dual": {
+    "demo_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "rmse_mm": 0.1888522835712169,
+    "n": 24,
+    "success": {
+      "raw": 14,
+      "basis_only": 14,
+      "relative_only": 24,
+      "combined": 24,
+      "raw_aligned": 14
+    }
+  }
+}

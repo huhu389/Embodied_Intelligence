@@ -1,0 +1,10 @@
+﻿family,a,b,n,a_only,b_only,delta,p,p_holm
+test,no_push,rule,120,0,11,0.09166666666666666,0.0009765625,0.0029296875
+test,no_push,network,120,0,9,0.075,0.00390625,0.0078125
+test,rule,network,120,2,0,-0.016666666666666666,0.5,0.5
+all_pairs,no_push,rule,120,0,11,0.09166666666666666,0.0009765625,0.005859375
+all_pairs,no_push,network,120,0,9,0.075,0.00390625,0.01953125
+all_pairs,no_push,random_push,120,1,10,0.075,0.01171875,0.046875
+all_pairs,rule,network,120,2,0,-0.016666666666666666,0.5,1
+all_pairs,rule,random_push,120,2,0,-0.016666666666666666,0.5,1
+all_pairs,network,random_push,120,1,1,0.0,1.0,1

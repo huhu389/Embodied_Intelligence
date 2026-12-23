@@ -1,0 +1,10 @@
+﻿variant,case,n,success,rate,probes
+no_height,cold,6,0,0.0,20
+no_height,repeat,6,1,0.16666666666666666,18
+no_height,changed,6,2,0.3333333333333333,19
+no_prior,cold,6,6,1.0,18
+no_prior,repeat,6,6,1.0,18
+no_prior,changed,6,6,1.0,18
+no_retry,cold,6,0,0.0,18
+no_retry,repeat,6,6,1.0,6
+no_retry,changed,6,1,0.16666666666666666,17
