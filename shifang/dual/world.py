@@ -188,6 +188,16 @@ class DualWorld:
         ):
             self.damage = True
 
+    upper_limit = UPPER
+    lower_limit = LOWER
+    travel_limit = 0.008
+    control = staticmethod(control)
+
+    def reachable(self, poses):
+        return poses[1, 0] - poses[0, 0] >= 0.14 and all(
+            dist(p[:2], (sign * BASE, 0.4)) <= 0.754 for p, sign in zip(poses, (-1, 1))
+        )
+
     def step(self, target):
         target = np.asarray(target, dtype=float)
         if target.shape not in ((2, 4), (2, 5)) or not np.isfinite(target).all():
@@ -195,10 +205,10 @@ class DualWorld:
         angle = target[:, 4] if target.shape[1] == 5 else self.yaw
         turn = np.clip(np.clip(angle, -np.pi, np.pi) - self.yaw, -0.09, 0.09)
         target = target[:, :4]
-        target = np.clip(target, LOWER, UPPER)
+        target = np.clip(target, self.lower_limit, self.upper_limit)
         delta = target - self.pose
         delta[:, :2] *= np.minimum(
-            1, 0.008 / np.linalg.norm(delta[:, :2], axis=1).clip(1e-9)
+            1, self.travel_limit / np.linalg.norm(delta[:, :2], axis=1).clip(1e-9)
         )[:, None]
         delta[:, 2] = np.clip(delta[:, 2], -0.006, 0.006)
         speed = 0.006 if self.task else 0.003
@@ -206,13 +216,11 @@ class DualWorld:
         new = self.pose + delta
         limited = False
         # Reserve space for both wrist housings even at different heights.
-        if new[1, 0] - new[0, 0] < 0.14 or any(
-            dist(p[:2], (sign * BASE, 0.4)) > 0.754 for p, sign in zip(new, (-1, 1))
-        ):
+        if not self.reachable(new):
             new[:, :2] = self.pose[:, :2]
             limited = True
         for f in (0.25, 0.5, 0.75, 1):
-            self.d.ctrl[:] = control(
+            self.d.ctrl[:] = self.control(
                 self.pose + (new - self.pose) * f, self.yaw + turn * f
             )
             mj.mj_step(self.model, self.d, nstep=5)

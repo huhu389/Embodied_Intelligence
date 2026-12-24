@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾方研究室 · 警用装备库</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/duty/duty.css">
+<link rel="stylesheet" href="/static/duty/equipment.css">
+<header><div class="wrap bar"><a href="/dual" class="brand"><svg viewBox="0 0 36 32"><path d="M1 25 10 7h6L7 25zm10 0L20 7h6l-9 18z"/></svg>拾方研究室</a>
+<nav><strong>警用装备库</strong><a href="/dual">双臂实验</a><a href="/intake">警务交接</a><a href="/duty">三维警务台</a><a href="/training">载荷训练</a></nav>
+<span>本地仿真　/　虚构人员</span></div></header>
+<main class="wrap" id="gear">
+<div class="bar intro"><div><small>EQUIPMENT ROOM　 /　 01</small><h1>警用装备借还管理</h1></div>
+<div class="bar stats"><div>装备总数<b id="total">—</b></div><div>在库可领<b id="ready">—</b></div><div>已领用<b id="loaned">—</b></div><div>已还待入库<b id="stored">—</b></div><div id="reservedBox" hidden>出库中<b id="reserved">—</b></div></div>
+<button id="export">导出登记记录 ↓</button></div>
+<div class="workspace">
+<section class="stage">
+<div class="bar strip"><b id="phase">连接仿真</b><span id="axes"></span><div class="bar"><button id="overview" hidden>返回全景</button><button id="tags">标注</button><button id="above">俯视</button><button id="side">斜视</button><button id="rackView">层架</button></div></div>
+<div class="dispatch">
+<select id="strategy" aria-label="推障与调度策略">
+<option value="learned">装备模型 · 联动升降</option>
+<option value="learned_staged">装备模型 · 分段升降</option>
+<option value="rule_height">强规则 · 自适应高度</option>
+<option value="rule_tuned">强规则 · 调优并行</option>
+<option value="rule_route">强规则 · 连续并行</option>
+<option value="rule_fast">强规则 · 快速并行</option>
+<option value="rule_parallel">强规则 · 并行</option>
+<option value="rule">强规则 · 串行</option>
+</select>
+<button id="compare">对照实测</button>
+<div id="leftArm">左臂　待机</div><div id="rightArm">右臂　待机</div></div>
+<div id="view" aria-label="双臂全周装备库及归还台"></div>
+<div class="timebar"><span>仿真用时 <b id="simTime">0 s</b></span><span>双臂同时作业 <b id="overlapTime">0 s</b></span><span>计算用时 <b id="cpuTime">0 s</b></span><span>最小腕距 <b id="wristGap">—</b></span></div>
+<div id="policy"></div>
+<div class="bar challenge"><button id="challenge">开启压力场景</button><button id="impact" title="降低台面装备的摩擦系数，每件装备在提起后追加一次横向冲量">低摩擦撞击</button><span id="scenario"></span><span id="feedback"></span></div><div class="bar foot"><span>运行时拖动施力 · 空闲时滚轮调高</span><div class="bar"><button id="orbit">环形摆放</button><button id="shuffle">打散摆放</button><button id="pause" disabled>暂停</button></div></div>
+</section>
+<aside>
+<section class="panel">
+<div class="tabs"><button id="returnTab" class="chosen">装备归还</button><button id="issueTab">申请领用</button></div>
+<div id="returns">
+<div class="bar section"><h2>归还台 <small id="waiting"></small></h2><button class="link" id="drop">＋ 放回装备</button></div>
+<div id="queue"></div>
+<div class="hint">点条码添加或移除橙色遮挡块，点高度设置堆叠。启动分拣后自动移障、复扫、归位。运行时可拖动台面装备施加外力。</div>
+<button class="primary wide" id="receive">自动分拣、扫码归位</button>
+</div>
+<form id="issue" hidden>
+<div class="pair"><label>警号<input name="badge" maxlength="24" placeholder="例如 P103" required></label><label>姓名<input name="officer" maxlength="24" placeholder="模拟姓名" required></label></div>
+<label>所属单位<input name="unit" maxlength="24" placeholder="例如 巡逻三组" required></label>
+<div id="counts"></div>
+<button class="primary wide">申请并取出装备</button></form>
+<div id="message" role="status"></div><div id="error" role="alert" hidden></div>
+<button hidden id="recover">恢复到最后核验位置</button>
+</section>
+<section class="panel" id="scanCard"><div class="bar"><h2>腕部读码器</h2><small>EAN-8　/　仿真</small></div>
+<div class="bar read"><canvas id="barcode" width="324" height="120"></canvas><div id="readout"></div></div></section>
+</aside>
+</div>
+<section class="panel inventory">
+<div class="bar toolbar"><div class="tabs"><button id="stock" class="chosen">实时库存</button><button id="loans">民警借还记录</button><button id="events">操作日志</button></div>
+<input id="search" type="search" placeholder="搜索条码、品名、警号或姓名" aria-label="搜索登记记录"></div>
+<div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+<small id="caption"></small>
+</section>
+</main>
+<dialog id="benchmark">
+<div class="bar"><h2>仓库策略对照</h2><button id="closeReport" type="button" class="link">关闭 ✕</button></div>
+<p>以下数据来自离线仿真，采用同一组初始布局。当前会话的计时显示在工作台下方。</p>
+<section id="stressReport" hidden><h3>压力场景 · 完整借还</h3><div id="stressTable" class="scroll"></div>
+<p>实体遮挡、隐蔽摩擦参数、扫码与抓取时的外力。时间仅统计所有策略共同完成的批次。</p></section>
+<section id="impactReport" hidden><h3>低摩擦撞击 · 完整借还</h3><div id="impactTable" class="scroll"></div>
+<p>台面装备摩擦系数 0.115–0.32，每件首次提起后再施加一次横向冲量。计时仅取各组均完成的批次。</p></section>
+<details><summary>查看历史版本对照</summary><h3>常规场景 · 早期推离对照</h3><div id="pushTable" class="scroll"></div>
+<p id="testnote"></p>
+<h3>常规场景 · 早期整批借还</h3><div id="batchTable" class="scroll"></div>
+<p>每批归还 5 件再领用 4 件。表内为成功批次的平均仿真秒数。双臂重叠时间已经计入总用时。最强规则组采用连续扫码和训练集表现最好的固定夹持参数。</p></details>
+</dialog>
+<dialog id="pose"><form id="placement">
+<div class="bar"><h2 id="itemTitle"></h2><button id="dismiss" type="button" class="link">关闭 ✕</button></div>
+<p>选择另一件装备可对齐堆放。Z 是松手时装备底面距桌面的高度，松手后会受重力和接触影响。</p>
+<label>对齐目标<select id="support"></select></label>
+<div class="pair">
+<label>X 横向 (mm)<input required type="number" name="x" min="-920" max="920"></label>
+<label>Y 纵向 (mm)<input required type="number" name="y" min="-500" max="500"></label>
+<label>Z 释放高度 (mm)<input required type="number" name="z" min="0" max="220"></label>
+<label>旋转角度 (°)<input required name="yaw" type="number"></label></div>
+<button class="primary wide">松手放下</button></form></dialog>
+<dialog id="bring"><form id="selection"><div class="bar"><h2>模拟出警归来</h2><button class="link" type="button" id="close">关闭 ✕</button></div>
+<p>勾选本次实际放回的装备，可只放回部分装备。其他装备继续由原民警领用。</p>
+<div id="outside"></div><button class="primary wide" id="place">放到归还台</button></form></dialog>
+<script type="module" src="/static/duty/equipment.js"></script></html>

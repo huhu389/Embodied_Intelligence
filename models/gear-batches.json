@@ -1,0 +1,485 @@
+{
+  "workers": 10,
+  "rows": [
+    {
+      "mode": "rule",
+      "layout": "initial",
+      "receive": {
+        "sim": 166.36,
+        "compute": 29.574,
+        "parallel": 0.0,
+        "pairs": 0,
+        "min_distance": null,
+        "ok": true,
+        "wall": 29.575,
+        "message": "本批装备已核销并归位。"
+      },
+      "issue": {
+        "sim": 110.32,
+        "compute": 20.239,
+        "parallel": 0.0,
+        "pairs": 0,
+        "min_distance": null,
+        "ok": true,
+        "wall": 20.243,
+        "message": "模拟甲 已领用 4 件，已逐件登记。"
+      }
+    },
+    {
+      "mode": "rule_parallel",
+      "layout": "initial",
+      "receive": {
+        "sim": 107.38,
+        "compute": 19.233,
+        "parallel": 56.68,
+        "pairs": 4,
+        "min_distance": 237.2,
+        "ok": true,
+        "wall": 19.234,
+        "message": "本批装备已核销并归位。"
+      },
+      "issue": {
+        "sim": 56.56,
+        "compute": 11.886,
+        "parallel": 47.04,
+        "pairs": 4,
+        "min_distance": 180.0,
+        "ok": true,
+        "wall": 11.89,
+        "message": "模拟甲 已领用 4 件，已逐件登记。"
+      }
+    },
+    {
+      "mode": "rule_fast",
+      "layout": "initial",
+      "receive": {
+        "sim": 89.86,
+        "compute": 15.947,
+        "parallel": 45.56,
+        "pairs": 4,
+        "min_distance": 237.2,
+        "ok": true,
+        "wall": 15.948,
+        "message": "本批装备已核销并归位。"
+      },
+      "issue": {
+        "sim": 45.28,
+        "compute": 9.105,
+        "parallel": 36.4,
+        "pairs": 4,
+        "min_distance": 180.0,
+        "ok": true,
+        "wall": 9.108,
+        "message": "模拟甲 已领用 4 件，已逐件登记。"
+      }
+    },
+    {
+      "mode": "rule_route",
+      "layout": "initial",
+      "receive": {
+        "sim": 78.2,
+        "compute": 13.683,
+        "parallel": 39.96,
+        "pairs": 4,
+        "min_distance": 237.2,
+        "ok": true,
+        "wall": 13.684,
+        "message": "本批装备已核销并归位。"
+      },
+      "issue": {
+        "sim": 45.28,
+        "compute": 8.601,
+        "parallel": 36.4,
+        "pairs": 4,
+        "min_distance": 180.0,
+        "ok": true,
+        "wall": 8.605,
+        "message": "模拟甲 已领用 4 件，已逐件登记。"
+      }
+    },
+    {
+      "mode": "learned",
+      "layout": "initial",
+      "receive": {
+        "sim": 75.6,
+        "compute": 13.424,
+        "parallel": 36.04,
+        "pairs": 4,
+        "min_distance": 237.2,
+        "ok": true,
+        "wall": 13.425,
+        "message": "本批装备已核销并归位。"
+      },
+      "issue": {
+        "sim": 45.28,
+        "compute": 8.597,
+        "parallel": 36.4,
+        "pairs": 4,
+        "min_distance": 180.0,
+        "ok": true,
+        "wall": 8.601,
+        "message": "模拟甲 已领用 4 件，已逐件登记。"
+      }
+    },
+    {
+      "mode": "rule",
+      "layout": "scatter-81",
+      "receive": {
+        "sim": 207.76,
+        "compute": 38.085,
+        "parallel": 0.0,
+        "pairs": 0,
+        "min_distance": null,
+        "ok": true,
+        "wall": 38.088,
+        "message": "本批装备已核销并归位。"
+      },
+      "issue": {
+        "sim": 109.88,
+        "compute": 19.26,
+        "parallel": 0.0,
+        "pairs": 0,
+        "min_distance": null,
+        "ok": true,
+        "wall": 19.264,
+        "message": "模拟甲 已领用 4 件，已逐件登记。"
+      }
+    },
+    {
+      "mode": "rule_parallel",
+      "layout": "scatter-81",
+      "receive": {
+        "sim": 182.56,
+        "compute": 33.877,
+        "parallel": 25.44,
+        "pairs": 6,
+        "min_distance": 190.0,
+        "ok": true,
+        "wall": 33.878,
+        "message": "本批装备已核销并归位。"
+      },
+      "issue": {
+        "sim": 56.56,
+        "compute": 11.425,
+        "parallel": 46.64,
+        "pairs": 4,
+        "min_distance": 180.0,
+        "ok": true,
+        "wall": 11.428,
+        "message": "模拟甲 已领用 4 件，已逐件登记。"
+      }
+    },
+    {
+      "mode": "rule_fast",
+      "layout": "scatter-81",
+      "receive": {
+        "sim": 143.68,
+        "compute": 26.299,
+        "parallel": 25.44,
+        "pairs": 6,
+        "min_distance": 190.0,
+        "ok": true,
+        "wall": 26.3,
+        "message": "本批装备已核销并归位。"
+      },
+      "issue": {
+        "sim": 45.28,
+        "compute": 9.05,
+        "parallel": 36.12,
+        "pairs": 4,
+        "min_distance": 180.0,
+        "ok": true,
+        "wall": 9.053,
+        "message": "模拟甲 已领用 4 件，已逐件登记。"
+      }
+    },
+    {
+      "mode": "rule_route",
+      "layout": "scatter-81",
+      "receive": {
+        "sim": 138.76,
+        "compute": 25.581,
+        "parallel": 24.16,
+        "pairs": 6,
+        "min_distance": 190.0,
+        "ok": true,
+        "wall": 25.582,
+        "message": "本批装备已核销并归位。"
+      },
+      "issue": {
+        "sim": 45.28,
+        "compute": 9.142,
+        "parallel": 36.12,
+        "pairs": 4,
+        "min_distance": 180.0,
+        "ok": true,
+        "wall": 9.146,
+        "message": "模拟甲 已领用 4 件，已逐件登记。"
+      }
+    },
+    {
+      "mode": "learned",
+      "layout": "scatter-81",
+      "receive": {
+        "sim": 137.2,
+        "compute": 25.018,
+        "parallel": 27.68,
+        "pairs": 7,
+        "min_distance": 190.0,
+        "ok": true,
+        "wall": 25.019,
+        "message": "本批装备已核销并归位。"
+      },
+      "issue": {
+        "sim": 45.28,
+        "compute": 9.139,
+        "parallel": 36.2,
+        "pairs": 4,
+        "min_distance": 180.0,
+        "ok": true,
+        "wall": 9.143,
+        "message": "模拟甲 已领用 4 件，已逐件登记。"
+      }
+    },
+    {
+      "mode": "rule",
+      "layout": "orbit-2",
+      "receive": {
+        "sim": 159.92,
+        "compute": 31.237,
+        "parallel": 0.0,
+        "pairs": 0,
+        "min_distance": null,
+        "ok": true,
+        "wall": 31.238,
+        "message": "本批装备已核销并归位。"
+      },
+      "issue": {
+        "sim": 109.88,
+        "compute": 17.019,
+        "parallel": 0.0,
+        "pairs": 0,
+        "min_distance": null,
+        "ok": true,
+        "wall": 17.022,
+        "message": "模拟甲 已领用 4 件，已逐件登记。"
+      }
+    },
+    {
+      "mode": "rule_parallel",
+      "layout": "orbit-2",
+      "receive": {
+        "sim": 122.18,
+        "compute": 24.293,
+        "parallel": 35.6,
+        "pairs": 5,
+        "min_distance": 190.0,
+        "ok": true,
+        "wall": 24.295,
+        "message": "本批装备已核销并归位。"
+      },
+      "issue": {
+        "sim": 56.6,
+        "compute": 10.917,
+        "parallel": 46.6,
+        "pairs": 4,
+        "min_distance": 180.0,
+        "ok": true,
+        "wall": 10.921,
+        "message": "模拟甲 已领用 4 件，已逐件登记。"
+      }
+    },
+    {
+      "mode": "rule_fast",
+      "layout": "orbit-2",
+      "receive": {
+        "sim": 95.86,
+        "compute": 19.325,
+        "parallel": 30.24,
+        "pairs": 5,
+        "min_distance": 190.0,
+        "ok": true,
+        "wall": 19.326,
+        "message": "本批装备已核销并归位。"
+      },
+      "issue": {
+        "sim": 45.32,
+        "compute": 8.823,
+        "parallel": 36.12,
+        "pairs": 4,
+        "min_distance": 180.0,
+        "ok": true,
+        "wall": 8.827,
+        "message": "模拟甲 已领用 4 件，已逐件登记。"
+      }
+    },
+    {
+      "mode": "rule_route",
+      "layout": "orbit-2",
+      "receive": {
+        "sim": 90.86,
+        "compute": 18.263,
+        "parallel": 29.08,
+        "pairs": 5,
+        "min_distance": 190.0,
+        "ok": true,
+        "wall": 18.264,
+        "message": "本批装备已核销并归位。"
+      },
+      "issue": {
+        "sim": 45.32,
+        "compute": 8.653,
+        "parallel": 36.12,
+        "pairs": 4,
+        "min_distance": 180.0,
+        "ok": true,
+        "wall": 8.657,
+        "message": "模拟甲 已领用 4 件，已逐件登记。"
+      }
+    },
+    {
+      "mode": "learned",
+      "layout": "orbit-2",
+      "receive": {
+        "sim": 90.86,
+        "compute": 18.007,
+        "parallel": 29.08,
+        "pairs": 5,
+        "min_distance": 190.0,
+        "ok": true,
+        "wall": 18.009,
+        "message": "本批装备已核销并归位。"
+      },
+      "issue": {
+        "sim": 45.32,
+        "compute": 8.362,
+        "parallel": 36.12,
+        "pairs": 4,
+        "min_distance": 180.0,
+        "ok": true,
+        "wall": 8.366,
+        "message": "模拟甲 已领用 4 件，已逐件登记。"
+      }
+    },
+    {
+      "mode": "rule",
+      "layout": "orbit-5",
+      "receive": {
+        "sim": 181.76,
+        "compute": 32.796,
+        "parallel": 0.0,
+        "pairs": 0,
+        "min_distance": null,
+        "ok": true,
+        "wall": 32.798,
+        "message": "本批装备已核销并归位。"
+      },
+      "issue": {
+        "sim": 109.8,
+        "compute": 15.649,
+        "parallel": 0.0,
+        "pairs": 0,
+        "min_distance": null,
+        "ok": true,
+        "wall": 15.652,
+        "message": "模拟甲 已领用 4 件，已逐件登记。"
+      }
+    },
+    {
+      "mode": "rule_parallel",
+      "layout": "orbit-5",
+      "receive": {
+        "sim": 133.62,
+        "compute": 26.022,
+        "parallel": 46.12,
+        "pairs": 7,
+        "min_distance": 190.0,
+        "ok": true,
+        "wall": 26.023,
+        "message": "本批装备已核销并归位。"
+      },
+      "issue": {
+        "sim": 56.52,
+        "compute": 9.358,
+        "parallel": 46.6,
+        "pairs": 4,
+        "min_distance": 180.0,
+        "ok": true,
+        "wall": 9.36,
+        "message": "模拟甲 已领用 4 件，已逐件登记。"
+      }
+    },
+    {
+      "mode": "rule_fast",
+      "layout": "orbit-5",
+      "receive": {
+        "sim": 103.46,
+        "compute": 18.932,
+        "parallel": 40.56,
+        "pairs": 7,
+        "min_distance": 190.0,
+        "ok": true,
+        "wall": 18.932,
+        "message": "本批装备已核销并归位。"
+      },
+      "issue": {
+        "sim": 45.24,
+        "compute": 7.466,
+        "parallel": 36.12,
+        "pairs": 4,
+        "min_distance": 180.0,
+        "ok": true,
+        "wall": 7.47,
+        "message": "模拟甲 已领用 4 件，已逐件登记。"
+      }
+    },
+    {
+      "mode": "rule_route",
+      "layout": "orbit-5",
+      "receive": {
+        "sim": 100.98,
+        "compute": 17.475,
+        "parallel": 38.16,
+        "pairs": 7,
+        "min_distance": 190.0,
+        "ok": true,
+        "wall": 17.476,
+        "message": "本批装备已核销并归位。"
+      },
+      "issue": {
+        "sim": 45.24,
+        "compute": 7.531,
+        "parallel": 36.12,
+        "pairs": 4,
+        "min_distance": 180.0,
+        "ok": true,
+        "wall": 7.533,
+        "message": "模拟甲 已领用 4 件，已逐件登记。"
+      }
+    },
+    {
+      "mode": "learned",
+      "layout": "orbit-5",
+      "receive": {
+        "sim": 93.18,
+        "compute": 15.861,
+        "parallel": 38.64,
+        "pairs": 7,
+        "min_distance": 189.9,
+        "ok": true,
+        "wall": 15.862,
+        "message": "本批装备已核销并归位。"
+      },
+      "issue": {
+        "sim": 45.24,
+        "compute": 7.287,
+        "parallel": 36.12,
+        "pairs": 4,
+        "min_distance": 180.0,
+        "ok": true,
+        "wall": 7.29,
+        "message": "模拟甲 已领用 4 件，已逐件登记。"
+      }
+    }
+  ]
+}

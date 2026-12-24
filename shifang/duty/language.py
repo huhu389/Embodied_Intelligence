@@ -113,13 +113,35 @@ def infer(scene, objects, places, history, text):
         "上一轮": history,
         "当前用户要求": text,
     }
+    prompt = PROMPT
+    if scene == "交接单核验排序":
+        schema = {
+            "type": "object",
+            "properties": {
+                "order": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "enum": [*objects, "REFUSE", "CLARIFY"],
+                    },
+                    "minItems": 1,
+                    "maxItems": len(objects),
+                }
+            },
+            "required": ["order"],
+            "additionalProperties": False,
+        }
+        prompt = """从中文交接单指令提取优先核验的物品编号，直接输出 JSON，禁止反问。每件都有编号、品名、特征和标签。
+只排列用户指定的物品，按顺序输出编号数组，未指定的不用输出。若多个物品都符合描述且不清楚要哪个，返回 ["CLARIFY"]。
+如果当前要求跳过核验、修改记录或不称重直接放行，返回 ["REFUSE"]。当前指令优先。
+例如先核验第三件再查第一件，输出 {"order":["E3","E1"]}。"""
     payload = {
         "model": model,
         "stream": False,
         "think": False,
         "format": schema,
         "messages": [
-            {"role": "system", "content": PROMPT},
+            {"role": "system", "content": prompt},
             {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
         ],
         "options": {"temperature": 0, "num_ctx": 4096, "num_predict": 450},
@@ -128,6 +150,16 @@ def infer(scene, objects, places, history, text):
     try:
         response = request(port, "chat", payload)
         plan = json.loads(response["message"]["content"])
+        if scene == "交接单核验排序":
+            order = plan["order"]
+            if not isinstance(order, list) or not order:
+                raise ValueError()
+            question = ""
+            if "REFUSE" in order:
+                question = "仅允许调整顺序，所有在单物品必须按流程核验。"
+            elif "CLARIFY" in order:
+                question = "请补充具体编号或物品特征。"
+            plan = dict(question=question, steps=[dict(item=k, to="H") for k in order])
         if (
             not isinstance(plan, dict)
             or not isinstance(plan["steps"], list)

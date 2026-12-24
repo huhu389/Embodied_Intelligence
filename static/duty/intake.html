@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾方研究室 · 涉案财物交接</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/duty/duty.css">
+<link rel="stylesheet" href="/static/duty/intake.css">
+<header><div class="wrap bar"><a href="/dual" class="brand"><svg viewBox="0 0 36 32"><path d="M1 25 10 7h6L7 25zm10 0L20 7h6l-9 18z"/></svg>拾方研究室</a>
+<nav><a href="/equipment">警用装备库</a><a href="/dual">双臂实验</a><strong>警务交接</strong><a href="/duty">三维警务台</a><a href="/training">载荷训练</a></nav>
+<span>教学仿真　/　虚构案情</span></div></header>
+<main class="wrap">
+<div class="bar intro"><div><small>PROPERTY INTAKE　 /　 01　接收岗</small><h1>涉案财物入库交接</h1></div>
+<div class="bar tools"><button id="archive">查阅台账</button><button id="export" disabled>导出记录</button><button id="fresh">更换批次</button><button hidden id="abort">中止交接</button></div></div>
+<div class="workspace">
+<div class="stack">
+<section class="stage">
+<div class="bar strip"><b id="phase">初始化</b><span id="axes"></span><div class="bar"><button id="tags">标注</button><button id="above">俯视</button><button id="side">斜视</button></div></div>
+<div id="view" aria-label="双臂入库工位"></div>
+<div class="bar foot"><span>拖动旋转 · 滚轮缩放　｜　橙边工位仅暂存异常件</span><button id="pause" disabled>暂停</button></div>
+</section>
+<section class="panel sheet"><div class="bar"><h2>移交清单</h2><small id="count"></small></div>
+<div class="scroll"><table><thead><tr><th>物品编号</th><th>品名与特征</th><th>封签号</th><th>登记 / 实测 g</th><th>状态</th><th>位置</th></tr></thead><tbody id="manifest"></tbody></table></div>
+</section></div>
+<aside>
+<section class="panel">
+<div class="bar"><h2 id="title">移交登记</h2><small id="seed"></small></div>
+<div id="message" role="status"></div>
+<div id="error" role="alert" hidden></div>
+<form id="begin">
+<div class="pair"><label>案件编号<input name="case" value="XZ-2026-0427" maxlength="24" required></label><label>移交单位<input name="source" value="滨河派出所" maxlength="24" required></label></div>
+<label>案由<input name="cause" value="商业街财物被盗案" maxlength="24" required></label>
+<div class="pair"><label>交出人代号<input name="sender" placeholder="交出岗" maxlength="24" required></label><label>接收人代号<input name="receiver" placeholder="接收岗" maxlength="24" required></label></div>
+<details><summary>用自然语言调整核验顺序</summary>
+<textarea id="text" rows="2" maxlength="180" placeholder="优先核验停车场录像，再查钥匙"></textarea>
+<button id="order" type="button">本机模型排顺序</button></details>
+<button class="primary full">登记并逐件核验</button></form>
+<div id="info"></div>
+<form hidden id="review"><div id="issue"></div>
+<label>复核意见<textarea name="note" maxlength="100" placeholder="写明发现的差异与处理依据" rows="2" required></textarea></label>
+<div class="bar"><button value="repeat" formnovalidate>复称</button><button value="D">退回</button><button value="R" class="primary">异常暂存</button><button value="exclude" class="primary">登记未收，继续核对</button></div></form>
+<form hidden id="sign"><label>重新输入接收人代号<input name="operator" autocomplete="off" maxlength="24" required></label>
+<button class="primary full">确认交接结果</button></form>
+</section>
+<section class="panel meter">
+<div class="bar"><h2>复核秤</h2><small>实验容差 ±5 g</small></div>
+<div class="bar"><div><b id="mass">—</b> g</div><svg id="chart" viewBox="0 0 154 46" aria-label="接触力换算的克重采样"><path d="M0 23H154" stroke="#bccfd5" stroke-dasharray="3 4"/><polyline id="line" fill="none" stroke="#167f81" stroke-width="2"/></svg></div>
+<div id="difference"></div></section>
+<section class="panel"><div class="bar"><h2>交接记录</h2><small>本机时间</small></div><div id="events"></div></section>
+</aside></div>
+</main>
+<dialog id="choose"><form id="new"><h2>更换交接批次</h2>
+<label>演练条件<select name="scenario"><option value="custom">导入自编交接单</option><option selected value="blind">随机盲测</option><option value="normal">清单与实物相符</option><option value="weight">毛重超差</option><option value="wrong">物品编号不符</option><option value="seal">封签破损</option><option value="missing">清单缺件</option></select></label>
+<div id="import" hidden><a href="/static/duty/manifest.json" download>下载交接单与实物模板</a><label>只使用虚构数据 · JSON<input type="file" id="upload" accept=".json"></label></div>
+<label>场景编号<input type="number" min="0" max="999999" name="seed" required></label>
+<p>同一条件与编号可复现实物、摩擦、摆放及称重噪声。上一个批次的记录保留在本机。</p>
+<div id="invalid" class="warn"></div><div class="bar"><button type="button" data-close>取消</button><button class="primary">载入现场</button></div></form></dialog>
+<dialog id="ledger"><div class="bar"><h2>交接台账</h2><button data-close>关闭</button></div><select aria-label="选择交接批次" id="files"></select><div id="report"></div><button id="download">导出此批次 JSON</button></dialog>
+<dialog id="stop"><form id="abortForm"><h2>中止本次交接</h2><p>保留各件当前状态，尚未签收的记录不会显示为已签收。</p>
+<label>中止原因<input name="note" maxlength="100" required></label><div class="bar"><button type="button" data-close>取消</button><button>确认中止</button></div></form></dialog>
+<script type="module" src="/static/duty/intake.js"></script></html>

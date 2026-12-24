@@ -40,18 +40,19 @@ function label(p,text,x,y,z,w,h,fill='#dfebed'){
   const map=new T.CanvasTexture(cv);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8;
   return add(p,new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,transparent:true,depthWrite:false})),x,y,z);
 }
-box(root,.87,.67,.044,0x152027,0,0,-.038);
-box(root,.854,.654,.015,0x566772,0,0,-.0085);
-box(root,.85,.65,.002,0x40515c,0,0,-.001);
+const bench=part(root,0,0,0);
+box(bench,.87,.67,.044,0x152027,0,0,-.038);
+box(bench,.854,.654,.015,0x566772,0,0,-.0085);
+box(bench,.85,.65,.002,0x40515c,0,0,-.001);
 for(const i of [-1,1]){
-  box(root,.008,.65,.003,steel,i*.418);
-  box(root,.82,.006,.003,steel,0,i*.319);
+  box(bench,.008,.65,.003,steel,i*.418);
+  box(bench,.82,.006,.003,steel,0,i*.319);
   for(let j=-20;j<=20;j++){
-    box(root,.0009,j%5===0?.014:.006,.0003,0xb2bcbf,j*.019,i*.298,.0003).castShadow=false;
+    box(bench,.0009,j%5===0?.014:.006,.0003,0xb2bcbf,j*.019,i*.298,.0003).castShadow=false;
   }
 }
 const holes=new T.InstancedMesh(new T.CircleGeometry(.0021,12),new T.MeshBasicMaterial({color:0x2a3842}),21*15);
-root.add(holes);let h=0;
+bench.add(holes);let h=0;
 for(let i=-10;i<=10;i++)for(let j=-7;j<=7;j++)holes.setMatrixAt(h++,new T.Matrix4().makeTranslation(.038*i,.038*j,.00025));
 const targets=[],pads=[],markers=[];
 for(let i=0;i<3;i++){
@@ -70,7 +71,7 @@ for(let i=0;i<3;i++){
 }
 const outputRing=ring(root,0,-.205,.001,.065,.002,amber);
 const outputText=label(root,'OUT',0,-.206,.002,.14,.041,'#ffac77');
-label(root,'Z / 01',-.306,.244,.001,.118,.024);
+label(bench,'Z / 01',-.306,.244,.001,.118,.024);
 const base=part(root,0,.4,0);
 box(base,.22,.21,.08,graphite,0,0,-.04);
 cyl(base,.085,.03,steel,0,0,.01);
@@ -248,7 +249,13 @@ export function dualView(custom=false){
   if(custom){
     [...objects,...pads,...targets,...drops,outputRing,outputText,selected].forEach(o=>o.visible=false);
     markers.forEach(el=>el.remove());
-    return {T,cam,scene,view,root,renderer,box,cyl,part,pick,base,right,draw(q){
+    return {T,cam,scene,view,root,renderer,box,cyl,part,pick,base,right,
+    fixture(size,bases){
+      bench.scale.set(size[0]/.425,size[1]/.325,1);
+      [base,right].forEach((assembly,i)=>assembly.position.set(...bases[i],0));
+      Object.assign(key.shadow.camera,{left:-1.28,right:1.28,top:1.28,bottom:-1.28});
+      key.shadow.camera.updateProjectionMatrix();
+    },draw(q){
       upper.rotation.z=q[0];lower.rotation.z=q[1];hand.rotation.z=q[2];hand.position.z=q[3];
       fingers[0].position.x=-q[4];fingers[1].position.x=q[5];
       u.rotation.z=q[6];l.rotation.z=q[7];p.rotation.z=q[8];p.position.z=q[9];

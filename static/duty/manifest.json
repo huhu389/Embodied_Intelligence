@@ -1,0 +1,12 @@
+{
+  "manifest": [
+    {"code":"DZ-031","seal":"FH1001","kind":"存储卡","desc":"入口录像","declared":105},
+    {"code":"DZ-032","seal":"FH1002","kind":"存储卡","desc":"出口录像","declared":104},
+    {"code":"DZ-033","seal":"FH1003","kind":"移动硬盘","desc":"商铺录像","declared":230}
+  ],
+  "parcels": [
+    {"code":"DZ-032","seal":"FH1002","mass":132,"mu":0.75},
+    {"code":"DZ-031","seal":"FH1001","mass":106,"mu":0.9},
+    {"code":"DZ-033","seal":"FH1003","mass":228,"w":58,"d":76,"h":42,"broken":true}
+  ]
+}

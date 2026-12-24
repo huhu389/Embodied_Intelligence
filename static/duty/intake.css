@@ -1,0 +1,41 @@
+header .bar>span{margin-left:auto;color:#b4c4d0;font-size:13px}
+main{padding-bottom:30px}
+.stack{min-width:0;display:grid;gap:14px}
+.workspace{grid-template-columns:minmax(0,1fr) 365px}
+.stage{position:relative;top:auto}
+#view{height:clamp(380px,calc(100vh - 545px),630px)}
+#view .tag{font:11px/1.5 Consolas,monospace;padding:2px 4px}
+#view .place{background:#09202cde}
+.strip,.foot{padding:9px 16px}
+#abort,#error,.warn{color:#ad4525}
+.panel{padding:16px 18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;margin:10px 0;min-width:0}
+input{padding:7px 9px}
+#message{font-size:14px}
+#info,#issue,#events,#report,#difference,dialog p{font-size:13px;color:#536c7b;overflow-wrap:anywhere}
+#info p,#report p{margin:7px 0}
+#issue{color:#913f1b;background:#fff4e8;padding:9px 11px;margin-top:12px}
+#review button{padding:7px 11px}
+.full{width:100%;margin-top:14px}
+#mass{font:600 36px/1.55 Consolas,monospace;color:#115b62}
+#chart{width:154px;height:46px;fill:none}
+.scroll{overflow:auto;margin:8px -7px -5px}
+table{border-collapse:collapse;width:100%;font-size:13px;text-align:left;white-space:nowrap}
+th,td{padding:9px 8px;border-top:1px solid #e0e7ea}
+th{background:#f2f6f8;color:#5d7280;font-weight:500}
+td:first-child,td:nth-child(3),td:nth-child(4){font:13px Consolas,monospace}
+tr.current{background:#e5f3f3}
+tr.exception{background:#fff2e6}
+#events{max-height:193px;overflow:auto;margin-top:9px}
+#events div{padding:7px 0;border-top:1px solid #e7ecef;display:grid;grid-template-columns:62px 1fr;gap:6px}
+#events b{display:block;color:#233741}
+#events small{padding-top:1px}
+dialog{width:min(95%,460px)}
+#ledger{width:min(94%,650px)}
+#files{width:100%;margin:15px 0}
+#report{max-height:52vh;overflow:auto;margin-bottom:12px}
+#report h3{color:#213648}
+@media(max-width:1060px){.workspace{grid-template-columns:minmax(0,1fr) 330px}.sheet{padding:12px}header .bar>span{display:none}}
+@media(max-width:900px){.workspace{display:block}.stage{margin:0}aside{margin-top:14px}.stack{grid-template-columns:100%}#view{height:52vw}}
+@media(max-width:620px){#view{height:73vw}.intro{padding:12px 0}aside{display:grid;grid-template-columns:1fr}h1{font-size:21px}}

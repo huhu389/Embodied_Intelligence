@@ -21,6 +21,18 @@ class Sessions:
             self.probe = prepare_probe(layout)
 
     @cached_property
+    def equipment(self):
+        from shifang.duty.equipment import Equipment
+
+        return Equipment(self.root)
+
+    @cached_property
+    def intake(self):
+        from shifang.duty.intake import Intake
+
+        return Intake(self.root)
+
+    @cached_property
     def duty(self):
         from shifang.duty.lab import DutyLab
 
@@ -96,6 +108,8 @@ class Sessions:
 
 
 PAGES = {
+    "/equipment": "duty/equipment.html",
+    "/intake": "duty/intake.html",
     "/duty": "duty/duty.html",
     "/dual": "dual/dual.html",
     "/probe": "probe/probe.html",
@@ -122,6 +136,8 @@ def create_app(root="data", layout=None):
         return send_from_directory(STATIC, PAGES["/probe" if probe else "/dual"])
 
     commands = {
+        "/equipment": lambda args: sessions.equipment.command(args),
+        "/intake": lambda args: sessions.intake.command(args),
         "/duty": lambda args: sessions.duty.command(args),
         "/dual": sessions.run_dual,
         "/probe": sessions.run_probe,

@@ -1,0 +1,35 @@
+{
+  "train": 240,
+  "test": 120,
+  "common": 118,
+  "selected": {
+    "A": 4,
+    "B": 4,
+    "C": 2,
+    "D": 4
+  },
+  "best_fixed": 4,
+  "standard": {
+    "ok": 118,
+    "seconds": 15.692,
+    "error_mm": 1.483
+  },
+  "fixed": {
+    "ok": 119,
+    "seconds": 10.889,
+    "error_mm": 1.312
+  },
+  "learned": {
+    "ok": 119,
+    "seconds": 10.889,
+    "error_mm": 1.312
+  },
+  "train_success": [
+    0.9917,
+    0.9708,
+    0.9667,
+    0.9917,
+    1.0,
+    0.9917
+  ]
+}
