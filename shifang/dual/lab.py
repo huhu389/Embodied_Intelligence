@@ -1,5 +1,6 @@
 """Local human demonstrations and fresh physics trials. No action catalogue."""
 
+import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -9,6 +10,7 @@ import numpy as np
 
 from shifang.contact.model import BUNDLED
 from shifang.dual.config import ITEMS
+from shifang.dual.exploration import WEIGHTS
 from shifang.dual.policy import example_model, fit, predict
 from shifang.dual.task import DualTask
 from shifang.dual.world import DT, RADIUS, DualWorld
@@ -217,7 +219,16 @@ class DualLab:
                     seed=self.world.seed,
                     mu=self.world.mu,
                     config=task.config,
-                    contact_model=None if task.item else task.weights.parent.name,
+                    contact_model=None
+                    if task.item
+                    else task.weights.parent.name
+                    if task.strategy == "legacy"
+                    else task.strategy,
+                    strategy=task.strategy,
+                    exploration_sha256=hashlib.sha256(WEIGHTS.read_bytes()).hexdigest()
+                    if task.strategy != "legacy"
+                    else None,
+                    decisions=task.decisions,
                     measurements=task.measurements,
                     edits=task.edits,
                     pushes=task.pushes,

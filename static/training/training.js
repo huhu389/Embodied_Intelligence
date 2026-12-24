@@ -54,6 +54,18 @@ function draw(){
   plot();
   $('scores').replaceChildren();
   $('archive').replaceChildren();
+  $('dualResults').replaceChildren();
+  if(data.dual_reports){
+    const main=data.dual_reports.eval.results;
+    const stress=data.dual_reports.stress.results.all;
+    const fraction=r=>r?r.correct+' / '+r.n:'—';
+    for(const [k,label] of [['explore','不确定性估重 + 强化学习'],['adaptive','不确定性估重 + 固定规则'],['tuned','双臂优化窗口'],['window','原测力窗口'],['vote','双臂窗口 + 末轮均值决策']]){
+      const row=$('dualResults').insertRow(),r=main.all[k],s=stress[k];
+      for(const cell of [label,fraction(r),r?(r.probes/r.n).toFixed(2):'—',fraction(main.near[k]),fraction(s),s?.wrong??'—']){
+        row.insertCell().textContent=cell;
+      }
+    }
+  }
   $('slipResults').replaceChildren();
   if(data.slip_eval){
     for(const [key,title] of [['slip','滑移估重网络'],['retry_force','复测力公式'],['active','原规则'],['learned','原混合训练网络']]){

@@ -1,0 +1,131 @@
+{
+  "sha256": "9c0a018aa226094733c0cb529c599b57a8c49b09100b4f26c68ab1a6f0eed512",
+  "results": {
+    "positive": {
+      "explore": {
+        "n": 48,
+        "correct": 44,
+        "wrong": 0,
+        "rejected": 4,
+        "probes": 146,
+        "rl_wins": 0,
+        "rl_losses": 0,
+        "paired_p": 1
+      },
+      "tuned": {
+        "n": 48,
+        "correct": 27,
+        "wrong": 0,
+        "rejected": 21,
+        "probes": 211,
+        "rl_wins": 17,
+        "rl_losses": 0,
+        "paired_p": 1.52587890625e-05
+      },
+      "vote": {
+        "n": 48,
+        "correct": 36,
+        "wrong": 0,
+        "rejected": 12,
+        "probes": 211,
+        "rl_wins": 8,
+        "rl_losses": 0,
+        "paired_p": 0.0078125
+      },
+      "adaptive": {
+        "n": 48,
+        "correct": 39,
+        "wrong": 0,
+        "rejected": 9,
+        "probes": 162,
+        "rl_wins": 5,
+        "rl_losses": 0,
+        "paired_p": 0.0625
+      }
+    },
+    "negative": {
+      "explore": {
+        "n": 48,
+        "correct": 47,
+        "wrong": 1,
+        "rejected": 47,
+        "probes": 167,
+        "rl_wins": 0,
+        "rl_losses": 0,
+        "paired_p": 1
+      },
+      "tuned": {
+        "n": 48,
+        "correct": 48,
+        "wrong": 0,
+        "rejected": 48,
+        "probes": 184,
+        "rl_wins": 0,
+        "rl_losses": 1,
+        "paired_p": 1
+      },
+      "vote": {
+        "n": 48,
+        "correct": 46,
+        "wrong": 2,
+        "rejected": 46,
+        "probes": 184,
+        "rl_wins": 2,
+        "rl_losses": 1,
+        "paired_p": 1
+      },
+      "adaptive": {
+        "n": 48,
+        "correct": 48,
+        "wrong": 0,
+        "rejected": 48,
+        "probes": 173,
+        "rl_wins": 0,
+        "rl_losses": 1,
+        "paired_p": 1
+      }
+    },
+    "all": {
+      "explore": {
+        "n": 96,
+        "correct": 91,
+        "wrong": 1,
+        "rejected": 51,
+        "probes": 313,
+        "rl_wins": 0,
+        "rl_losses": 0,
+        "paired_p": 1
+      },
+      "tuned": {
+        "n": 96,
+        "correct": 75,
+        "wrong": 0,
+        "rejected": 69,
+        "probes": 395,
+        "rl_wins": 17,
+        "rl_losses": 1,
+        "paired_p": 0.00014495849609375
+      },
+      "vote": {
+        "n": 96,
+        "correct": 82,
+        "wrong": 2,
+        "rejected": 58,
+        "probes": 395,
+        "rl_wins": 10,
+        "rl_losses": 1,
+        "paired_p": 0.01171875
+      },
+      "adaptive": {
+        "n": 96,
+        "correct": 87,
+        "wrong": 0,
+        "rejected": 57,
+        "probes": 335,
+        "rl_wins": 5,
+        "rl_losses": 1,
+        "paired_p": 0.21875
+      }
+    }
+  }
+}

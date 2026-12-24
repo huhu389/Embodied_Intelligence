@@ -9,6 +9,7 @@ from shifang.contact.inference import LETTERS, Belief
 from shifang.contact.learned_policy import LearnedExplorer, force_gate
 from shifang.contact.model import BUNDLED
 from shifang.dual.config import configuration
+from shifang.dual.exploration import ACTIONS, BUDGET, MODES, decide, measure
 from shifang.dual.planning import item_pose, scan, select_push
 from shifang.dual.policy import predict
 from shifang.dual.world import BLOCKERS, RADIUS, DualWorld
@@ -27,6 +28,16 @@ class DualTask:
         self.model = model
         self.version = version
         self.weights = weights
+        self.strategy = (
+            args.get("strategy", "legacy")
+            if self.config and "item" not in self.config
+            else "legacy"
+        )
+        if self.strategy not in (*MODES, "vote", "legacy"):
+            raise ValueError("未知双臂探索策略")
+        if self.strategy != "legacy" and args.get("local_contact"):
+            raise ValueError("本机接触网络与双臂探索策略不能同时启用")
+        self.decisions = []
         self.memory = [Belief() for _ in LETTERS]
         self.measurements = []
         self.events = []
@@ -65,6 +76,10 @@ class DualTask:
         return dict(
             stage=self.stage,
             version=self.version,
+            strategy=self.strategy,
+            probes=len(self.measurements),
+            budget=BUDGET if self.strategy != "legacy" else None,
+            decision=self.decisions[-1] if self.decisions else None,
             focus=self.focus,
             locked=sorted(self.locked),
             dragging=self.drag is not None,
@@ -74,7 +89,7 @@ class DualTask:
             if self.drag
             else None,
             memory=[
-                dict(mean=b.mean, fresh=b.fresh, failures=b.failures)
+                dict(mean=b.mean, sd=b.sd, fresh=b.fresh, failures=b.failures)
                 for b in self.memory
             ],
             signal=self.signal,
@@ -87,7 +102,7 @@ class DualTask:
             },
         )
 
-    def finish(self, reason, selected=None, placed=False):
+    def finish(self, reason, selected=None, placed=False, abstained=False):
         self.log(reason)
         self.stage = "已结束"
         self.locked.clear()
@@ -110,8 +125,10 @@ class DualTask:
                 reason=reason,
                 selected=selected,
                 placed=bool(placed),
+                abstained=abstained,
                 success=bool(
-                    placed and selected is not None and loads[selected] >= threshold
+                    (placed and selected is not None and loads[selected] >= threshold)
+                    or (abstained and max(loads) < threshold)
                 ),
                 loads=loads,
                 friction=self.config["friction"],
@@ -240,6 +257,9 @@ class DualTask:
         for arm, i in jobs.items():
             x, y, angle = safe[i]
             p[arm] = [x, y, HIGH, 0.053, angle]
+            if self.strategy != "legacy":
+                levels[i] = GRIPS.index(min(GRIPS))
+                continue
             levels[i] = getattr(self.memory[i], "next_level", 0)
             brains[i] = LearnedExplorer(
                 self.memory,
@@ -276,20 +296,33 @@ class DualTask:
                     self.signal[i] = [round(f, 2), round(h, 1)]
                 yield
         for a, i in jobs.items():
-            brain = brains[i]
-            ok, reason = brain.observe(i, levels[i], traces[i])
             b = self.memory[i]
-            if brain.retry == i:
-                b.next_level = brain.next_grip
-            if ok:
-                reason = f"估计净载荷 {b.mean:.1f} g"
+            if self.strategy == "legacy":
+                brain = brains[i]
+                ok, reason = brain.observe(i, levels[i], traces[i])
+                prediction = brain.prediction
+                if brain.retry == i:
+                    b.next_level = brain.next_grip
+                if ok:
+                    reason = f"估计净载荷 {b.mean:.1f} g"
+            else:
+                value, sd = measure(traces[i], self.strategy)
+                prediction = dict(mass=value, sd=sd)
+                if b.fresh:
+                    # Fuse only within a run. Dragging resets the affected belief.
+                    gain = b.sd**2 / (b.sd**2 + sd**2)
+                    value = b.mean + gain * (value - b.mean)
+                    sd = sd * np.sqrt(gain)
+                b.mean, b.sd, b.fresh = float(value), float(sd), True
+                ok = True
+                reason = f"估重 {value:.1f} g，标准差估计 {sd:.1f} g"
             self.measurements.append(
                 dict(
                     i=i,
                     arm=a,
                     level=levels[i],
                     trace=traces[i],
-                    prediction=brain.prediction,
+                    prediction=prediction,
                     accepted=ok,
                     reason=reason,
                 )
@@ -374,6 +407,47 @@ class DualTask:
         self.carry = (a, i)
         yield from self.transfer()
 
+    def explore(self):
+        while True:
+            safe, blocked, depth, points, ids = scan(self.e, self.config["shape"])
+            if blocked and (yield from self.extra_push(blocked, depth, points, ids)):
+                continue
+            remaining = BUDGET - len(self.measurements)
+            action, i, q = decide(
+                self.memory,
+                safe,
+                self.config["objective"] == "max",
+                self.config["target"],
+                self.strategy,
+                remaining,
+            )
+            decision = dict(
+                action=ACTIONS[action], index=i, remaining=remaining, values=q
+            )
+            self.decisions.append(decision)
+            self.log(
+                f"{ACTIONS[action]} {LETTERS[i] if i is not None else ''} · 剩余 {remaining} 次试提"
+            )
+            if action == 0:
+                yield from self.deliver(i, safe)
+                return
+            if action == 1:
+                self.finish("未确认可交付目标，停止试探", abstained=True)
+                return
+            x = safe[i][0]
+            jobs = {int(x > 0): i}
+            # All strategies share the same first bimanual observation.
+            if action == 2 and remaining >= 2:
+                for k, (xx, _, _) in safe.items():
+                    if (
+                        int(xx > 0) not in jobs
+                        and not self.memory[k].fresh
+                        and abs(x - xx) >= 0.15
+                    ):
+                        jobs[int(xx > 0)] = k
+                        break
+            yield from self.probe(jobs, safe)
+
     def routine(self):
         if self.replans:
             if self.carry:
@@ -396,6 +470,9 @@ class DualTask:
         yield from self.clear()
         if not self.config:
             self.finish("清障成功" if self.e.result()["success"] else "清障未通过")
+            return
+        if self.strategy != "legacy":
+            yield from self.explore()
             return
         while self.tries < 9:
             safe, blocked, depth, points, ids = scan(self.e, self.config["shape"])

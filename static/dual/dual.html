@@ -44,9 +44,9 @@
 <div class="flex"><input id="member" placeholder="成员代号" maxlength="24" aria-label="成员代号"><button class="accent" id="save">保存示范</button></div>
 </div></div>
 <div id="live" hidden><div class="section"><h2 id="liveTitle">载荷辨识</h2><span class="unit" id="replans"></span></div>
-<p id="position" hidden></p>
-<table><thead><tr><th>标签</th><th>净力 N</th><th>试提 mm</th><th>估重 g</th><th>真值 g</th></tr></thead><tbody id="mass"></tbody></table>
-<p id="verdict"></p><div class="section"><h2>决策与干预</h2><span class="unit">仿真时间 / s</span></div><div id="logbook"></div></div>
+<p id="position" hidden></p><p id="probeBudget" hidden></p>
+<table><thead><tr><th>标签</th><th>净力 N</th><th>试提 mm</th><th>估重 ± σ / g</th><th>真值 g</th></tr></thead><tbody id="mass"></tbody></table>
+<p id="verdict"></p><div id="qview" hidden><div class="section"><b>动作价值 Q</b><span id="chosen"></span></div><div id="qvalues"></div></div><div class="section"><h2>决策与干预</h2><span class="unit">仿真时间 / s</span></div><div id="logbook"></div></div>
 </article>
 <article class="learning"><div class="section"><h2>轨迹模仿学习</h2><span class="unit" id="version"></span></div>
 <p id="training"></p>
@@ -59,7 +59,9 @@
 </main>
 <dialog id="setup"><form method="dialog"><div class="section"><h2>双臂任务设置</h2><button>完成</button></div>
 <label>清障模型<select id="policy"><option value="auto">优先本机双臂模型</option><option value="example">内置测试轨迹模型</option></select></label>
-<label>载荷辨识<select id="contact"><option value="bundled">预训练接触网络</option><option value="local">本机最新载荷网络</option></select></label>
+<label>估重与探索策略<select id="contact"><option value="explore">不确定性估重 + 强化学习</option><option value="adaptive">不确定性估重 + 固定规则</option><option value="tuned">强规则 · 双臂验证集窗口</option><option value="vote">双臂窗口 · 预算耗尽按均值决策</option><option value="window">强规则 · 原测力窗口</option><option value="bundled">预训练接触网络</option><option value="local">本机最新载荷网络</option></select></label>
+<p>前五种策略共享 6 次试提，双臂同步试提计 2 次。切换策略并保留相同布局、载荷和摩擦即可对照。</p>
+<button id="nearCase" type="button">载入临界重量示例</button>
 <label class="check"><input type="checkbox" id="random">随机设置净载荷和摩擦，结束后揭示</label>
 <div id="custom"><div class="inputs"><b>样本</b><b>A</b><b>B</b><b>C</b>
 <label>净重 g</label><input id="m0" type="number" min="0" max="480" value="40"><input id="m1" type="number" min="0" max="480" value="360"><input id="m2" type="number" min="0" max="480" value="140">
@@ -68,6 +70,7 @@
 <dialog id="manual"><div class="section"><h2>如何操作双臂</h2><button id="close">关闭</button></div>
 <p>在任务框输入“拿跟笔过来”后按回车即可取记号笔。也可点名取笔记本、胶带、收纳盒、便签、密封罐、橡皮或样品罐。每次指定一件，夹爪会直接对齐抓取并送到 OUT。</p>
 <p>点击「开始完整任务」即可清障、试提估重、抓取和交付。自动执行时用鼠标拖动桌上的物体，松手后机器人复扫并重规划。橙色 OUT 为交付中心，两侧小圈为备用落点。复位可回到手动示范。</p>
+<p>临界重量示例会载入 200 g 门槛任务。σ 表示当前的估重标准差。首次试提后，强化学习策略根据候选动作的预期回报决定是否复测。动作价值越高越优，数值不是概率。</p>
 <p>示范时可用滑块或 Q / E 旋转夹爪。选择镜像联动时两臂反向旋转。角度随轨迹一起学习。</p>
 <p>布局 0 适合第一次操作。橙色是左臂，蓝色是右臂。两只手起始处于高位，夹爪合拢。点击「降至 28 mm」，等实测 Z 到位，再从左侧夹爪按住鼠标左键向外慢拖，把胶带推到圆圈外。镜像联动会让另一只手同时推开小罐。松手后等待物体稳定，升回高位，保存示范。</p>
 <p>取消镜像联动即可分别控制两只手。点击左臂或右臂选择操控端。左键以桌面投影定位，右键向上拖升高，向下拖降低。滚轮和滑块可精调 Z。切到斜视可看末端高度。轨迹线记录夹爪实际位置。</p>

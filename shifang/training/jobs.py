@@ -24,6 +24,10 @@ class TrainingJob:
         self.slip_eval = json.loads(
             (MODELS / "slip-eval.json").read_text(encoding="utf8")
         )
+        self.dual_reports = {
+            name: json.loads((MODELS / f"dual-{name}.json").read_text(encoding="utf8"))
+            for name in ("eval", "stress")
+        }
         self.benchmark = {}
         for row in raw:
             group = self.benchmark.setdefault(row["strategy"], {}).setdefault(
@@ -123,4 +127,5 @@ class TrainingJob:
             local=local,
             benchmark=self.benchmark,
             slip_eval=self.slip_eval,
+            dual_reports=self.dual_reports,
         )

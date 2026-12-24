@@ -34,6 +34,14 @@ p,#records{color:#54676f;font-size:13px;line-height:1.7;margin:11px 0}
 #verdict{padding:12px;background:#edf5f6;color:#115564}
 #view .senseTag{pointer-events:auto}
 #setup{width:min(92vw,520px)}
+#probeBudget,#qview{font-size:12px;color:#405a63}
+#qview{margin:10px 0 18px;border-bottom:1px solid var(--edge);padding-bottom:10px}
+#qvalues{display:flex;gap:6px 14px;flex-wrap:wrap;font-variant-numeric:tabular-nums;margin-top:7px}
+.chosenQ,#chosen{color:#0a706c;font-weight:600}
+#mass td{font-variant-numeric:tabular-nums}
+#mass td:nth-child(4){white-space:nowrap;font-size:12px}
+#live th{font-size:12px}
+@media(max-width:440px){#live table{font-size:11px}#live th,#live td{padding:6px 2px}}
 @media(max-width:650px){.job .flex{flex-wrap:wrap;gap:8px}#task{min-width:70%}.job{padding:10px}.readings{font-size:12px}.readings b{font-size:11px}}
 @media(max-width:960px){.intro,.tools,.learning .flex{flex-wrap:wrap}.tools{gap:7px;font-size:13px}#view{min-height:70vw}.grid{grid-template-columns:1fr}}
 @media(max-width:630px){nav{gap:14px}.tools input{width:77px}.intro{gap:10px}#view{min-height:325px}.caption,.overlay{font-size:10px}.switch button{padding:3px 7px}.sceneTools span{font-size:12px}#hint{line-height:1.8}.grid{gap:10px}}

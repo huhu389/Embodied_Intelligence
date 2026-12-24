@@ -1,0 +1,257 @@
+{
+  "sha256": "9c0a018aa226094733c0cb529c599b57a8c49b09100b4f26c68ab1a6f0eed512",
+  "results": {
+    "near": {
+      "explore": {
+        "n": 64,
+        "correct": 62,
+        "wrong": 0,
+        "rejected": 2,
+        "probes": 173,
+        "rl_wins": 0,
+        "rl_losses": 0,
+        "paired_p": 1
+      },
+      "window": {
+        "n": 64,
+        "correct": 42,
+        "wrong": 0,
+        "rejected": 22,
+        "probes": 238,
+        "rl_wins": 20,
+        "rl_losses": 0,
+        "paired_p": 1.9073486328125e-06
+      },
+      "tuned": {
+        "n": 64,
+        "correct": 47,
+        "wrong": 0,
+        "rejected": 17,
+        "probes": 224,
+        "rl_wins": 15,
+        "rl_losses": 0,
+        "paired_p": 6.103515625e-05
+      },
+      "adaptive": {
+        "n": 64,
+        "correct": 56,
+        "wrong": 0,
+        "rejected": 8,
+        "probes": 187,
+        "rl_wins": 6,
+        "rl_losses": 0,
+        "paired_p": 0.03125
+      }
+    },
+    "absent": {
+      "explore": {
+        "n": 40,
+        "correct": 40,
+        "wrong": 0,
+        "rejected": 40,
+        "probes": 127,
+        "rl_wins": 0,
+        "rl_losses": 0,
+        "paired_p": 1
+      },
+      "window": {
+        "n": 40,
+        "correct": 40,
+        "wrong": 0,
+        "rejected": 40,
+        "probes": 141,
+        "rl_wins": 0,
+        "rl_losses": 0,
+        "paired_p": 1
+      },
+      "tuned": {
+        "n": 40,
+        "correct": 40,
+        "wrong": 0,
+        "rejected": 40,
+        "probes": 144,
+        "rl_wins": 0,
+        "rl_losses": 0,
+        "paired_p": 1
+      },
+      "adaptive": {
+        "n": 40,
+        "correct": 40,
+        "wrong": 0,
+        "rejected": 40,
+        "probes": 133,
+        "rl_wins": 0,
+        "rl_losses": 0,
+        "paired_p": 1
+      }
+    },
+    "max": {
+      "explore": {
+        "n": 40,
+        "correct": 39,
+        "wrong": 1,
+        "rejected": 0,
+        "probes": 131,
+        "rl_wins": 0,
+        "rl_losses": 0,
+        "paired_p": 1
+      },
+      "window": {
+        "n": 40,
+        "correct": 38,
+        "wrong": 2,
+        "rejected": 0,
+        "probes": 187,
+        "rl_wins": 1,
+        "rl_losses": 0,
+        "paired_p": 1
+      },
+      "tuned": {
+        "n": 40,
+        "correct": 39,
+        "wrong": 1,
+        "rejected": 0,
+        "probes": 170,
+        "rl_wins": 1,
+        "rl_losses": 1,
+        "paired_p": 1
+      },
+      "adaptive": {
+        "n": 40,
+        "correct": 40,
+        "wrong": 0,
+        "rejected": 0,
+        "probes": 140,
+        "rl_wins": 0,
+        "rl_losses": 1,
+        "paired_p": 1
+      }
+    },
+    "wide": {
+      "explore": {
+        "n": 24,
+        "correct": 24,
+        "wrong": 0,
+        "rejected": 0,
+        "probes": 57,
+        "rl_wins": 0,
+        "rl_losses": 0,
+        "paired_p": 1
+      },
+      "window": {
+        "n": 24,
+        "correct": 24,
+        "wrong": 0,
+        "rejected": 0,
+        "probes": 57,
+        "rl_wins": 0,
+        "rl_losses": 0,
+        "paired_p": 1
+      },
+      "tuned": {
+        "n": 24,
+        "correct": 24,
+        "wrong": 0,
+        "rejected": 0,
+        "probes": 57,
+        "rl_wins": 0,
+        "rl_losses": 0,
+        "paired_p": 1
+      },
+      "adaptive": {
+        "n": 24,
+        "correct": 24,
+        "wrong": 0,
+        "rejected": 0,
+        "probes": 57,
+        "rl_wins": 0,
+        "rl_losses": 0,
+        "paired_p": 1
+      }
+    },
+    "drag": {
+      "explore": {
+        "n": 16,
+        "correct": 15,
+        "wrong": 0,
+        "rejected": 1,
+        "probes": 43,
+        "rl_wins": 0,
+        "rl_losses": 0,
+        "paired_p": 1
+      },
+      "window": {
+        "n": 16,
+        "correct": 15,
+        "wrong": 0,
+        "rejected": 1,
+        "probes": 41,
+        "rl_wins": 0,
+        "rl_losses": 0,
+        "paired_p": 1
+      },
+      "tuned": {
+        "n": 16,
+        "correct": 15,
+        "wrong": 0,
+        "rejected": 1,
+        "probes": 42,
+        "rl_wins": 0,
+        "rl_losses": 0,
+        "paired_p": 1
+      },
+      "adaptive": {
+        "n": 16,
+        "correct": 15,
+        "wrong": 0,
+        "rejected": 1,
+        "probes": 43,
+        "rl_wins": 0,
+        "rl_losses": 0,
+        "paired_p": 1
+      }
+    },
+    "all": {
+      "explore": {
+        "n": 184,
+        "correct": 180,
+        "wrong": 1,
+        "rejected": 43,
+        "probes": 531,
+        "rl_wins": 0,
+        "rl_losses": 0,
+        "paired_p": 1
+      },
+      "window": {
+        "n": 184,
+        "correct": 159,
+        "wrong": 2,
+        "rejected": 63,
+        "probes": 664,
+        "rl_wins": 21,
+        "rl_losses": 0,
+        "paired_p": 9.5367431640625e-07
+      },
+      "tuned": {
+        "n": 184,
+        "correct": 165,
+        "wrong": 1,
+        "rejected": 58,
+        "probes": 637,
+        "rl_wins": 16,
+        "rl_losses": 1,
+        "paired_p": 0.000274658203125
+      },
+      "adaptive": {
+        "n": 184,
+        "correct": 175,
+        "wrong": 0,
+        "rejected": 49,
+        "probes": 560,
+        "rl_wins": 6,
+        "rl_losses": 1,
+        "paired_p": 0.125
+      }
+    }
+  }
+}

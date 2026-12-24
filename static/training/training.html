@@ -15,6 +15,12 @@
 <div class="flex"><select aria-label="显示模型" id="which"><option value="published">发布模型</option><option disabled value="local">本机最新训练</option></select>
 <a class="accent" id="deploy" href="/probe?model=learned">用此模型盲测 ↗</a></div></section>
 <section class="board">
+<article class="bench">
+<div class="section"><h2>双臂主动探索 · 发布评测</h2><a href="/dual">进入双臂实验 ↗</a></div>
+<div class="scroll"><table><thead><tr><th>估重与决策</th><th>主测试正确</th><th>平均试提</th><th>临界达标</th><th>随机门槛正确</th><th>随机门槛误交</th></tr></thead><tbody id="dualResults"></tbody></table></div>
+<p>每轮最多试提 6 次。正确包括成功交付和无合格样本时正确拒交。主测试包含临界达标组，随机门槛另取 96 个布局。横线表示未参与该组对照。</p>
+<p>双臂默认使用不确定性估重与离线强化学习。在双臂实验设置中可切换策略。下方表单训练原接触网络，不会改动双臂探索权重。</p>
+</article>
 <article class="curve">
 <div class="section"><h2>损失曲线</h2><div class="key"><b>训练集</b><b>验证集</b></div></div>
 <div class="numbers">
@@ -27,7 +33,7 @@
 <div class="section meta"><span id="device">PyTorch</span><span>对数纵轴　/　训练轮次</span></div>
 </article>
 <article class="run">
-<div class="section"><h2>新训练</h2><span class="unit">MLP　34 → 96 → 64 → 6</span></div>
+<div class="section"><h2>原接触网络训练</h2><span class="unit">MLP　34 → 96 → 64 → 6</span></div>
 <form id="train">
 <fieldset id="options">
 <label>摩擦分布<select id="domain"><option value="mixed">混合 · 常规与低摩擦各半</option><option value="normal">常规 · 仅 μ 0.85–1.50</option></select></label>

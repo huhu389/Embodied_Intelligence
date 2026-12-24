@@ -238,7 +238,7 @@ function liveDisplay(){
   const {config,events,edits,replans,signal,result,memory}=s.live;
   const full=!!config.shape;
   text('goal',config.item?'取物 · '+config.item:full?(config.shape==='cup'?'水杯':'食品盒')+(config.objective==='max'?' · 净重最大':' · 至少 '+config.target+' g'):'双臂清障');
-  text('mission',result?(result.success?'任务通过':'未通过'):s.live.stage);
+  text('mission',result?(result.success?(result.abstained?'正确拒交':'任务通过'):'未通过'):s.live.stage);
   $('mission').classList.toggle('ok',!!result?.success);
   text('cam',config.item?'直接抓取 · '+config.item:s.live.version==='example'?'清障 · 内置测试轨迹':'清障 · 本机示范');
   text('liveTitle',config.item?'取物跟踪':'载荷辨识');
@@ -250,7 +250,27 @@ function liveDisplay(){
   }
   text('hint',result?'已结束，可导出记录或复位示范':s.live.dragging?'正在避让 · 松开后复扫':'左键拖动桌面物品施加干扰 · 已夹持的物品暂时锁定');
   text('replans','干预 '+edits+' 次　重规划 '+replans+' 次');
-  $('mass').innerHTML=memory.map((b,i)=>'<tr><td>'+('ABC'[i])+'</td><td>'+(signal[i]?.[0]??'—')+'</td><td>'+(signal[i]?.[1]??'—')+'</td><td>'+(b.fresh?b.mean:b.failures?'未确认':'—')+'</td><td>'+(result?.loads?.[i]??'—')+'</td></tr>').join('');
+  const {strategy,budget,probes,decision}=s.live;
+  $('probeBudget').hidden=!budget;
+  if(budget){
+    const mode=[...$('contact').options].find(o=>o.value===strategy)?.text||strategy;
+    text('probeBudget',mode+'　·　试提 '+probes+' / '+budget);
+  }
+  const values=decision?.values;
+  $('qview').hidden=!values;
+  if(values){
+    text('chosen',decision.action+(decision.index==null?'':' '+('ABC'[decision.index])));
+    const names=['交付','停止','探索新样本','复核首选','复核次选'];
+    $('qvalues').replaceChildren();
+    values.forEach((v,i)=>{
+      if(v==null)return;
+      const el=document.createElement('span');
+      el.textContent=names[i]+' '+v.toFixed(3);
+      if(names[i]===decision.action)el.className='chosenQ';
+      $('qvalues').append(el);
+    });
+  }
+  $('mass').innerHTML=memory.map((b,i)=>'<tr><td>'+('ABC'[i])+'</td><td>'+(signal[i]?.[0]??'—')+'</td><td>'+(signal[i]?.[1]??'—')+'</td><td>'+(b.fresh?b.mean.toFixed(1)+(b.sd!=null?' ± '+b.sd.toFixed(1):''):b.failures?'未确认':'—')+'</td><td>'+(result?.loads?.[i]??'—')+'</td></tr>').join('');
   text('verdict',result?result.reason+(result.placed&&!result.success?'，净重不符合任务':''):events.at(-1).message);
   text('logbook',events.slice().reverse().map(e=>e.t.toFixed(2)+' s　'+e.message).join('\n'));
   text('outcome',result?result.reason:'双臂正在实时仿真，可在视图内拖动物品');
@@ -265,6 +285,7 @@ function taskConfig(){
     loads:[0,1,2].map(i=>+$('m'+i).value),
     friction:[0,1,2].map(i=>+$('u'+i).value),
     local_contact:$('contact').value==='local',
+    strategy:['bundled','local'].includes($('contact').value)?'legacy':$('contact').value,
   };
 }
 let queued=null,ticking=false,stop=false,timer;
@@ -307,6 +328,16 @@ $('start').onclick=()=>start('start');
 $('stop').onclick=()=>{stop=true;advance()};
 $('settings').onclick=()=>$('setup').showModal();
 $('setup').onclose=source;
+$('nearCase').onclick=()=>{
+  $('random').checked=false;
+  $('custom').hidden=false;
+  $('task').value='我渴了，至少 200 克水';
+  [140,201,55].forEach((v,i)=>$('m'+i).value=v);
+  [.72,.62,.76].forEach((v,i)=>$('u'+i).value=v);
+  $('seed').value=0;$('mu').value=.8;
+  $('policy').value='example';
+  source();
+};
 $('random').onchange=()=>{$('custom').hidden=$('random').checked};
 $('export').onclick=()=>run(async()=>{
   const data=await request('export'),a=document.createElement('a');

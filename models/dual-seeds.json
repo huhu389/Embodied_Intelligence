@@ -1,0 +1,77 @@
+{
+  "17": {
+    "sha256": "70d32aa08b78867ab599601d8d4fc673052dc38f5ff2c1c4b1c0d6fe0369b96a",
+    "positive": {
+      "n": 16,
+      "correct": 15,
+      "wrong": 0,
+      "probes": 46
+    },
+    "negative": {
+      "n": 16,
+      "correct": 15,
+      "wrong": 1,
+      "probes": 55
+    }
+  },
+  "23": {
+    "sha256": "a1be212c22d3d136b86558b1810109f434d6a01326c32c4ad63519654df16550",
+    "positive": {
+      "n": 16,
+      "correct": 14,
+      "wrong": 0,
+      "probes": 48
+    },
+    "negative": {
+      "n": 16,
+      "correct": 15,
+      "wrong": 1,
+      "probes": 55
+    }
+  },
+  "42": {
+    "sha256": "9f502cca39a17bd512de7820cf3026f6a62ab662e25ad60f8c8e2deb131231ad",
+    "positive": {
+      "n": 16,
+      "correct": 14,
+      "wrong": 0,
+      "probes": 48
+    },
+    "negative": {
+      "n": 16,
+      "correct": 15,
+      "wrong": 1,
+      "probes": 55
+    }
+  },
+  "73": {
+    "sha256": "9c0a018aa226094733c0cb529c599b57a8c49b09100b4f26c68ab1a6f0eed512",
+    "positive": {
+      "n": 16,
+      "correct": 14,
+      "wrong": 0,
+      "probes": 47
+    },
+    "negative": {
+      "n": 16,
+      "correct": 15,
+      "wrong": 1,
+      "probes": 56
+    }
+  },
+  "101": {
+    "sha256": "0863ca007637e2ecad4d0bc423494b5227700e78c73a3b30d430ef889a4f462c",
+    "positive": {
+      "n": 16,
+      "correct": 15,
+      "wrong": 0,
+      "probes": 50
+    },
+    "negative": {
+      "n": 16,
+      "correct": 15,
+      "wrong": 1,
+      "probes": 57
+    }
+  }
+}
