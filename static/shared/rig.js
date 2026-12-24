@@ -179,6 +179,7 @@ function drawScene(){
 }
 let overhead=false,twin=null;
 function resize(){
+  if(twin?.custom)return;
   const w=view.clientWidth,h=view.clientHeight;
   if(!w||!h)return;
   const s=twin?Math.max(overhead?.381:.50,(overhead?.55:.72)*h/w):Math.max(overhead?.407:.503,(overhead?.5:.59)*h/w);
@@ -228,7 +229,7 @@ export function render(s){
 
 // In the dual fixture both joint vectors and all object poses come from a
 // single MuJoCo state. The trail buffers store measured wrist positions.
-export function dualView(){
+export function dualView(custom=false){
   base.position.x=-.26;
   const drops=[-.115,.115].map(x=>ring(root,x,-.205,.001,.049,.0015,0x93c2bf));
   const selected=ring(root,0,0,.002,.075,.003,amber);
@@ -243,7 +244,18 @@ export function dualView(){
   });
   root.add(right);
   const [u,l,p,a,b]=[0,1,2,3,4].map(k=>right.getObjectByName('joint'+k));
-  twin={base:right};
+  twin={base:right,custom};
+  if(custom){
+    [...objects,...pads,...targets,...drops,outputRing,outputText,selected].forEach(o=>o.visible=false);
+    markers.forEach(el=>el.remove());
+    return {T,cam,scene,view,root,renderer,box,cyl,part,pick,base,right,draw(q){
+      upper.rotation.z=q[0];lower.rotation.z=q[1];hand.rotation.z=q[2];hand.position.z=q[3];
+      fingers[0].position.x=-q[4];fingers[1].position.x=q[5];
+      u.rotation.z=q[6];l.rotation.z=q[7];p.rotation.z=q[8];p.position.z=q[9];
+      a.position.x=-q[10];b.position.x=q[11];
+      renderer.render(scene,cam);
+    }};
+  }
   const tools=[0xff934f,0x5bd6ea].map(color=>{
     const footprint=ring(root,0,0,.002,.022,.003,color);
     const zone=ring(root,0,0,.0015,.128,.002,color);

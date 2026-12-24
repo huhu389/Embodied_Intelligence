@@ -21,7 +21,7 @@ LOWER = np.array([-0.375, -0.265, 0.026, 0.007])
 UPPER = np.array([0.375, 0.265, 0.18, 0.053])
 
 
-def build_model(mu, task=None):
+def arm_tree():
     root = ET.fromstring(ARM_XML.read_text())
     world = root.find("worldbody")
     world.remove(world.find("body[@name='block']"))
@@ -48,6 +48,11 @@ def build_model(mu, task=None):
             motor = deepcopy(a)
             motor.set("joint", name + a.get("joint"))
             actuators.append(motor)
+    return root, world
+
+
+def build_model(mu, task=None):
+    root, world = arm_tree()
     for i in range(3):
         body = ET.SubElement(world, "body", name=f"cup{i}")
         ET.SubElement(body, "freejoint")

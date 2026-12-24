@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾方研究室 · 三维警务台</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/duty/duty.css">
+<header><div class="wrap bar"><a href="/dual" class="brand"><svg viewBox="0 0 36 32"><path d="M1 25 10 7h6L7 25zm10 0L20 7h6l-9 18z"/></svg>拾方研究室</a>
+<nav><a href="/dual">双臂实验</a><strong>三维警务台</strong><a href="/push">推障偏好</a><a href="/training">载荷训练</a><a href="/probe">单臂盲测</a></nav></div></header>
+<main class="wrap">
+<div class="bar intro"><div><small>POLICE LOGISTICS　 /　 EXP. 08</small><h1>警务物品调度</h1></div>
+<div class="bar tools"><select id="preset" aria-label="场景" class="idle"></select><button id="shuffle" class="idle">打散摆放</button><button id="save" class="idle">保存布局</button><button id="restore" class="idle">读取布局</button><button id="new" class="primary idle">＋ 添加物体</button></div></div>
+<div class="workspace">
+<section class="stage">
+<div class="bar strip"><b id="phase">连接仿真</b><span id="axes"></span><div class="bar"><button id="tags">标注</button><button id="above">俯视</button><button id="side">斜视</button></div></div>
+<div id="view" aria-label="三维双臂工作台"></div>
+<div class="bar foot"><span>拖动空白旋转 · 滚轮缩放 · 空闲时拖动物体或单击编辑</span><div class="bar"><button id="pause" disabled>暂停</button><button id="reset" title="回到上次编辑后的布局">复位</button></div></div>
+</section>
+<aside>
+<section class="panel">
+<div class="bar"><h2>语言调度</h2><span id="model">本机 Ollama</span></div>
+<form id="ask"><textarea id="text" rows="3" maxlength="240" placeholder="描述任务，或补充上一轮信息…" required></textarea>
+<div class="bar"><button type="button" class="link" id="example">换一句示例</button><button class="primary idle" id="send">理解并执行　↗</button></div></form>
+<div id="message" role="status"></div><div id="plan"></div>
+<details><summary>手动调度</summary><form id="manual" class="bar"><select aria-label="选择物体" id="which"></select><select aria-label="选择目的地" id="where"></select><button class="idle">执行</button></form></details>
+</section>
+<section class="panel inventory"><div class="bar"><h2>现场物品 <span id="count"></span></h2><small>中心高度 / mm</small></div><div id="list"></div></section>
+</aside>
+</div>
+<section id="history" hidden></section>
+</main>
+<dialog id="dialog">
+<form id="editor">
+<div class="bar"><h2 id="title"></h2><button type="button" id="cancel" class="link">关闭 ✕</button></div>
+<div class="fields">
+<label>名称<input name="name" required maxlength="20"></label><label class="span">用途或特征<input name="desc" maxlength="64" placeholder="例如，保管现场照片"></label>
+<label>形状<select name="shape"><option value="box">长方体</option><option value="cylinder">圆柱体</option><option value="grid">自由绘制</option></select></label>
+<label>颜色<select name="color"></select></label><label>朝向 °<input name="yaw" type="number" min="-180" max="180" required></label>
+<label>宽 / 直径 mm<input name="w" type="number" min="22" max="80" required></label>
+<label>深 mm<input name="d" type="number" min="22" max="80" required></label>
+<label>高 mm<input name="h" type="number" min="26" max="72" required></label>
+<label>质量 g<input name="mass" type="number" min="25" max="400" required></label>
+<label>摩擦系数<input name="mu" type="number" min=".35" max="1.5" step=".01" required></label>
+<label>初始位置<select id="placement"></select></label>
+<label>X mm<input name="x" type="number" min="-353" max="353" required></label><label>Y mm<input name="y" type="number" min="-245" max="245" required></label><label>支撑面 Z mm<output id="support"></output></label>
+</div>
+<div id="drawing" hidden><div id="grid"></div><div><b>绘制俯视轮廓</b><p>选择笔刷后拖动。各部分须连通，至少一格满高。轮廓会缩放到设定尺寸。</p><select id="brush"><option value="3">满高</option><option value="2">2/3 高</option><option value="1">1/3 高</option><option value="0">擦除</option></select> <button type="button" id="clear">清空</button></div></div>
+<div id="warning" role="alert"></div>
+<div class="bar"><button type="button" id="remove">删除物体</button><button class="primary">应用到场景</button></div>
+</form></dialog>
+<script type="module" src="/static/duty/duty.js"></script>
+</html>
